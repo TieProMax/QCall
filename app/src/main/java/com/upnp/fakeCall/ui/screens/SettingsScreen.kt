@@ -53,6 +53,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Refresh
@@ -113,6 +114,8 @@ import com.upnp.fakeCall.ivr.IvrNode
 import com.upnp.fakeCall.ui.components.AnimatedIcon
 import com.upnp.fakeCall.ui.components.ExpressiveTextField
 import com.upnp.fakeCall.ui.components.bounceClick
+import com.upnp.fakeCall.ui.components.LanguagePickerDialog
+import com.upnp.fakeCall.ui.components.currentLanguageLabel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
@@ -145,17 +148,13 @@ fun SettingsScreen(
     var showSimProviderDialog by remember { mutableStateOf(false) }
     var simProviderOptions by remember { mutableStateOf<List<SimProviderOption>>(emptyList()) }
     var activeSubmenu by rememberSaveable { mutableStateOf(SettingsSubmenu.MAIN) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
     var backGestureProgress by remember { mutableStateOf(0f) }
 
     val audioPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         viewModel.onAudioFileSelected(uri)
-    }
-    val mp3IvrFolderLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocumentTree()
-    ) { uri ->
-        viewModel.onMp3IvrFolderSelected(uri)
     }
 
     val ivrAudioPicker = rememberLauncherForActivityResult(
@@ -176,18 +175,6 @@ fun SettingsScreen(
             viewModel.onQuickTriggerPresetAudioSelected(slot, uri)
         }
         pendingQuickPresetAudioSlot = null
-    }
-
-    val ivrExportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/xml")
-    ) { uri ->
-        viewModel.exportIvrConfig(uri)
-    }
-
-    val ivrImportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        viewModel.importIvrConfig(uri)
     }
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -426,23 +413,6 @@ fun SettingsScreen(
                                     selected = state.answerAudioMode == AnswerAudioMode.CUSTOM_IVR,
                                     onClick = { viewModel.onAnswerAudioModeChange(AnswerAudioMode.CUSTOM_IVR) }
                                 )
-                                AnswerAudioModeOption(
-                                    title = stringResource(R.string.settings_answer_audio_mode_mp3_ivr_title),
-                                    subtitle = if (state.mp3IvrFolderUri.isBlank()) {
-                                        stringResource(R.string.settings_answer_audio_mode_mp3_ivr_missing)
-                                    } else {
-                                        stringResource(R.string.settings_answer_audio_mode_mp3_ivr_subtitle, state.mp3IvrFolderName)
-                                    },
-                                    icon = Icons.Outlined.Folder,
-                                    selected = state.answerAudioMode == AnswerAudioMode.MP3_IVR,
-                                    onClick = {
-                                        if (state.mp3IvrFolderUri.isBlank()) {
-                                            mp3IvrFolderLauncher.launch(null)
-                                        } else {
-                                            viewModel.onAnswerAudioModeChange(AnswerAudioMode.MP3_IVR)
-                                        }
-                                    }
-                                )
 
                                 when (state.answerAudioMode) {
                                     AnswerAudioMode.SILENT -> {
@@ -481,27 +451,6 @@ fun SettingsScreen(
                                                 .bounceClick()
                                         ) {
                                             Text(stringResource(R.string.settings_answer_audio_configure_keymap))
-                                        }
-                                    }
-                                    AnswerAudioMode.MP3_IVR -> {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            TextButton(
-                                                onClick = { mp3IvrFolderLauncher.launch(null) },
-                                                modifier = Modifier.bounceClick()
-                                            ) {
-                                                Text(stringResource(R.string.settings_answer_audio_choose_folder))
-                                            }
-                                            TextButton(
-                                                onClick = viewModel::clearMp3IvrFolderSelection,
-                                                enabled = state.mp3IvrFolderUri.isNotBlank(),
-                                                modifier = Modifier.bounceClick(enabled = state.mp3IvrFolderUri.isNotBlank())
-                                            ) {
-                                                Text(stringResource(R.string.action_clear_folder))
-                                            }
                                         }
                                     }
                                 }
@@ -889,52 +838,6 @@ fun SettingsScreen(
                     item {
                         PreferenceCategoryHeader(stringResource(R.string.settings_category_mailbox))
                     }
-                    if (state.answerAudioMode == AnswerAudioMode.MP3_IVR) {
-                        item {
-                            PreferenceCard(
-                                icon = Icons.Outlined.MusicNote,
-                                title = stringResource(R.string.settings_mp3_ivr_mode_title),
-                                subtitle = stringResource(R.string.settings_mp3_ivr_mode_subtitle),
-                                onClick = null,
-                                trailingContent = null
-                            )
-                        }
-                        item {
-                            PreferenceCard(
-                                icon = Icons.Outlined.Folder,
-                                title = stringResource(R.string.settings_mp3_ivr_folder_title),
-                                subtitle = stringResource(
-                                    R.string.settings_mp3_ivr_folder_subtitle,
-                                    state.mp3IvrFolderName
-                                ),
-                                onClick = { mp3IvrFolderLauncher.launch(null) }
-                            )
-                        }
-                        item {
-                            PreferenceCard(
-                                icon = Icons.Outlined.Close,
-                                title = stringResource(R.string.settings_mp3_ivr_clear_folder_title),
-                                subtitle = stringResource(R.string.settings_mp3_ivr_clear_folder_subtitle),
-                                onClick = viewModel::clearMp3IvrFolderSelection
-                            )
-                        }
-                    } else {
-                        item {
-                            PreferenceCard(
-                                icon = Icons.Outlined.Folder,
-                                title = stringResource(R.string.settings_import_mailbox_title),
-                                subtitle = stringResource(R.string.settings_import_mailbox_subtitle),
-                                onClick = { ivrImportLauncher.launch(arrayOf("text/xml", "application/xml")) }
-                            )
-                        }
-                        item {
-                            PreferenceCard(
-                                icon = Icons.Outlined.Refresh,
-                                title = stringResource(R.string.settings_export_mailbox_title),
-                                subtitle = stringResource(R.string.settings_export_mailbox_subtitle),
-                                onClick = { ivrExportLauncher.launch("fakecall_mailbox.xml") }
-                            )
-                        }
                         item {
                             PreferenceCard(
                                 icon = Icons.Outlined.Add,
@@ -971,7 +874,6 @@ fun SettingsScreen(
                                 )
                             }
                         }
-                    }
 
                     item {
                         IvrKeypressBroadcastCard(
@@ -998,6 +900,20 @@ fun SettingsScreen(
                     }
                 }
 
+                if (submenu == SettingsSubmenu.MAIN) {
+                    item {
+                        PreferenceCategoryHeader(stringResource(R.string.settings_category_app))
+                    }
+                    item {
+                        PreferenceCard(
+                            icon = Icons.Outlined.Language,
+                            title = stringResource(R.string.settings_language_title),
+                            subtitle = currentLanguageLabel(),
+                            onClick = { showLanguageDialog = true }
+                        )
+                    }
+                }
+
                 if (submenu == SettingsSubmenu.MAIN) {
                     item {
                         ElevatedCard(
@@ -1114,6 +1030,10 @@ fun SettingsScreen(
     }
     }
 
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = { showLanguageDialog = false })
+    }
+
     if (showAddNodeDialog) {
         AddNodeDialog(
             onDismiss = { showAddNodeDialog = false },
@@ -1204,10 +1124,6 @@ private fun answerAudioModeSummary(state: com.upnp.fakeCall.FakeCallUiState): St
             state.selectedAudioName.ifBlank { stringResource(R.string.default_audio_name) }
         )
         AnswerAudioMode.CUSTOM_IVR -> stringResource(R.string.settings_answer_audio_summary_custom_ivr)
-        AnswerAudioMode.MP3_IVR -> stringResource(
-            R.string.settings_answer_audio_summary_mp3_ivr,
-            state.mp3IvrFolderName.ifBlank { stringResource(R.string.settings_mp3_ivr_no_folder_selected) }
-        )
     }
 }
 

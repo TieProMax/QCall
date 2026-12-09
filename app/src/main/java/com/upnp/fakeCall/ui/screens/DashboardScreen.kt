@@ -225,11 +225,6 @@ fun DashboardScreen(
                                 fontWeight = FontWeight.ExtraBold,
                                 color = MaterialTheme.colorScheme.primary
                             )
-                            Text(
-                                text = stringResource(R.string.app_subtitle),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
                         }
                         AnimatedIcon(
                             imageVector = Icons.Outlined.Settings,
@@ -1097,24 +1092,6 @@ private fun answerPlaybackPreview(
     val rootNode = state.ivrConfig?.let { it.nodes[it.rootId] }
 
     return when (state.answerAudioMode) {
-        AnswerAudioMode.MP3_IVR -> {
-            val folderName = state.mp3IvrFolderName.ifBlank {
-                stringResource(R.string.settings_mp3_ivr_no_folder_selected)
-            }
-            val helperText = if (state.mp3IvrFolderUri.isBlank()) {
-                stringResource(R.string.audio_preview_mp3_ivr_missing_folder)
-            } else {
-                stringResource(R.string.audio_preview_mp3_ivr_helper)
-            }
-            AnswerPlaybackPreview(
-                modeLabel = stringResource(R.string.audio_preview_mode_mp3_ivr),
-                audioLabel = folderName,
-                helperText = helperText,
-                previewUri = "",
-                primaryActionLabel = stringResource(R.string.action_configure_ivr)
-            )
-        }
-
         AnswerAudioMode.CUSTOM_IVR -> {
             val rootLabel = rootNode?.audioLabel.orEmpty()
                 .ifBlank { rootNode?.title.orEmpty() }

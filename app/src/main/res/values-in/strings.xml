@@ -37,7 +37,6 @@
     <string name="android6_dialog_message">CATATAN: Beberapa perangkat Android 6 tidak memiliki sakelar di pengaturan untuk mengaktifkan akun panggilan.\n\nKetuk OK, lalu cari QCall di daftar dan aktifkan. Jika layar tidak terbuka atau tidak ada sakelar, gunakan komputer: hubungkan ponsel dengan kabel USB, instal Android Platform-Tools, dan jalankan perintah ini di terminal:\n\n%1$s\n\nPanduan langkah demi langkah lengkap (Windows, macOS, Linux): https://github.com/DDOneApps/Phony#android-6-api-23-setup\n\nPerhatikan: ini adalah versi eksperimental, sehingga beberapa fitur mungkin tidak berfungsi dengan benar, dan perintahnya dapat berbeda antar ponsel dan produsen.</string>
     <!-- Dashboard -->
     <string name="app_title">QCall</string>
-    <string name="app_subtitle">Jadwalkan kabur yang pas</string>
     <string name="cd_open_settings">Buka pengaturan</string>
     <string name="action_cancel_call">Batalkan Panggilan</string>
     <string name="action_schedule_call">Jadwalkan Panggilan</string>
@@ -83,14 +82,10 @@
     <string name="settings_category_audio">Audio</string>
     <string name="settings_category_call_behavior">Perilaku panggilan</string>
     <string name="settings_select_audio_title">Pilih file audio</string>
-    <string name="settings_select_audio_subtitle">Saat ini: %s</string>
-    <string name="settings_use_default_audio_title">Pakai audio bawaan</string>
-    <string name="settings_use_default_audio_subtitle">Matikan pemutaran audio sendiri.</string>
     <string name="settings_answer_audio_title">Audio jawab</string>
     <string name="settings_answer_audio_summary_silent">Diam setelah dijawab</string>
     <string name="settings_answer_audio_summary_file">File audio: %s</string>
     <string name="settings_answer_audio_summary_custom_ivr">IVR peta tombol sendiri</string>
-    <string name="settings_answer_audio_summary_mp3_ivr">IVR folder MP3: %s</string>
     <string name="settings_answer_audio_mode_silent_title">Diam</string>
     <string name="settings_answer_audio_mode_silent_subtitle">Nggak ada yang diputar setelah panggilan diangkat.</string>
     <string name="settings_answer_audio_mode_file_title">File audio</string>
@@ -98,12 +93,8 @@
     <string name="settings_answer_audio_mode_file_missing">Pilih file buat pakai mode ini.</string>
     <string name="settings_answer_audio_mode_custom_ivr_title">Peta tombol sendiri (IVR)</string>
     <string name="settings_answer_audio_mode_custom_ivr_subtitle">Pakai routing tombol manual dan audio node kamu.</string>
-    <string name="settings_answer_audio_mode_mp3_ivr_title">IVR folder MP3</string>
-    <string name="settings_answer_audio_mode_mp3_ivr_subtitle">Folder saat ini: %s</string>
-    <string name="settings_answer_audio_mode_mp3_ivr_missing">Pilih folder buat pakai mode ini.</string>
     <string name="settings_answer_audio_silent_note">Mode ini ngindarin konflik dengan ngabaikan file terpilih dan sumber IVR.</string>
     <string name="settings_answer_audio_choose_file">Pilih file</string>
-    <string name="settings_answer_audio_choose_folder">Pilih folder</string>
     <string name="settings_answer_audio_configure_keymap">Atur peta tombol</string>
     <string name="settings_call_ring_timeout_title">Batas waktu dering panggilan</string>
     <string name="settings_call_ring_timeout_subtitle">Berapa lama panggilan palsu biasa berdering sebelum berakhir kalau nggak diangkat.</string>
@@ -114,14 +105,13 @@
     <string name="settings_ring_timeout_unlimited">Nggak ada batas (terus berdering)</string>
     <string name="settings_category_automation">Preset sendiri dan otomatisasi</string>
     <string name="settings_automation_title">Preset sendiri dan otomatisasi</string>
-    <string name="settings_automation_subtitle">Dipakai sama tile Quick Settings, pintasan layar utama, widget, pintasan aksesibilitas, dan intent API eksternal.</string>
-    <string name="settings_automation_hub_subtitle">Atur preset, pintasan, perilaku widget, pemicu aksesibilitas, dan bawaan API dalam satu tempat.</string>
+    <string name="settings_automation_subtitle">Dipakai sama tile Quick Settings, pintasan layar utama, pintasan aksesibilitas, dan intent API eksternal.</string>
+    <string name="settings_automation_hub_subtitle">Atur preset, pintasan, pemicu aksesibilitas, dan bawaan API dalam satu tempat.</string>
     <string name="settings_automation_defaults_title">Bawaan Pemicu Cepat</string>
     <string name="settings_automation_api_title">API Otomatisasi</string>
     <string name="settings_default_caller_name_label">Nama penelepon bawaan</string>
     <string name="settings_default_caller_number_label">Nomor penelepon bawaan</string>
     <string name="settings_default_delay_label">Tunda bawaan</string>
-    <string name="settings_quick_triggers_audio_note">Pemicu cepat pakai audio yang diatur di bagian Audio di atas, termasuk file yang dipilih atau perilaku pemutaran bawaan.</string>
     <string name="settings_quick_triggers_audio_note_with_preset">Pemicu cepat pakai bagian Audio secara bawaan. Kamu bisa aktifin file audio sendiri per preset yang disimpan di bawah.</string>
     <string name="settings_open_accessibility_settings">Buka Pengaturan Aksesibilitas</string>
     <string name="settings_accessibility_note">Aktifin layanan aksesibilitas QCall di sana buat pakai tombol aksesibilitas sistem atau pintasan buat penjadwalan instan.</string>
@@ -136,39 +126,9 @@
     <string name="settings_set_as_default_for_accessibility">Set sebagai bawaan aksesibilitas</string>
     <string name="settings_default_preset_selected">Bawaan aksesibilitas</string>
     <string name="settings_apply_to_defaults">Terapkan ke Bawaan</string>
-    <string name="settings_presets_note">Preset dipakai buat pintasan peluncur, tile Quick Settings, aksi widget, perilaku bawaan aksesibilitas, dan nilai fallback API.</string>
+    <string name="settings_presets_note">Preset dipakai buat pintasan peluncur, tile Quick Settings, perilaku bawaan aksesibilitas, dan nilai fallback API.</string>
     <string name="settings_automation_action_note">Aksi: `com.upnp.fakeCall.TRIGGER` dengan ekstra `caller_name`, `caller_number`, dan `delay`.</string>
-    <string name="widget_contact_picker_title">Kontak Favorit</string>
-    <string name="widget_timing_picker_title">Waktu</string>
-    <string name="widget_schedule_call">Jadwalkan Panggilan</string>
-    <string name="widget_open_app">Buka QCall</string>
-    <string name="widget_no_favorite_contacts">Belum ada kontak berbintang. Bintangi kontak di QCall untuk menggunakan widget ini.</string>
-    <string name="widget_no_favorite_contacts_short">Tidak ada favorit</string>
-    <string name="widget_star_contacts_hint">Tandai kontak dengan bintang di aplikasi.</string>
-    <string name="widget_call_cancelled">Panggilan terjadwal dibatalkan.</string>
-    <string name="widget_step_contact">Langkah 1/3 • Pilih Kontak</string>
-    <string name="widget_step_timing">Langkah 2/3 • Pilih Waktu</string>
-    <string name="widget_step_action">Langkah 3/3 • Konfirmasi Aksi</string>
-    <string name="widget_compact_summary">%1$s • %2$s</string>
-    <string name="widget_quick_presets_title">Preset Cepat</string>
-    <string name="widget_quick_preset_empty">Belum ada preset cepat.</string>
     <string name="settings_category_mailbox">Tombol sendiri (IVR)</string>
-    <string name="settings_mailbox_hub_subtitle">Atur perilaku IVR pakai pemetaan node sendiri atau navigasi folder MP3.</string>
-    <string name="settings_import_mailbox_title">Impor XML IVR</string>
-    <string name="settings_import_mailbox_subtitle">Muat pohon IVR yang tersimpan.</string>
-    <string name="settings_ivr_mode_title">Mode IVR</string>
-    <string name="settings_ivr_mode_subtitle">Mode sendiri pakai peta tombol manual kamu. Mode pemutar MP3 otomatis petakan tombol dari folder yang dipilih dan sebutin opsi pakai TTS.</string>
-    <string name="settings_ivr_mode_custom">Mode sendiri</string>
-    <string name="settings_ivr_mode_mp3">Mode pemutar MP3</string>
-    <string name="settings_mp3_ivr_mode_title">Mode IVR pemutar MP3</string>
-    <string name="settings_mp3_ivr_mode_subtitle">Petakan tombol otomatis dari folder yang dipilih dan pakai TTS buat nyebutin entri.</string>
-    <string name="settings_mp3_ivr_folder_title">Pilih folder MP3 IVR</string>
-    <string name="settings_mp3_ivr_folder_subtitle">Folder saat ini: %s</string>
-    <string name="settings_mp3_ivr_clear_folder_title">Hapus folder MP3 IVR</string>
-    <string name="settings_mp3_ivr_clear_folder_subtitle">Matikan sumber navigasi IVR berbasis folder.</string>
-    <string name="settings_mp3_ivr_no_folder_selected">Belum ada folder dipilih</string>
-    <string name="settings_export_mailbox_title">Ekspor XML IVR</string>
-    <string name="settings_export_mailbox_subtitle">Bagikan pohon IVR kamu saat ini.</string>
     <string name="settings_add_node_title">Tambah node menu</string>
     <string name="settings_add_node_subtitle">Buat menu IVR baru.</string>
     <string name="settings_no_mailbox_nodes">Belum ada node IVR.</string>
@@ -213,40 +173,27 @@
     <string name="label_caller_number">Nomor penelepon</string>
     <string name="action_select_contact">Pilih kontak</string>
     <string name="selected_short">Terpilih</string>
-    <string name="selected_contact_title">Kontak terpilih</string>
-    <string name="pinned_contacts_title">Kontak disematkan</string>
-    <string name="recent_contacts_title">Kontak terbaru</string>
     <string name="hint_shown_on_incoming_call">Ditampilkan di layar panggilan masuk.</string>
     <string name="timing_title">Waktu</string>
     <string name="label_saved_presets">Preset tersimpan</string>
     <string name="cd_remove_preset">Hapus preset</string>
     <string name="audio_preview_title">Audio jawab</string>
-    <string name="audio_preview_hint">Ketuk untuk mengubah atau menonaktifkan audio.</string>
-    <string name="audio_preview_mode_mp3_ivr">IVR folder MP3</string>
     <string name="audio_preview_mode_custom_ivr">IVR kustom</string>
-    <string name="audio_preview_mode_ivr_fallback">IVR + audio fallback</string>
     <string name="audio_preview_mode_selected_audio">Audio terpilih</string>
     <string name="audio_preview_mode_silent">Tidak ada audio jawab</string>
     <string name="audio_preview_selected_audio_fallback">Audio terpilih</string>
     <string name="audio_preview_silent_after_answer">Diam setelah dijawab</string>
-    <string name="audio_preview_mp3_ivr_helper">Saat panggilan diangkat, menu folder disebutin dan pilihan tombol bisa milih folder atau suara.</string>
-    <string name="audio_preview_mp3_ivr_missing_folder">IVR MP3 aktif, tapi belum ada folder dipilih. Nanti bakal disuruh milih folder.</string>
     <string name="audio_preview_custom_ivr_helper">Audio menu utama IVR diputar duluan. Pilihan tombol bisa pindah ke node IVR lain.</string>
     <string name="audio_preview_custom_ivr_missing_root_helper">Mode IVR sendiri aktif, tapi menu utama belum ada audio. Routing tombol masih bisa muter audio node lain.</string>
-    <string name="audio_preview_ivr_fallback_helper">Routing IVR sendiri aktif, tapi menu utama nggak punya audio. Audio fallback yang dipilih diputar duluan.</string>
-    <string name="audio_preview_ivr_silent_helper">Routing IVR sendiri aktif, tapi menu utama dan audio fallback kosong.</string>
     <string name="audio_preview_selected_audio_helper">Audio terpilih ini diputar saat panggilan diangkat.</string>
     <string name="audio_preview_selected_audio_missing_helper">Mode file audio aktif, tapi belum ada file dipilih. Pilih file di pengaturan.</string>
     <string name="audio_preview_silent_helper">Nggak ada audio, TTS, atau menu IVR yang bakal diputar setelah panggilan diangkat.</string>
     <string name="action_stop">Berhenti</string>
     <string name="action_play">Putar</string>
-    <string name="action_open_settings">Buka pengaturan</string>
     <string name="action_clear_audio">Hapus audio</string>
-    <string name="action_clear_folder">Hapus folder</string>
     <string name="action_change_audio">Ganti audio</string>
     <string name="action_choose_audio">Pilih audio</string>
     <string name="action_configure_ivr">Konfigurasi IVR</string>
-    <string name="action_clear_fallback_audio">Hapus fallback</string>
 
     <!-- Common actions -->
     <string name="action_cancel">Batal</string>
@@ -263,8 +210,6 @@
     <string name="default_audio_name">Bawaan</string>
     <string name="default_provider_name">Penyedia QCall</string>
     <string name="default_ivr_node_title">Menu</string>
-    <string name="default_caller_name">Penelepon Tidak Dikenal</string>
-    <string name="default_selected_folder">Folder terpilih</string>
     <string name="default_selected_audio">Audio terpilih</string>
 
     <!-- Notifications -->
@@ -295,7 +240,6 @@
 
     <!-- Misc labels -->
     <string name="label_unknown">Tidak Diketahui</string>
-    <string name="label_version_prefix">v</string>
     <string name="delay_now">Sekarang</string>
     <string name="settings_mapping_chip_label">%1$s → %2$s</string>
 
@@ -318,10 +262,6 @@
     <string name="status_preset_removed">Preset dihapus.</string>
     <string name="status_audio_selected">File audio dipilih: %s</string>
     <string name="status_audio_disabled">Audio di Panggilan dimatikan.</string>
-    <string name="status_mailbox_exported">Mailbox diekspor.</string>
-    <string name="status_export_failed">Ekspor gagal.</string>
-    <string name="status_mailbox_imported">Mailbox diimpor.</string>
-    <string name="status_import_failed">Impor gagal.</string>
     <string name="status_provider_saved">Penyedia tersimpan. Pastikan udah aktif di Akun Panggilan.</string>
     <string name="status_provider_register_failed">Nggak bisa daftarin penyedia. Cek izin telepon dan coba lagi.</string>
     <string name="status_grant_permissions_scheduling">Beri izin telepon dulu sebelum jadwalin.</string>
@@ -332,28 +272,13 @@
     <string name="status_triggering_now">Memicu panggilan masuk sekarang.</string>
     <string name="status_trigger_failed">Nggak bisa memicu panggilan. Aktifin penyedia di Akun Panggilan.</string>
     <string name="status_enable_exact_alarms">Aktifin alarm presisi buat jadwalin panggilan tepat waktu.</string>
-    <string name="status_select_mp3_ivr_folder">Pilih folder MP3 IVR buat pakai mode ini.</string>
     <string name="status_select_audio_file_first">Pilih file audio buat pakai mode ini.</string>
     <string name="status_answer_audio_silent">Audio jawab diset ke diam.</string>
     <string name="status_answer_audio_file">Audio jawab diset ke file terpilih.</string>
     <string name="status_answer_audio_custom_ivr">Audio jawab diset ke IVR sendiri.</string>
-    <string name="status_answer_audio_mp3_ivr">Audio jawab diset ke IVR folder MP3.</string>
     <string name="status_timer_cancelled">Timer dibatalkan.</string>
     <string name="status_call_scheduled_for">Panggilan dijadwalkan buat %s.</string>
     <string name="status_timer_started_for">Timer dimulai buat %s.</string>
-    <string name="tts_mp3_ivr_empty_folder">Folder yang dipilih nggak punya file audio atau subfolder.</string>
-    <string name="tts_mp3_ivr_menu_intro">Menu %1$s.</string>
-    <string name="tts_mp3_ivr_page_announcement">Halaman %1$d dari %2$d.</string>
-    <string name="tts_mp3_ivr_menu_item_folder">Tekan %1$d buat folder %2$s.</string>
-    <string name="tts_mp3_ivr_menu_item_audio">Tekan %1$d buat audio %2$s.</string>
-    <string name="tts_mp3_ivr_next_page_hint">Tekan pagar buat halaman berikutnya.</string>
-    <string name="tts_mp3_ivr_previous_page_hint">Tekan bintang buat halaman sebelumnya.</string>
-    <string name="tts_mp3_ivr_back_folder_hint">Tekan 0 buat balik ke folder sebelumnya.</string>
-    <string name="tts_mp3_ivr_no_next_page">Nggak ada halaman berikutnya.</string>
-    <string name="tts_mp3_ivr_no_previous_page">Nggak ada halaman sebelumnya.</string>
-    <string name="tts_mp3_ivr_root_folder">Kamu udah di folder utama.</string>
-    <string name="tts_mp3_ivr_invalid_selection">Pilihan nggak valid.</string>
-    <string name="tts_mp3_ivr_audio_failed">Nggak bisa muter file audio ini.</string>
 
     <!-- Alarm mode -->
     <string name="nav_mode_call">Panggilan</string>
@@ -417,4 +342,11 @@
     <string name="settings_ivr_keypress_broadcast_title">Keypress broadcasts</string>
     <string name="settings_ivr_keypress_broadcast_subtitle">Choose the keys that send automation broadcasts. Selected keys work on their own or with normal IVR actions.</string>
     <string name="label_private_number">Private number/No caller ID</string>
+    <string name="settings_language_title">App language</string>
+    <string name="settings_language_subtitle">Change the display language of the app.</string>
+    <string name="language_follow_system">Follow system</string>
+    <string name="language_follow_system_suffix">Follow system (%1$s)</string>
+    <string name="onboarding_language_title">Choose your language</string>
+    <string name="onboarding_language_subtitle">You can change this later in Settings.</string>
+    <string name="settings_category_app">App</string>
 </resources>

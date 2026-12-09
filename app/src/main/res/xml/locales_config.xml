@@ -35,5 +35,4 @@
     <locale android:name="uk-UA" />
     <locale android:name="vi-VN" />
     <locale android:name="zh-CN" />
-    <locale android:name="zh-TW" />
 </locale-config>

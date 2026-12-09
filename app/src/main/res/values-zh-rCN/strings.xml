@@ -43,7 +43,6 @@
 提醒一下：这是实验性功能，部分机型可能不生效，命令也可能因手机品牌不同而不一样。</string>
     <!-- Dashboard -->
     <string name="app_title">QCall</string>
-    <string name="app_subtitle">一键模拟来电，体面脱身</string>
     <string name="cd_open_settings">打开设置</string>
     <string name="action_cancel_call">取消来电</string>
     <string name="action_schedule_call">安排来电</string>
@@ -85,14 +84,10 @@
     <string name="settings_category_audio">音频</string>
     <string name="settings_category_call_behavior">来电行为</string>
     <string name="settings_select_audio_title">选择音频文件</string>
-    <string name="settings_select_audio_subtitle">当前：%s</string>
-    <string name="settings_use_default_audio_title">使用默认音频</string>
-    <string name="settings_use_default_audio_subtitle">关闭自定义音频播放。</string>
     <string name="settings_answer_audio_title">接通后音频</string>
     <string name="settings_answer_audio_summary_silent">接通后静音</string>
     <string name="settings_answer_audio_summary_file">音频文件：%s</string>
     <string name="settings_answer_audio_summary_custom_ivr">自定义按键 IVR</string>
-    <string name="settings_answer_audio_summary_mp3_ivr">MP3 文件夹 IVR：%s</string>
     <string name="settings_answer_audio_mode_silent_title">静音</string>
     <string name="settings_answer_audio_mode_silent_subtitle">接通来电后不播放任何声音。</string>
     <string name="settings_answer_audio_mode_file_title">音频文件</string>
@@ -100,12 +95,8 @@
     <string name="settings_answer_audio_mode_file_missing">请选择一个文件才能使用此模式。</string>
     <string name="settings_answer_audio_mode_custom_ivr_title">自定义按键（IVR）</string>
     <string name="settings_answer_audio_mode_custom_ivr_subtitle">使用你手动设置的按键映射和节点音频。</string>
-    <string name="settings_answer_audio_mode_mp3_ivr_title">MP3 文件夹 IVR</string>
-    <string name="settings_answer_audio_mode_mp3_ivr_subtitle">当前文件夹：%s</string>
-    <string name="settings_answer_audio_mode_mp3_ivr_missing">请选择一个文件夹才能使用此模式。</string>
     <string name="settings_answer_audio_silent_note">选这个模式后，之前选的音频和 IVR 菜单都不会生效，避免冲突。</string>
     <string name="settings_answer_audio_choose_file">选择文件</string>
-    <string name="settings_answer_audio_choose_folder">选择文件夹</string>
     <string name="settings_answer_audio_configure_keymap">设置按键映射</string>
     <string name="settings_call_ring_timeout_title">来电响铃时长</string>
     <string name="settings_call_ring_timeout_subtitle">普通模拟来电无人接听时，响多久后自动结束。</string>
@@ -123,7 +114,6 @@
     <string name="settings_default_caller_name_label">默认来电人姓名</string>
     <string name="settings_default_caller_number_label">默认来电号码</string>
     <string name="settings_default_delay_label">默认延迟</string>
-    <string name="settings_quick_triggers_audio_note">快捷触发使用上方“音频”区域的设置，包括你选的文件或默认播放方式。</string>
     <string name="settings_quick_triggers_audio_note_with_preset">快捷触发默认使用“音频”区域的设置。你也可以在下方为每个预设单独启用音频文件。</string>
     <string name="settings_open_accessibility_settings">打开无障碍设置</string>
     <string name="settings_accessibility_note">在里面开启 QCall 的无障碍服务，之后用系统的悬浮按钮或快捷方式就能立刻安排来电。</string>
@@ -140,37 +130,7 @@
     <string name="settings_apply_to_defaults">应用到默认值</string>
     <string name="settings_presets_note">预设会显示在桌面长按应用图标的快捷操作中，以及快捷设置磁贴里（预设 1-5）。</string>
     <string name="settings_automation_action_note">广播动作：`com.upnp.fakeCall.TRIGGER`，附带参数 `caller_name`、`caller_number` 和 `delay`。</string>
-    <string name="widget_contact_picker_title">星标联系人</string>
-    <string name="widget_timing_picker_title">时间</string>
-    <string name="widget_schedule_call">安排来电</string>
-    <string name="widget_open_app">打开 QCall</string>
-    <string name="widget_no_favorite_contacts">还没有星标联系人。在 QCall 里给联系人点上星标，就能用这个桌面小组件了。</string>
-    <string name="widget_no_favorite_contacts_short">无星标</string>
-    <string name="widget_star_contacts_hint">在 App 里给联系人点上星标。</string>
-    <string name="widget_call_cancelled">已取消安排的来电。</string>
-    <string name="widget_step_contact">第 1/3 步 • 选择联系人</string>
-    <string name="widget_step_timing">第 2/3 步 • 选择时间</string>
-    <string name="widget_step_action">第 3/3 步 • 确认操作</string>
-    <string name="widget_compact_summary">%1$s • %2$s</string>
-    <string name="widget_quick_presets_title">快捷预设</string>
-    <string name="widget_quick_preset_empty">还没有快捷预设。</string>
     <string name="settings_category_mailbox">自定义按键（IVR）</string>
-    <string name="settings_mailbox_hub_subtitle">支持自定义按键跳转，也可根据 MP3 文件夹自动生成语音菜单。</string>
-    <string name="settings_import_mailbox_title">导入 IVR XML</string>
-    <string name="settings_import_mailbox_subtitle">导入之前保存好的 IVR 菜单。</string>
-    <string name="settings_ivr_mode_title">IVR 模式</string>
-    <string name="settings_ivr_mode_subtitle">自定义模式：自己设置每个按键对应哪个菜单；MP3 模式：自动把文件夹里的音频排好按键，还会语音报菜单。</string>
-    <string name="settings_ivr_mode_custom">自定义模式</string>
-    <string name="settings_ivr_mode_mp3">MP3 播放器模式</string>
-    <string name="settings_mp3_ivr_mode_title">MP3 播放器 IVR 模式</string>
-    <string name="settings_mp3_ivr_mode_subtitle">自动给所选文件夹里的音频排好按键，接通后语音报菜单。</string>
-    <string name="settings_mp3_ivr_folder_title">选择 MP3 IVR 文件夹</string>
-    <string name="settings_mp3_ivr_folder_subtitle">当前文件夹：%s</string>
-    <string name="settings_mp3_ivr_clear_folder_title">清除 MP3 IVR 文件夹</string>
-    <string name="settings_mp3_ivr_clear_folder_subtitle">禁用基于文件夹的 IVR 导航。</string>
-    <string name="settings_mp3_ivr_no_folder_selected">未选择文件夹</string>
-    <string name="settings_export_mailbox_title">导出 IVR XML</string>
-    <string name="settings_export_mailbox_subtitle">把你配好的 IVR 菜单导出来备份或分享。</string>
     <string name="settings_add_node_title">添加菜单节点</string>
     <string name="settings_add_node_subtitle">创建一个新的 IVR 菜单。</string>
     <string name="settings_no_mailbox_nodes">还没有 IVR 节点。</string>
@@ -213,40 +173,27 @@
     <string name="label_caller_number">来电号码</string>
     <string name="action_select_contact">选择联系人</string>
     <string name="selected_short">已选择</string>
-    <string name="selected_contact_title">已选联系人</string>
-    <string name="pinned_contacts_title">置顶联系人</string>
-    <string name="recent_contacts_title">最近联系人</string>
     <string name="hint_shown_on_incoming_call">显示在来电界面上。</string>
     <string name="timing_title">时间</string>
     <string name="label_saved_presets">已保存的预设</string>
     <string name="cd_remove_preset">移除预设</string>
     <string name="audio_preview_title">音频预览</string>
-    <string name="audio_preview_hint">点击更换或关闭音频。</string>
-    <string name="audio_preview_mode_mp3_ivr">MP3 IVR 文件夹</string>
     <string name="audio_preview_mode_custom_ivr">自定义 IVR</string>
-    <string name="audio_preview_mode_ivr_fallback">IVR + 备用音频</string>
     <string name="audio_preview_mode_selected_audio">已选音频</string>
     <string name="audio_preview_mode_silent">无接通音频</string>
     <string name="audio_preview_selected_audio_fallback">已选音频</string>
     <string name="audio_preview_silent_after_answer">接通后静音</string>
-    <string name="audio_preview_mp3_ivr_helper">接通后来电会播报文件夹菜单，按数字键选择文件夹或声音。</string>
-    <string name="audio_preview_mp3_ivr_missing_folder">已经开启 MP3 菜单模式，但还没选文件夹。接通后会提醒你选。</string>
     <string name="audio_preview_custom_ivr_helper">先播放 IVR 根节点音频，按数字键可切换到其他 IVR 节点。</string>
     <string name="audio_preview_custom_ivr_missing_root_helper">自定义 IVR 已启用，但根节点还没有音频。接通后按键仍可播放节点音频。</string>
-    <string name="audio_preview_ivr_fallback_helper">自定义 IVR 路由已启用，但根节点没有音频。会先播放所选的备用音频。</string>
-    <string name="audio_preview_ivr_silent_helper">自定义 IVR 路由已启用，但根节点和备用音频都是空的。</string>
     <string name="audio_preview_selected_audio_helper">接通来电后会播放这段所选音频。</string>
     <string name="audio_preview_selected_audio_missing_helper">音频文件模式已启用，但还没选文件。请在设置中选择。</string>
     <string name="audio_preview_silent_helper">接通来电后不会播放音频、语音或 IVR 菜单。</string>
     <string name="action_stop">停止</string>
     <string name="action_play">播放</string>
-    <string name="action_open_settings">打开设置</string>
     <string name="action_clear_audio">清除音频</string>
-    <string name="action_clear_folder">清除文件夹</string>
     <string name="action_change_audio">更换音频</string>
     <string name="action_choose_audio">选择音频</string>
     <string name="action_configure_ivr">设置 IVR</string>
-    <string name="action_clear_fallback_audio">清除备用音频</string>
     <!-- Common actions -->
     <string name="action_cancel">取消</string>
     <string name="action_remove">移除</string>
@@ -261,8 +208,6 @@
     <string name="default_audio_name">默认</string>
     <string name="default_provider_name">QCall 服务</string>
     <string name="default_ivr_node_title">菜单</string>
-    <string name="default_caller_name">未知来电</string>
-    <string name="default_selected_folder">已选文件夹</string>
     <string name="default_selected_audio">已选音频</string>
     <!-- Notifications -->
     <string name="notification_channel_scheduler">QCall 定时</string>
@@ -289,7 +234,6 @@
     <string name="cd_dismiss_update">关闭更新提示</string>
     <!-- Misc labels -->
     <string name="label_unknown">未知</string>
-    <string name="label_version_prefix">v</string>
     <string name="delay_now">立即</string>
     <string name="settings_mapping_chip_label">%1$s → %2$s</string>
     <!-- Status messages -->
@@ -311,10 +255,6 @@
     <string name="status_preset_removed">预设已移除。</string>
     <string name="status_audio_selected">已选择音频文件：%s</string>
     <string name="status_audio_disabled">来电音频已关闭。</string>
-    <string name="status_mailbox_exported">IVR 已导出。</string>
-    <string name="status_export_failed">导出失败。</string>
-    <string name="status_mailbox_imported">IVR 已导入。</string>
-    <string name="status_import_failed">导入失败。</string>
     <string name="status_provider_saved">服务已保存。请到系统通话账户里确认它已经开启。</string>
     <string name="status_provider_register_failed">无法注册服务。请检查电话权限后重试。</string>
     <string name="status_grant_permissions_scheduling">安排来电前请先授予电话权限。</string>
@@ -325,28 +265,13 @@
     <string name="status_triggering_now">正在启动模拟来电。</string>
     <string name="status_trigger_failed">来电启动失败。请到系统通话账户里开启服务。</string>
     <string name="status_enable_exact_alarms">开启精确闹钟，才能设置准点来电。</string>
-    <string name="status_select_mp3_ivr_folder">要先选一个 MP3 文件夹，才能用这个模式。</string>
     <string name="status_select_audio_file_first">要先选好音频文件，才能用这个模式。</string>
     <string name="status_answer_audio_silent">接通音频已设为静音。</string>
     <string name="status_answer_audio_file">接通音频已设为所选文件。</string>
     <string name="status_answer_audio_custom_ivr">接通音频已设为自定义 IVR。</string>
-    <string name="status_answer_audio_mp3_ivr">接通音频已设为 MP3 文件夹 IVR。</string>
     <string name="status_timer_cancelled">计时器已取消。</string>
     <string name="status_call_scheduled_for">来电已安排在 %s。</string>
     <string name="status_timer_started_for">计时器已设为 %s。</string>
-    <string name="tts_mp3_ivr_empty_folder">所选文件夹里没有音频文件或子文件夹。</string>
-    <string name="tts_mp3_ivr_menu_intro">%1$s 菜单。</string>
-    <string name="tts_mp3_ivr_page_announcement">第 %1$d 页，共 %2$d 页。</string>
-    <string name="tts_mp3_ivr_menu_item_folder">按 %1$d 选择文件夹 %2$s。</string>
-    <string name="tts_mp3_ivr_menu_item_audio">按 %1$d 选择音频 %2$s。</string>
-    <string name="tts_mp3_ivr_next_page_hint">按井号键查看下一页。</string>
-    <string name="tts_mp3_ivr_previous_page_hint">按星号键查看上一页。</string>
-    <string name="tts_mp3_ivr_back_folder_hint">按 0 返回上一级文件夹。</string>
-    <string name="tts_mp3_ivr_no_next_page">没有下一页。</string>
-    <string name="tts_mp3_ivr_no_previous_page">没有上一页。</string>
-    <string name="tts_mp3_ivr_root_folder">已经在根目录了。</string>
-    <string name="tts_mp3_ivr_invalid_selection">选择无效。</string>
-    <string name="tts_mp3_ivr_audio_failed">无法播放此音频文件。</string>
     <!-- Alarm mode -->
     <string name="nav_mode_call">来电</string>
     <string name="nav_mode_alarm">闹钟</string>
@@ -417,4 +342,11 @@
     <string name="settings_ivr_keypress_broadcast_title">按键广播</string>
     <string name="settings_restart_setup_subtitle">重新检查权限、通话账户、SIM 卡名称和电池设置。</string>
     <string name="settings_restart_setup_title">重新运行设置向导</string>
+    <string name="settings_language_title">应用语言</string>
+    <string name="settings_language_subtitle">更改 App 的显示语言。</string>
+    <string name="language_follow_system">跟随系统</string>
+    <string name="language_follow_system_suffix">跟随系统（%1$s）</string>
+    <string name="onboarding_language_title">选择你的语言</string>
+    <string name="onboarding_language_subtitle">之后可以在设置里随时更改。</string>
+    <string name="settings_category_app">应用</string>
 </resources>

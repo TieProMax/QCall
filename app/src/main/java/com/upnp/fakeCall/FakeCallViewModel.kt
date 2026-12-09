@@ -13,7 +13,6 @@ import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.ContactsContract
-import android.provider.DocumentsContract
 import android.provider.Settings
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
@@ -79,8 +78,7 @@ data class SimProviderOption(
 enum class AnswerAudioMode {
     SILENT,
     AUDIO_FILE,
-    CUSTOM_IVR,
-    MP3_IVR
+    CUSTOM_IVR
 }
 
 data class FakeCallUiState(
@@ -118,9 +116,6 @@ data class FakeCallUiState(
     val callRingTimeoutSeconds: Int = 45,
     val alarmRingTimeoutSeconds: Int = 0,
     val alarmModeItems: List<AlarmModeItem> = emptyList(),
-    val isMp3IvrModeEnabled: Boolean = false,
-    val mp3IvrFolderUri: String = "",
-    val mp3IvrFolderName: String = "",
     val ivrKeyBroadcastKeys: Set<Char> = emptySet(),
     val startupUpdate: ReleaseInfo? = null
 )
@@ -128,7 +123,7 @@ data class FakeCallUiState(
 class FakeCallViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun str(id: Int, vararg args: Any): String =
-        getApplication<Application>().getString(id, *args)
+        AppLocale.wrap(getApplication()).getString(id, *args)
 
     private val telecomHelper = TelecomHelper(application)
     private val prefs = application.getSharedPreferences(PREFS_NAME, 0)
@@ -186,12 +181,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             alarmRingTimeoutSeconds = prefs.getInt(KEY_ALARM_RING_TIMEOUT_SECONDS, DEFAULT_ALARM_RING_TIMEOUT_SECONDS)
                 .coerceAtLeast(0),
             alarmModeItems = initialAlarmModeItems,
-            isMp3IvrModeEnabled = prefs.getBoolean(KEY_MP3_IVR_MODE_ENABLED, false),
-            mp3IvrFolderUri = prefs.getString(KEY_MP3_IVR_FOLDER_URI, "").orEmpty(),
-            mp3IvrFolderName = prefs.getString(
-                KEY_MP3_IVR_FOLDER_NAME,
-                application.getString(R.string.settings_mp3_ivr_no_folder_selected)
-            ).orEmpty(),
             ivrKeyBroadcastKeys = initialIvrKeyBroadcastKeys
         )
     )
@@ -792,7 +781,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             .putString(KEY_AUDIO_URI, uri.toString())
             .putString(KEY_AUDIO_NAME, displayName)
             .putString(KEY_ANSWER_AUDIO_MODE, AnswerAudioMode.AUDIO_FILE.name)
-            .putBoolean(KEY_MP3_IVR_MODE_ENABLED, false)
             .apply()
 
         _uiState.update {
@@ -800,7 +788,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                 answerAudioMode = AnswerAudioMode.AUDIO_FILE,
                 selectedAudioUri = uri.toString(),
                 selectedAudioName = displayName,
-                isMp3IvrModeEnabled = false,
                 statusMessage = str(R.string.status_audio_selected, displayName)
             )
         }
@@ -834,26 +821,18 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             _uiState.update { it.copy(statusMessage = str(R.string.status_select_audio_file_first)) }
             return
         }
-        if (mode == AnswerAudioMode.MP3_IVR && state.mp3IvrFolderUri.isBlank()) {
-            _uiState.update { it.copy(statusMessage = str(R.string.status_select_mp3_ivr_folder)) }
-            return
-        }
-
         prefs.edit()
             .putString(KEY_ANSWER_AUDIO_MODE, mode.name)
-            .putBoolean(KEY_MP3_IVR_MODE_ENABLED, mode == AnswerAudioMode.MP3_IVR)
             .apply()
 
         _uiState.update {
             it.copy(
                 answerAudioMode = mode,
-                isMp3IvrModeEnabled = mode == AnswerAudioMode.MP3_IVR,
                 statusMessage = str(
                     when (mode) {
                         AnswerAudioMode.SILENT -> R.string.status_answer_audio_silent
                         AnswerAudioMode.AUDIO_FILE -> R.string.status_answer_audio_file
                         AnswerAudioMode.CUSTOM_IVR -> R.string.status_answer_audio_custom_ivr
-                        AnswerAudioMode.MP3_IVR -> R.string.status_answer_audio_mp3_ivr
                     }
                 )
             )
@@ -957,83 +936,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
     fun onIvrKeyBroadcastEnabledChange(key: Char, enabled: Boolean) {
         val updated = IvrKeyPressBroadcastSettings.setEnabled(getApplication(), key, enabled)
         _uiState.update { it.copy(ivrKeyBroadcastKeys = updated) }
-    }
-
-    fun exportIvrConfig(uri: Uri?) {
-        if (uri == null) return
-        val config = uiState.value.ivrConfig ?: return
-        val xml = ivrStore.serialize(config)
-        runCatching {
-            getApplication<Application>().contentResolver.openOutputStream(uri, "w")?.use { out ->
-                out.write(xml.toByteArray())
-            }
-            _uiState.update { it.copy(statusMessage = str(R.string.status_mailbox_exported)) }
-        }.onFailure {
-            _uiState.update { it.copy(statusMessage = str(R.string.status_export_failed)) }
-        }
-    }
-
-    fun importIvrConfig(uri: Uri?) {
-        if (uri == null) return
-        val resolver = getApplication<Application>().contentResolver
-        runCatching {
-            val xml = resolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }.orEmpty()
-            val parsed = ivrStore.parse(xml) ?: error("Invalid IVR config")
-            ivrStore.save(getApplication(), parsed)
-            _uiState.update { it.copy(ivrConfig = parsed, statusMessage = str(R.string.status_mailbox_imported)) }
-        }.onFailure {
-            _uiState.update { it.copy(statusMessage = str(R.string.status_import_failed)) }
-        }
-    }
-
-    fun onMp3IvrModeEnabledChange(enabled: Boolean) {
-        onAnswerAudioModeChange(if (enabled) AnswerAudioMode.MP3_IVR else AnswerAudioMode.SILENT)
-    }
-
-    fun onMp3IvrFolderSelected(uri: Uri?) {
-        if (uri == null) return
-        val resolver = getApplication<Application>().contentResolver
-        runCatching {
-            resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        val folderName = readableTreeLabel(uri)
-        prefs.edit()
-            .putString(KEY_MP3_IVR_FOLDER_URI, uri.toString())
-            .putString(KEY_MP3_IVR_FOLDER_NAME, folderName)
-            .putString(KEY_ANSWER_AUDIO_MODE, AnswerAudioMode.MP3_IVR.name)
-            .putBoolean(KEY_MP3_IVR_MODE_ENABLED, true)
-            .apply()
-        _uiState.update {
-            it.copy(
-                answerAudioMode = AnswerAudioMode.MP3_IVR,
-                isMp3IvrModeEnabled = true,
-                mp3IvrFolderUri = uri.toString(),
-                mp3IvrFolderName = folderName,
-                statusMessage = str(R.string.status_answer_audio_mp3_ivr)
-            )
-        }
-    }
-
-    fun clearMp3IvrFolderSelection() {
-        val nextMode = if (uiState.value.answerAudioMode == AnswerAudioMode.MP3_IVR) {
-            AnswerAudioMode.SILENT
-        } else {
-            uiState.value.answerAudioMode
-        }
-        prefs.edit()
-            .remove(KEY_MP3_IVR_FOLDER_URI)
-            .putString(KEY_MP3_IVR_FOLDER_NAME, str(R.string.settings_mp3_ivr_no_folder_selected))
-            .putString(KEY_ANSWER_AUDIO_MODE, nextMode.name)
-            .putBoolean(KEY_MP3_IVR_MODE_ENABLED, false)
-            .apply()
-        _uiState.update {
-            it.copy(
-                answerAudioMode = nextMode,
-                isMp3IvrModeEnabled = false,
-                mp3IvrFolderUri = "",
-                mp3IvrFolderName = str(R.string.settings_mp3_ivr_no_folder_selected)
-            )
-        }
     }
 
     fun saveProvider() {
@@ -1472,14 +1374,12 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
 
     private fun loadAnswerAudioMode(context: Context): AnswerAudioMode {
         val selectedAudioUri = prefs.getString(KEY_AUDIO_URI, "").orEmpty()
-        val mp3FolderUri = prefs.getString(KEY_MP3_IVR_FOLDER_URI, "").orEmpty()
         val storedMode = prefs.getString(KEY_ANSWER_AUDIO_MODE, "").orEmpty()
         val parsedMode = runCatching { AnswerAudioMode.valueOf(storedMode) }.getOrNull()
         val legacyMode = if (parsedMode == null) {
             val ivrConfig = ivrStore.load(context)
             val rootNode = ivrConfig?.nodes?.get(ivrConfig.rootId)
             when {
-                prefs.getBoolean(KEY_MP3_IVR_MODE_ENABLED, false) && mp3FolderUri.isNotBlank() -> AnswerAudioMode.MP3_IVR
                 rootNode?.audioUri?.isNotBlank() == true -> AnswerAudioMode.CUSTOM_IVR
                 selectedAudioUri.isNotBlank() -> AnswerAudioMode.AUDIO_FILE
                 ivrConfig?.nodes?.isNotEmpty() == true -> AnswerAudioMode.CUSTOM_IVR
@@ -1491,13 +1391,11 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
 
         val normalized = when (legacyMode) {
             AnswerAudioMode.AUDIO_FILE -> if (selectedAudioUri.isNotBlank()) legacyMode else AnswerAudioMode.SILENT
-            AnswerAudioMode.MP3_IVR -> if (mp3FolderUri.isNotBlank()) legacyMode else AnswerAudioMode.SILENT
             else -> legacyMode
         }
 
         prefs.edit()
             .putString(KEY_ANSWER_AUDIO_MODE, normalized.name)
-            .putBoolean(KEY_MP3_IVR_MODE_ENABLED, normalized == AnswerAudioMode.MP3_IVR)
             .apply()
 
         return normalized
@@ -1640,17 +1538,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                 }
         }.getOrNull()
         return displayName ?: fallbackNameFromUri(uri)
-    }
-
-    private fun readableTreeLabel(uri: Uri): String {
-        val treeDocId = DocumentsContract.getTreeDocumentId(uri)
-        if (treeDocId.isBlank()) return str(R.string.default_selected_folder)
-        val parts = treeDocId.split(':', limit = 2)
-        return when {
-            parts.size == 2 && parts[0] == "primary" && parts[1].isNotBlank() -> parts[1]
-            parts.size == 2 && parts[1].isNotBlank() -> parts[1]
-            else -> treeDocId
-        }
     }
 
     private fun resolveContactFromUri(uri: Uri): CallContact? {
@@ -1928,9 +1815,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         private const val KEY_ANSWER_AUDIO_MODE = "answer_audio_mode"
         private const val KEY_AUDIO_URI = "audio_uri"
         private const val KEY_AUDIO_NAME = "audio_name"
-        private const val KEY_MP3_IVR_MODE_ENABLED = "mp3_ivr_mode_enabled"
-        private const val KEY_MP3_IVR_FOLDER_URI = "mp3_ivr_folder_uri"
-        private const val KEY_MP3_IVR_FOLDER_NAME = "mp3_ivr_folder_name"
         private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
         private const val KEY_QUICK_TRIGGER_PRESET_NAME = "quick_trigger_preset_name"
         private const val KEY_CALL_RING_TIMEOUT_SECONDS = "call_ring_timeout_seconds"

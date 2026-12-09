@@ -31,6 +31,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WarningAmber
@@ -63,6 +65,8 @@ import com.upnp.fakeCall.ui.components.AnimatedIcon
 import com.upnp.fakeCall.ui.components.ExpressiveButton
 import com.upnp.fakeCall.ui.components.ExpressiveCardShape
 import com.upnp.fakeCall.ui.components.expressiveSpring
+import com.upnp.fakeCall.ui.components.LanguagePickerDialog
+import com.upnp.fakeCall.ui.components.currentLanguageLabel
 
 @Composable
 fun OnboardingScreen(
@@ -81,6 +85,7 @@ fun OnboardingScreen(
     val romFamily = BatterySetupNavigator.detectRomFamily()
     val canFinish = permissionsReady && callingAccountReady
     var showSimProviderDialog by remember { mutableStateOf(false) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
     var simProviderOptions by remember { mutableStateOf<List<SimProviderOption>>(emptyList()) }
     val legacyAdbCommand = stringResource(R.string.onboarding_adb_command)
     val telecomUiAdbCommand = stringResource(R.string.onboarding_adb_command_telecomui)
@@ -140,6 +145,46 @@ fun OnboardingScreen(
                 }
             }
 
+            item {
+                Surface(
+                    onClick = { showLanguageDialog = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = ExpressiveCardShape,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        AnimatedIcon(
+                            imageVector = Icons.Outlined.Language,
+                            contentDescription = null,
+                            shape = androidx.compose.foundation.shape.CircleShape,
+                            backgroundColor = MaterialTheme.colorScheme.primaryContainer,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.onboarding_language_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = currentLanguageLabel(),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        androidx.compose.material3.Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
             item {
                 FeatureCard()
             }
@@ -387,6 +432,10 @@ fun OnboardingScreen(
                 Spacer(modifier = Modifier.height(12.dp))
             }
         }
+    }
+
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = { showLanguageDialog = false })
     }
 
     if (showSimProviderDialog) {

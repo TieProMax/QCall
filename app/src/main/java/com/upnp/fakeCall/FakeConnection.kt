@@ -41,7 +41,6 @@ class FakeConnection(
     private var ttsEngine: TextToSpeech? = null
     private var pendingTtsRequest: TtsRequest? = null
     private var repeatingTtsMessage: String? = null
-    private val folderNavStack = mutableListOf<FolderNavState>()
     private val runtimeOverrides: RuntimeOverrides = consumeRuntimeOverrides()
     private val ringTimeoutHandler = Handler(Looper.getMainLooper())
     private val ringTimeoutRunnable = Runnable {
@@ -166,7 +165,6 @@ class FakeConnection(
             disconnectWithCause(DisconnectCause.LOCAL)
             return
         }
-        if (handleFolderModeDtmf(c)) return
         val machine = ivrStateMachine ?: return
         val next = machine.handleDtmf(c) ?: return
         val uriString = next.audioUri
@@ -203,7 +201,6 @@ class FakeConnection(
         }
         stopAndReleasePlayer()
         shutdownTts()
-        folderNavStack.clear()
         runCatching {
             audioManager.mode = AudioManager.MODE_NORMAL
         }
@@ -283,9 +280,6 @@ class FakeConnection(
             AnswerAudioMode.CUSTOM_IVR -> {
                 startCustomIvrMode(audioAttributes)
             }
-            AnswerAudioMode.MP3_IVR -> {
-                startFolderMode()
-            }
         }
     }
 
@@ -308,226 +302,6 @@ class FakeConnection(
         if (!started) {
             Log.e(TAG, "Failed to start custom IVR root audio for uri=$ivrAudio")
         }
-    }
-
-    private fun startFolderMode() {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-        ivrStateMachine = null
-        val rootUri = prefs.getString(KEY_MP3_IVR_FOLDER_URI, "")
-            .orEmpty()
-            .takeIf { it.isNotBlank() }
-            ?.let { runCatching { Uri.parse(it) }.getOrNull() }
-        if (rootUri == null) {
-            folderNavStack.clear()
-            speakFolderPrompt(context.getString(R.string.status_select_mp3_ivr_folder))
-            return
-        }
-
-        val rootName = prefs.getString(
-            KEY_MP3_IVR_FOLDER_NAME,
-            context.getString(R.string.settings_mp3_ivr_no_folder_selected)
-        ).orEmpty().ifBlank { context.getString(R.string.settings_mp3_ivr_no_folder_selected) }
-
-        val entries = listFolderEntries(rootUri)
-        folderNavStack.clear()
-        folderNavStack.add(
-            FolderNavState(
-                folderUri = rootUri,
-                folderName = rootName,
-                entries = entries
-            )
-        )
-        if (entries.isEmpty()) {
-            speakFolderPrompt(context.getString(R.string.tts_mp3_ivr_empty_folder))
-            return
-        }
-
-        speakCurrentFolderMenu()
-    }
-
-    private fun handleFolderModeDtmf(digit: Char): Boolean {
-        val current = folderNavStack.lastOrNull() ?: return false
-        when (digit) {
-            '#' -> {
-                val hasNext = (current.pageIndex + 1) * FOLDER_PAGE_SIZE < current.entries.size
-                if (hasNext) {
-                    current.pageIndex += 1
-                } else {
-                    speakFolderPrompt(context.getString(R.string.tts_mp3_ivr_no_next_page))
-                }
-                speakCurrentFolderMenu()
-                return true
-            }
-            '*' -> {
-                if (current.pageIndex > 0) {
-                    current.pageIndex -= 1
-                } else {
-                    speakFolderPrompt(context.getString(R.string.tts_mp3_ivr_no_previous_page))
-                }
-                speakCurrentFolderMenu()
-                return true
-            }
-            '0' -> {
-                if (folderNavStack.size > 1) {
-                    folderNavStack.removeAt(folderNavStack.lastIndex)
-                    speakCurrentFolderMenu()
-                } else {
-                    speakFolderPrompt(context.getString(R.string.tts_mp3_ivr_root_folder))
-                }
-                return true
-            }
-            in '1'..'9' -> {
-                val item = currentPageEntries(current).getOrNull(digit - '1')
-                if (item == null) {
-                    speakFolderPrompt(context.getString(R.string.tts_mp3_ivr_invalid_selection))
-                    return true
-                }
-                if (item.isDirectory) {
-                    openFolderEntry(item)
-                } else {
-                    playFolderAudioEntry(item)
-                }
-                return true
-            }
-            else -> return true
-        }
-    }
-
-    private fun openFolderEntry(entry: FolderNavEntry) {
-        val nestedEntries = listFolderEntries(entry.uri)
-        folderNavStack.add(
-            FolderNavState(
-                folderUri = entry.uri,
-                folderName = entry.displayName,
-                entries = nestedEntries
-            )
-        )
-        if (nestedEntries.isEmpty()) {
-            speakFolderPrompt(context.getString(R.string.tts_mp3_ivr_empty_folder))
-        }
-        speakCurrentFolderMenu()
-    }
-
-    private fun playFolderAudioEntry(entry: FolderNavEntry) {
-        val attrs = ivrAudioAttributes ?: buildVoiceAudioAttributes()
-        runCatching { ttsEngine?.stop() }
-        stopAndReleasePlayer()
-        val started = startPlayerFromUri(
-            uri = entry.uri,
-            audioAttributes = attrs,
-            loop = false,
-            onCompletion = { speakCurrentFolderMenu() }
-        )
-        if (!started) {
-            speakFolderPrompt(context.getString(R.string.tts_mp3_ivr_audio_failed))
-        }
-    }
-
-    private fun speakCurrentFolderMenu() {
-        val state = folderNavStack.lastOrNull() ?: return
-        val entries = currentPageEntries(state)
-        if (entries.isEmpty()) {
-            speakFolderPrompt(context.getString(R.string.tts_mp3_ivr_empty_folder))
-            return
-        }
-
-        val promptParts = mutableListOf<String>()
-        promptParts += context.getString(R.string.tts_mp3_ivr_menu_intro, state.folderName)
-        val totalPages = ((state.entries.size - 1) / FOLDER_PAGE_SIZE) + 1
-        if (totalPages > 1) {
-            promptParts += context.getString(
-                R.string.tts_mp3_ivr_page_announcement,
-                state.pageIndex + 1,
-                totalPages
-            )
-        }
-
-        entries.forEachIndexed { index, entry ->
-            val key = index + 1
-            promptParts += if (entry.isDirectory) {
-                context.getString(R.string.tts_mp3_ivr_menu_item_folder, key, entry.displayName)
-            } else {
-                context.getString(R.string.tts_mp3_ivr_menu_item_audio, key, entry.displayName)
-            }
-        }
-
-        if ((state.pageIndex + 1) * FOLDER_PAGE_SIZE < state.entries.size) {
-            promptParts += context.getString(R.string.tts_mp3_ivr_next_page_hint)
-        }
-        if (state.pageIndex > 0) {
-            promptParts += context.getString(R.string.tts_mp3_ivr_previous_page_hint)
-        }
-        if (folderNavStack.size > 1) {
-            promptParts += context.getString(R.string.tts_mp3_ivr_back_folder_hint)
-        }
-
-        speakFolderPrompt(promptParts.joinToString(" "))
-    }
-
-    private fun currentPageEntries(state: FolderNavState): List<FolderNavEntry> {
-        val from = state.pageIndex * FOLDER_PAGE_SIZE
-        if (from >= state.entries.size) return emptyList()
-        return state.entries.drop(from).take(FOLDER_PAGE_SIZE)
-    }
-
-    private fun listFolderEntries(folderUri: Uri): List<FolderNavEntry> {
-        val resolver = context.contentResolver
-        val folderId = runCatching { DocumentsContract.getDocumentId(folderUri) }.getOrElse {
-            DocumentsContract.getTreeDocumentId(folderUri)
-        }
-        val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(folderUri, folderId)
-
-        val entries = mutableListOf<FolderNavEntry>()
-        val projection = arrayOf(
-            DocumentsContract.Document.COLUMN_DOCUMENT_ID,
-            DocumentsContract.Document.COLUMN_DISPLAY_NAME,
-            DocumentsContract.Document.COLUMN_MIME_TYPE
-        )
-
-        runCatching {
-            resolver.query(childrenUri, projection, null, null, null)?.use { cursor ->
-                val idCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
-                val nameCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DISPLAY_NAME)
-                val mimeCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_MIME_TYPE)
-                while (cursor.moveToNext()) {
-                    val docId = if (idCol >= 0) cursor.getString(idCol) else null
-                    val name = if (nameCol >= 0) cursor.getString(nameCol) else null
-                    val mime = if (mimeCol >= 0) cursor.getString(mimeCol) else null
-                    if (docId.isNullOrBlank()) continue
-                    val isDirectory = mime == DocumentsContract.Document.MIME_TYPE_DIR
-                    val isAudio = !isDirectory && looksLikeAudio(mime, name)
-                    if (!isDirectory && !isAudio) continue
-
-                    val childUri = DocumentsContract.buildDocumentUriUsingTree(folderUri, docId)
-                    entries += FolderNavEntry(
-                        uri = childUri,
-                        displayName = name.orEmpty().ifBlank { context.getString(R.string.label_unknown) },
-                        isDirectory = isDirectory
-                    )
-                }
-            }
-        }
-
-        return entries.sortedWith(
-            compareByDescending<FolderNavEntry> { it.isDirectory }
-                .thenBy { it.displayName.lowercase(Locale.getDefault()) }
-        )
-    }
-
-    private fun looksLikeAudio(mimeType: String?, displayName: String?): Boolean {
-        if (mimeType?.startsWith("audio/") == true) return true
-        val lowerName = displayName.orEmpty().lowercase(Locale.getDefault())
-        return lowerName.endsWith(".mp3") ||
-            lowerName.endsWith(".wav") ||
-            lowerName.endsWith(".m4a") ||
-            lowerName.endsWith(".aac") ||
-            lowerName.endsWith(".ogg") ||
-            lowerName.endsWith(".flac")
-    }
-
-    private fun speakFolderPrompt(message: String) {
-        speakPrompt(message, repeat = false)
     }
 
     private fun speakPrompt(message: String, repeat: Boolean) {
@@ -658,20 +432,14 @@ class FakeConnection(
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val stored = prefs.getString(KEY_ANSWER_AUDIO_MODE, "").orEmpty()
         val selectedAudioUri = prefs.getString(KEY_AUDIO_URI, "").orEmpty()
-        val mp3FolderUri = prefs.getString(KEY_MP3_IVR_FOLDER_URI, "").orEmpty()
         val parsed = runCatching { AnswerAudioMode.valueOf(stored) }.getOrNull()
         val legacyMode = if (parsed == null) {
-            when {
-                prefs.getBoolean(KEY_MP3_IVR_MODE_ENABLED, false) && mp3FolderUri.isNotBlank() -> AnswerAudioMode.MP3_IVR
-                selectedAudioUri.isNotBlank() -> AnswerAudioMode.AUDIO_FILE
-                else -> AnswerAudioMode.SILENT
-            }
+            if (selectedAudioUri.isNotBlank()) AnswerAudioMode.AUDIO_FILE else AnswerAudioMode.SILENT
         } else {
             parsed
         }
         return when (legacyMode) {
             AnswerAudioMode.AUDIO_FILE -> if (selectedAudioUri.isNotBlank()) legacyMode else AnswerAudioMode.SILENT
-            AnswerAudioMode.MP3_IVR -> if (mp3FolderUri.isNotBlank()) legacyMode else AnswerAudioMode.SILENT
             else -> legacyMode
         }
     }
@@ -850,10 +618,6 @@ class FakeConnection(
         private const val KEY_RUNTIME_SNOOZE_PROVIDER_NAME = "runtime_snooze_provider_name"
         private const val RUNTIME_MESSAGE_MODE_CUSTOM = "custom_audio"
         private const val RUNTIME_MESSAGE_MODE_TTS = "tts"
-        private const val KEY_MP3_IVR_MODE_ENABLED = "mp3_ivr_mode_enabled"
-        private const val KEY_MP3_IVR_FOLDER_URI = "mp3_ivr_folder_uri"
-        private const val KEY_MP3_IVR_FOLDER_NAME = "mp3_ivr_folder_name"
-        private const val FOLDER_PAGE_SIZE = 9
         private const val TTS_REPEAT_UTTERANCE_ID = "alarm_tts_repeat"
         private const val TTS_REPEAT_DELAY_MILLIS = 750L
         private const val KEY_PRIVATE_NUMBER = "private_number"
@@ -865,19 +629,6 @@ class FakeConnection(
 private data class TtsRequest(
     val message: String,
     val repeat: Boolean
-)
-
-private data class FolderNavEntry(
-    val uri: Uri,
-    val displayName: String,
-    val isDirectory: Boolean
-)
-
-private data class FolderNavState(
-    val folderUri: Uri,
-    val folderName: String,
-    val entries: List<FolderNavEntry>,
-    var pageIndex: Int = 0
 )
 
 private enum class RuntimeMessageMode {

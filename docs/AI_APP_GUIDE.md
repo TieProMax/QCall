@@ -14,7 +14,7 @@ The core behavior pipeline is:
 4. For delayed calls, the app schedules an exact `AlarmManager` broadcast.
 5. The broadcast receiver registers/verifies the phone account and triggers the incoming call.
 6. `FakeCallConnectionService` creates a `FakeConnection`.
-7. `FakeConnection` controls ringing timeout, answer/reject/disconnect behavior, playback, IVR, alarm TTS, snooze, audio routing, and optional microphone recording.
+7. `FakeConnection` controls ringing timeout, answer/reject/disconnect behavior, playback, IVR, alarm TTS, snooze, audio routing.
 
 The app is a single-module Android project using Kotlin, Jetpack Compose, Material 3, AndroidX Navigation Compose, lifecycle ViewModel/state flows, Android Telecom, AlarmManager, Accessibility Service, Quick Settings tiles, dynamic launcher shortcuts, MediaPlayer, MediaRecorder, and TextToSpeech.
 
@@ -55,7 +55,6 @@ app/src/main/java/com/upnp/fakeCall/
 |-- AlarmModeRepository.kt
 |-- AlarmModeScheduler.kt
 |-- AlarmModeAlarmReceiver.kt
-|-- CallRecordingForegroundService.kt
 |-- BatterySetupNavigator.kt
 |-- UpdateChecker.kt
 |-- DelayFormatter.kt
@@ -79,14 +78,11 @@ Resources:
 app/src/main/res/
 |-- values/strings.xml            Main string resources and feature copy
 |-- values-*/strings.xml          Localized strings
-|-- raw/fake_voice.mp3            Bundled audio file; current call playback uses stored URIs and does not reference R.raw directly
 |-- xml/accessibility_service_config.xml
 |-- xml/backup_rules.xml
 |-- xml/data_extraction_rules.xml
-|-- drawable/                     Launcher icons, quick trigger icon, widget-style drawables
+|-- drawable/                     Launcher icons, quick trigger icon
 ```
-
-The code currently contains string resources and drawables for widget behavior, but there is no app widget provider class or manifest receiver in the current tree.
 
 ## 3. Build Configuration
 
@@ -130,7 +126,6 @@ Declared permissions:
 - `READ_PHONE_STATE`
 - `READ_PHONE_NUMBERS`
 - `READ_CONTACTS`
-- `RECORD_AUDIO`
 - `INTERNET`
 - `MODIFY_AUDIO_SETTINGS`
 - `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`
@@ -158,9 +153,6 @@ Declared components:
   - Foreground short service for coroutine-based countdown scheduling.
   - The current ViewModel path uses exact alarms for scheduled calls; this service still exists and can schedule a delayed call while showing a notification.
 
-- `CallRecordingForegroundService`
-  - Foreground service with microphone type.
-  - Keeps a notification visible while `FakeConnection` records answered-call audio.
 
 - `QuickTriggerAccessibilityService`
   - Exported and protected by `android.permission.BIND_ACCESSIBILITY_SERVICE`.
@@ -225,7 +217,6 @@ The mode bar switches between normal call mode and alarm mode. It is implemented
 
 - `READ_PHONE_STATE`
 - `READ_PHONE_NUMBERS`
-- `RECORD_AUDIO`
 
 `READ_CONTACTS` is declared in the manifest but is not included in the top-level `RequiredPermissions` array. Contact picking uses Android contact pick intents and contact resolver access; any future contact-related change should check whether and when `READ_CONTACTS` needs to be requested.
 
@@ -263,14 +254,12 @@ val uiState: StateFlow<FakeCallUiState>
 - Required permission status
 - Timer running state and trigger timestamp
 - Status message
-- Recording enabled and recording folder label
 - Quick trigger defaults
 - Quick trigger presets
 - Quick trigger default preset slot
 - Normal call ring timeout
 - Alarm ring timeout
 - Alarm mode items
-- MP3 IVR mode settings
 - Startup update info
 
 On initialization the ViewModel:
@@ -326,12 +315,6 @@ quick_trigger_active_preset_slot
 audio_uri
 audio_name
 answer_audio_mode
-recording_enabled
-recordings_tree_uri
-recordings_folder_name
-mp3_ivr_mode_enabled
-mp3_ivr_folder_uri
-mp3_ivr_folder_name
 onboarding_complete
 quick_trigger_preset_name
 call_ring_timeout_seconds
@@ -447,8 +430,7 @@ Answer:
 5. Applies default route:
    - earpiece by default
    - speaker if alarm runtime override says speaker
-6. Starts recording if enabled and permitted.
-7. Starts voice playback.
+6. Starts voice playback.
 
 Reject:
 
@@ -468,7 +450,6 @@ Abort:
 
 Audio route changes:
 
-- Maintains microphone state if recording.
 - Keeps `MODE_IN_COMMUNICATION`.
 - Applies Bluetooth, wired headset, speaker, or earpiece route using `AudioManager`.
 
@@ -477,7 +458,6 @@ DTMF:
 - If digit `1` is pressed and snooze is enabled:
   - schedule snooze
   - disconnect locally
-- Else MP3-folder IVR handles digits first if active.
 - Else custom IVR state machine handles digits.
 - Digit `0` in custom IVR returns to the IVR root.
 
@@ -487,8 +467,6 @@ Disconnect cleanup:
 - Optionally schedules snooze if the call was not answered.
 - Stops media playback.
 - Shuts down TTS.
-- Clears folder navigation stack.
-- Stops recording and exports/deletes temp file.
 - Resets audio mode to normal.
 - Calls `setDisconnected(...)`.
 - Calls `destroy()`.
@@ -513,42 +491,10 @@ When the call is answered, `startVoicePlayback()` chooses content in this order:
    - `SILENT`: no playback.
    - `AUDIO_FILE`: global selected audio URI from settings.
    - `CUSTOM_IVR`: custom IVR root node audio and keypad routing.
-   - `MP3_IVR`: MP3-folder IVR menu and keypad navigation.
 
-Audio playback uses `MediaPlayer`, `USAGE_VOICE_COMMUNICATION`, and loops by default except MP3-folder item playback, which returns to the menu on completion.
+Audio playback uses `MediaPlayer`, `USAGE_VOICE_COMMUNICATION`, and loops by default.
 
 The dashboard answer-audio preview mirrors this mode directly. Keep `DashboardScreen.answerPlaybackPreview()` aligned with `FakeConnection.startVoicePlayback()` whenever the answer audio mode behavior changes.
-
-### 9.3 MP3 Folder IVR Mode
-
-MP3-folder IVR is enabled by the unified answer-audio mode and folder prefs:
-
-- `answer_audio_mode == MP3_IVR`
-- `mp3_ivr_mode_enabled`
-- `mp3_ivr_folder_uri`
-- `mp3_ivr_folder_name`
-
-`mp3_ivr_mode_enabled` is retained for compatibility, but new UI should treat `answer_audio_mode` as the source of truth.
-
-Behavior:
-
-- The selected folder is treated as a navigable menu.
-- Subfolders and audio files are listed.
-- Directories sort before files, then by localized lowercase display name.
-- Up to 9 items are announced per page.
-- TTS announces menu choices.
-
-DTMF mapping:
-
-- `1` through `9`: open/play the corresponding item on the current page
-- `#`: next page
-- `*`: previous page
-- `0`: back one folder, or announce root-folder message if already at root
-
-Audio file recognition:
-
-- MIME type starts with `audio/`, or
-- extension is `.mp3`, `.wav`, `.m4a`, `.aac`, `.ogg`, or `.flac`
 
 ### 9.4 Custom IVR Mode
 
@@ -583,40 +529,8 @@ When the active IVR node has audio, `FakeConnection` switches playback to that n
 TTS is used for:
 
 - Alarm app-voice messages
-- MP3-folder IVR menu announcements and errors
 
 The engine is lazily initialized. A pending message is stored if TTS initialization is still in progress. TTS language is set to the default locale. On Android Lollipop and newer, TTS audio attributes are set to voice communication.
-
-### 9.6 Recording
-
-Recording starts only after answering a call and is disabled by default for new installs/unset prefs.
-
-Requirements:
-
-- `recording_enabled` preference must be true.
-- `RECORD_AUDIO` permission must be granted.
-
-Runtime behavior:
-
-1. Start `CallRecordingForegroundService`.
-2. Create a timestamped filename: `fake_call_yyyyMMdd_HHmmss.m4a`.
-3. Record to a temp file in `cacheDir/recordings_tmp`.
-4. Use `MediaRecorder`:
-   - source: `MIC`
-   - format: `MPEG_4`
-   - encoder: `AAC`
-   - bitrate: 256000
-   - sample rate: 48000
-   - channels: 1
-5. On stop, export the temp file.
-
-Recording destination priority:
-
-1. User-selected document tree URI from `recordings_tree_uri`. The stored tree URI must be converted with `DocumentsContract.getTreeDocumentId(...)` and `DocumentsContract.buildDocumentUriUsingTree(...)` before calling `DocumentsContract.createDocument(...)`.
-2. `MediaStore.Downloads` relative path `Downloads/FakeCall` on Android Q+.
-3. Internal app storage `filesDir/recordings`.
-
-If recording stop or export fails, the temp file and destination placeholder are cleaned up.
 
 ## 10. Normal Call Scheduling
 
@@ -979,15 +893,11 @@ Feature areas include:
 
 - Provider setup, including optional provider-name selection from stable SIM card names. `FakeCallViewModel.loadSimProviderOptions()` prefers `TelephonyManager.createForSubscriptionId(...).simOperatorName`, then subscription display name, then carrier name, while filtering transient Wi-Fi-calling labels such as `WiFi`/`VoWiFi`.
 - Calling account status/action
-- Unified answer-audio mode selection for silent, audio file, custom IVR, or MP3-folder IVR
+- Unified answer-audio mode selection for silent, audio file, or custom IVR
 - Normal and alarm ring timeout
-- Recording toggle and dashboard quick recording switch
-- Recording folder selection/reset
 - Automation and quick trigger defaults
 - Quick trigger presets and per-preset audio
 - Accessibility settings entry
-- IVR custom mode and MP3-folder mode details inside the IVR/keymap submenu
-- IVR import/export
 - Add/delete/configure IVR nodes and routes
 - About/update check
 
@@ -1062,17 +972,7 @@ Alarm custom audio:
 - Stored inside alarm JSON and alarm PendingIntent extras.
 - Copied into runtime override prefs by `AlarmModeAlarmReceiver`.
 
-MP3 IVR folder:
-
-- Stored as `mp3_ivr_folder_uri` and `mp3_ivr_folder_name`.
-- `FakeConnection` queries children through `DocumentsContract`.
-
-Recording folder:
-
-- Stored as `recordings_tree_uri` and `recordings_folder_name`.
-- `FakeConnection` creates output documents with `DocumentsContract.createDocument` using the tree's root document URI, not the raw tree URI.
-
-Any code that accepts a URI should ensure the app takes persistable URI permissions when the URI comes from Storage Access Framework. The ViewModel currently has methods such as `onAudioFileSelected`, `onRecordingFolderSelected`, and `onMp3IvrFolderSelected` that are responsible for this handoff.
+Any code that accepts a URI should ensure the app takes persistable URI permissions when the URI comes from Storage Access Framework. The ViewModel currently has methods such as `onAudioFileSelected` that are responsible for this handoff.
 
 ## 17. Update Checking
 
@@ -1123,21 +1023,19 @@ This is used in onboarding to help scheduled calls work while the screen is off 
 
 The project has many `values-*/strings.xml` resource folders and a Crowdin workflow. New user-visible strings should be added to `app/src/main/res/values/strings.xml`; if they need to avoid translation, mark `translatable="false"`.
 
-The default strings include newer alarm-mode and widget-related strings. Be careful to keep localized resource completeness in mind, especially when adding required strings referenced from code.
+The default strings include newer alarm-mode strings. Be careful to keep localized resource completeness in mind, especially when adding required strings referenced from code.
 
 ## 20. Known Current Gaps And Implementation Notes
 
 These are not necessarily bugs, but they matter for future AI work:
 
-- The repo has placeholder tests only. Behavioral changes to scheduling, alarms, IVR, or recording should add real unit tests where possible.
+- The repo has placeholder tests only. Behavioral changes to scheduling, alarms, or IVR should add real unit tests where possible.
 - `SharedPreferences` keys are duplicated as private constants across several classes. Renaming a key in one place can silently break another feature.
 - Runtime override prefs are global and transient. Concurrent calls or overlapping scheduled triggers could race because overrides are not scoped by call id.
 - `FakeCallSchedulerService` still exists but current delayed scheduling paths use exact alarms. Confirm intended behavior before refactoring it away.
-- Widget resources/strings exist, but no current app widget component is declared in the manifest.
 - Contact access and `READ_CONTACTS` permission should be revisited before expanding contact features.
 - Android 12+ exact alarm permission is essential for scheduled calls. Always preserve checks and user guidance.
 - Telecom behavior varies by OEM, default dialer, and Android version. Test on physical devices when changing account registration or connection behavior.
-- `RECORD_AUDIO` is requested at startup because recording and voice-call behavior depend on it. If making recording optional at permission time, test answered-call playback and recording startup thoroughly.
 - Quick trigger preset slots are positional. Deleting or reordering presets affects launcher shortcuts and Quick Settings tile semantics.
 - Alarm-mode snooze schedules a one-time PendingIntent but does not persist a visible alarm item. That appears intentional for transient snooze calls.
 - `UpdateChecker` uses network calls with plain `HttpURLConnection`; failures are intentionally collapsed into `Unavailable`.
@@ -1196,33 +1094,6 @@ Custom IVR:
 - Update settings UI import/export and node editor.
 - Update `FakeConnection.onPlayDtmfTone`.
 
-MP3-folder IVR:
-
-- Update folder listing/filtering in `FakeConnection`.
-- Update TTS strings.
-- Preserve page navigation semantics unless intentionally changing the user contract.
-
-### Change Recording
-
-Touchpoints:
-
-- `FakeConnection.maybeStartMicRecording`
-- `FakeConnection.createRecordingDestination`
-- `FakeConnection.stopAndReleaseRecording`
-- `CallRecordingForegroundService`
-- Settings recording toggle/folder UI
-- Dashboard quick recording toggle
-- Manifest foreground service permissions
-
-Always test:
-
-- answer and hang up normally
-- reject before answer
-- recorder stop failure path
-- Android Q+ MediaStore destination
-- SAF selected folder destination
-- no `RECORD_AUDIO` permission
-
 ## 22. Suggested Tests To Add
 
 High-value unit tests:
@@ -1272,8 +1143,6 @@ Instrumentation/manual tests:
 - Launcher shortcut execution
 - Accessibility button execution
 - External ADB broadcast
-- Recording export to Downloads and SAF folder
-- MP3-folder IVR navigation
 
 ## 23. Important Files By Responsibility
 
@@ -1295,7 +1164,7 @@ FakeCallConnectionService.kt
   Converts Telecom incoming connection requests into FakeConnection instances.
 
 FakeConnection.kt
-  Call lifecycle, ringing timeout, audio playback, IVR, TTS, snooze, recording,
+  Call lifecycle, ringing timeout, audio playback, IVR, TTS, snooze,
   audio route handling, cleanup.
 
 FakeCallAlarmScheduler.kt / FakeCallAlarmReceiver.kt
@@ -1334,9 +1203,6 @@ ivr/IvrConfigStore.kt
 ivr/IvrStateMachine.kt
   Custom IVR DTMF state transitions.
 
-CallRecordingForegroundService.kt
-  Foreground notification while microphone recording is active.
-
 BatterySetupNavigator.kt
   Battery optimization and OEM settings navigation helpers.
 
@@ -1361,7 +1227,7 @@ DelayFormatter.kt
 - Test exact alarms on Android 12+ behavior whenever scheduling changes.
 - Test Telecom changes on a real device when possible. Emulators and OEM devices vary.
 - Avoid making the in-app UI imitate the phone call screen. The defining behavior is integration with the real dialer via Telecom.
-- Preserve user-selected URI permission handling when touching audio, folders, contacts, or recordings.
+- Preserve user-selected URI permission handling when touching audio, folders, or contacts.
 - Be conservative with foreground services because Android target SDK 36 restrictions may be strict.
 - Be careful with exported components:
   - `ExternalTriggerReceiver` is intentionally exported.

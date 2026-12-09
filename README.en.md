@@ -18,7 +18,7 @@ QCall lets you schedule simulated incoming calls, customize caller details and p
 - **Scheduled calls:** trigger immediately or schedule a call for a chosen time.
 - **Custom caller details:** choose a display name, number or private-number presentation.
 - **Audio playback:** play a selected audio file after answering.
-- **Interactive voice menus (IVR):** assign audio to keypad digits, including nested menus and folder-based MP3 menus.
+- **Interactive voice menus (IVR):** assign audio to keypad digits, including nested menus.
 - **Alarm mode:** use a simulated call as a reminder, with snooze.
 - **Quick triggers:** launch saved presets via shortcuts, quick settings tiles or accessibility controls.
 - **Automation:** supports Tasker, MacroDroid and ADB broadcast integration.

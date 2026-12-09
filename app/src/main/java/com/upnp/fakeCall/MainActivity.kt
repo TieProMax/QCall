@@ -1,5 +1,6 @@
 package com.upnp.fakeCall
 
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.content.Intent
@@ -12,6 +13,10 @@ import com.upnp.fakeCall.ui.theme.FakecallTheme
 import android.graphics.Color
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
