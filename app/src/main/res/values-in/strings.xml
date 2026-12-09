@@ -2,7 +2,7 @@
     <string name="app_name">QCall</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_title">Selamat Datang di Phony</string>
+    <string name="onboarding_title">Selamat Datang di QCall</string>
     <string name="onboarding_subtitle">Pengalaman panggilan palsu premium dengan animasi halus dan penjadwalan instan.</string>
     <string name="onboarding_features_title">Fitur utama</string>
     <string name="feature_realistic_calls_title">Panggilan masuk yang nyata</string>
@@ -15,7 +15,7 @@
     <string name="permission_mic_subtitle">Dibutuhkan untuk meniru panggilan dan merekam audio.</string>
     <string name="permission_mic_action">Beri izin</string>
     <string name="permission_phone_title">Melakukan &amp; mengelola panggilan telepon</string>
-    <string name="permission_phone_subtitle">Aktifkan Phony di Akun Panggilan sistem.</string>
+    <string name="permission_phone_subtitle">Aktifkan QCall di Akun Panggilan sistem.</string>
     <string name="permission_phone_action">Buka akun panggilan</string>
     <string name="permission_alarms_title">Alarm &amp; pengingat presisi</string>
     <string name="permission_alarms_subtitle">Dibutuhkan untuk panggilan waktu-tepat di Android 12+.</string>
@@ -24,11 +24,11 @@
     <string name="permission_battery_subtitle">Disarankan di ROM yang agresif biar panggilan tetap masuk meski layar mati.</string>
     <string name="permission_battery_system_action">Matikan optimasi baterai sistem</string>
     <string name="permission_battery_oem_action">Buka pengaturan latar/mulai otomatis ROM</string>
-    <string name="permission_battery_rom_hint_hyperos">HyperOS/Xiaomi: izinkan Mulai Otomatis dan set Penghemat Baterai ke Tanpa batasan untuk Phony.</string>
-    <string name="permission_battery_rom_hint_oxygenos">OxygenOS/OnePlus: izinkan Auto launch + Aktivitas latar dan hapus Phony dari optimasi baterai aplikasi.</string>
-    <string name="permission_battery_rom_hint_coloros">ColorOS/realme UI: izinkan Auto launch/Startup dan matikan pembekuan latar atau optimasi mendalam untuk Phony.</string>
-    <string name="permission_battery_rom_hint_oneui">Samsung One UI: set Phony ke Baterai Tak terbatas dan izinkan aktivitas latar.</string>
-    <string name="permission_battery_rom_hint_generic">Kalau panggilan gagal saat layar mati, set mode baterai Phony ke Tak terbatas dan izinkan aktivitas latar/mulai otomatis.</string>
+    <string name="permission_battery_rom_hint_hyperos">HyperOS/Xiaomi: izinkan Mulai Otomatis dan set Penghemat Baterai ke Tanpa batasan untuk QCall.</string>
+    <string name="permission_battery_rom_hint_oxygenos">OxygenOS/OnePlus: izinkan Auto launch + Aktivitas latar dan hapus QCall dari optimasi baterai aplikasi.</string>
+    <string name="permission_battery_rom_hint_coloros">ColorOS/realme UI: izinkan Auto launch/Startup dan matikan pembekuan latar atau optimasi mendalam untuk QCall.</string>
+    <string name="permission_battery_rom_hint_oneui">Samsung One UI: set QCall ke Baterai Tak terbatas dan izinkan aktivitas latar.</string>
+    <string name="permission_battery_rom_hint_generic">Kalau panggilan gagal saat layar mati, set mode baterai QCall ke Tak terbatas dan izinkan aktivitas latar/mulai otomatis.</string>
     <string name="permission_completed">Selesai</string>
     <string name="onboarding_calling_accounts_help_title">Tidak bisa membuka pengaturan Akun Panggilan?</string>
     <string name="onboarding_calling_accounts_help_subtitle">Beberapa perangkat OnePlus/Oppo/Realme/Samsung menyembunyikan layar ini. Anda bisa membukanya langsung via ADB:</string>
@@ -37,7 +37,7 @@
     <string name="onboarding_finish_setup">Selesaikan pengaturan</string>
     <string name="onboarding_finish_setup_needs_permissions">Selesaikan pengaturan (butuh izin)</string>
     <string name="onboarding_skip_setup">Lewati pengaturan</string>
-    <string name="android6_dialog_message">CATATAN: Beberapa perangkat Android 6 tidak memiliki sakelar di pengaturan untuk mengaktifkan akun panggilan.\n\nKetuk OK, lalu cari Phony di daftar dan aktifkan. Jika layar tidak terbuka atau tidak ada sakelar, gunakan komputer: hubungkan ponsel dengan kabel USB, instal Android Platform-Tools, dan jalankan perintah ini di terminal:\n\n%1$s\n\nPanduan langkah demi langkah lengkap (Windows, macOS, Linux): https://github.com/DDOneApps/Phony#android-6-api-23-setup\n\nPerhatikan: ini adalah versi eksperimental, sehingga beberapa fitur mungkin tidak berfungsi dengan benar, dan perintahnya dapat berbeda antar ponsel dan produsen.</string>
+    <string name="android6_dialog_message">CATATAN: Beberapa perangkat Android 6 tidak memiliki sakelar di pengaturan untuk mengaktifkan akun panggilan.\n\nKetuk OK, lalu cari QCall di daftar dan aktifkan. Jika layar tidak terbuka atau tidak ada sakelar, gunakan komputer: hubungkan ponsel dengan kabel USB, instal Android Platform-Tools, dan jalankan perintah ini di terminal:\n\n%1$s\n\nPanduan langkah demi langkah lengkap (Windows, macOS, Linux): https://github.com/DDOneApps/Phony#android-6-api-23-setup\n\nPerhatikan: ini adalah versi eksperimental, sehingga beberapa fitur mungkin tidak berfungsi dengan benar, dan perintahnya dapat berbeda antar ponsel dan produsen.</string>
     <!-- Dashboard -->
     <string name="app_title">QCall</string>
     <string name="app_subtitle">Jadwalkan kabur yang pas</string>
@@ -135,7 +135,7 @@
     <string name="settings_quick_triggers_audio_note">Pemicu cepat pakai audio yang diatur di bagian Audio di atas, termasuk file yang dipilih atau perilaku pemutaran bawaan.</string>
     <string name="settings_quick_triggers_audio_note_with_preset">Pemicu cepat pakai bagian Audio secara bawaan. Kamu bisa aktifin file audio sendiri per preset yang disimpan di bawah.</string>
     <string name="settings_open_accessibility_settings">Buka Pengaturan Aksesibilitas</string>
-    <string name="settings_accessibility_note">Aktifin layanan aksesibilitas Phony di sana buat pakai tombol aksesibilitas sistem atau pintasan buat penjadwalan instan.</string>
+    <string name="settings_accessibility_note">Aktifin layanan aksesibilitas QCall di sana buat pakai tombol aksesibilitas sistem atau pintasan buat penjadwalan instan.</string>
     <string name="settings_preset_name_label">Nama preset (opsional)</string>
     <string name="settings_save_preset_button">Simpan Bawaan Saat Ini Sebagai Preset (%1$d/%2$d)</string>
     <string name="settings_no_quick_trigger_presets">Belum ada preset pemicu cepat. Simpan satu buat munculin sebagai aksi aplikasi peluncur dan tile Quick Settings.</string>
@@ -152,8 +152,8 @@
     <string name="widget_contact_picker_title">Kontak Favorit</string>
     <string name="widget_timing_picker_title">Waktu</string>
     <string name="widget_schedule_call">Jadwalkan Panggilan</string>
-    <string name="widget_open_app">Buka Phony</string>
-    <string name="widget_no_favorite_contacts">Belum ada kontak berbintang. Bintangi kontak di Phony untuk menggunakan widget ini.</string>
+    <string name="widget_open_app">Buka QCall</string>
+    <string name="widget_no_favorite_contacts">Belum ada kontak berbintang. Bintangi kontak di QCall untuk menggunakan widget ini.</string>
     <string name="widget_no_favorite_contacts_short">Tidak ada favorit</string>
     <string name="widget_star_contacts_hint">Tandai kontak dengan bintang di aplikasi.</string>
     <string name="widget_call_cancelled">Panggilan terjadwal dibatalkan.</string>
@@ -264,7 +264,7 @@
     <string name="action_remove">Hapus</string>
     <string name="action_apply">Terapkan</string>
     <string name="sim_provider_dialog_title">Gunakan nama penyedia SIM?</string>
-    <string name="sim_provider_dialog_subtitle">Pilih nama kartu SIM stabil mana yang akan ditampilkan sebagai penyedia Phony.</string>
+    <string name="sim_provider_dialog_subtitle">Pilih nama kartu SIM stabil mana yang akan ditampilkan sebagai penyedia QCall.</string>
     <string name="sim_provider_no_sims">Tidak ditemukan nama kartu SIM stabil. Periksa izin telepon atau masukkan nama penyedia secara manual.</string>
     <string name="sim_provider_slot_label">Slot SIM %1$d</string>
     <string name="sim_provider_use_this">Gunakan penyedia ini</string>
@@ -272,7 +272,7 @@
 
     <!-- Default values -->
     <string name="default_audio_name">Bawaan</string>
-    <string name="default_provider_name">Penyedia Phony</string>
+    <string name="default_provider_name">Penyedia QCall</string>
     <string name="default_recordings_folder" translatable="false">Downloads/Phony</string>
     <string name="default_ivr_node_title">Menu</string>
     <string name="default_caller_name">Penelepon Tidak Dikenal</string>
@@ -280,7 +280,7 @@
     <string name="default_selected_audio">Audio terpilih</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_scheduler">Penjadwal Phony</string>
+    <string name="notification_channel_scheduler">Penjadwal QCall</string>
     <string name="notification_channel_recording">Rekaman panggilan</string>
     <string name="notification_recording_title">Merekam panggilan</string>
     <string name="notification_recording_text">Rekaman aktif</string>
@@ -294,17 +294,17 @@
 
     <!-- Quick Trigger Tile -->
     <string name="tile_preset_label">Preset %d</string>
-    <string name="tile_service_preset_1">Phony Preset 1</string>
-    <string name="tile_service_preset_2">Phony Preset 2</string>
-    <string name="tile_service_preset_3">Phony Preset 3</string>
-    <string name="tile_service_preset_4">Phony Preset 4</string>
-    <string name="tile_service_preset_5">Phony Preset 5</string>
+    <string name="tile_service_preset_1">QCall Preset 1</string>
+    <string name="tile_service_preset_2">QCall Preset 2</string>
+    <string name="tile_service_preset_3">QCall Preset 3</string>
+    <string name="tile_service_preset_4">QCall Preset 4</string>
+    <string name="tile_service_preset_5">QCall Preset 5</string>
     <string name="tile_not_configured">Belum dikonfigurasi</string>
-    <string name="toast_triggering_now">Memicu Phony sekarang\u2026</string>
-    <string name="toast_scheduled_in">Phony terjadwal dalam %d detik</string>
+    <string name="toast_triggering_now">Memicu QCall sekarang\u2026</string>
+    <string name="toast_scheduled_in">QCall terjadwal dalam %d detik</string>
     <string name="toast_preset_not_configured">Preset %d belum dikonfigurasi</string>
     <string name="toast_preset_run_failed">Tidak dapat menjalankan preset %d</string>
-    <string name="toast_call_scheduling_failed">Phony tidak dapat dijadwalkan</string>
+    <string name="toast_call_scheduling_failed">QCall tidak dapat dijadwalkan</string>
 
     <!-- Update banner -->
     <string name="update_available_banner">Pembaruan %s tersedia!</string>
