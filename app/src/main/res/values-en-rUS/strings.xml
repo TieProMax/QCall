@@ -416,4 +416,14 @@
     <string name="weekday_fri">Fri</string>
     <string name="weekday_sat">Sat</string>
     <string name="weekday_sun">Sun</string>
+    <string name="android6_dialog_title">Enable the calling account</string>
+    <string name="android6_dialog_message">NOTE: Some Android 6 devices don\'t have a switch in settings to turn on the calling account.\n\nTap OK, then find QCall in the list and turn it on. If the screen doesn\'t open or there is no switch, use a computer: connect the phone with a USB cable, install Android Platform-Tools and run this command in a terminal:\n\n%1$s\n\nFull step-by-step guide (Windows, macOS, Linux): https://github.com/DDOneApps/Phony#android-6-api-23-setup\n\nPlease note: this is an experimental version, so some features may not work correctly, and the command may differ between phones and manufacturers.</string>
+    <string name="android6_dialog_ok">OK</string>
+    <string name="onboarding_adb_enable_title">Enable the calling account with adb</string>
+    <string name="onboarding_adb_enable_subtitle">If the switch is missing or the calling account stays off, open QCall once, connect the phone to a computer with USB debugging on, then run this command.</string>
+    <string name="onboarding_adb_share">Send command to computer</string>
+    <string name="onboarding_adb_share_chooser">Send command</string>
+    <string name="settings_ivr_keypress_broadcast_title">Keypress broadcasts</string>
+    <string name="settings_ivr_keypress_broadcast_subtitle">Choose the keys that send automation broadcasts. Selected keys work on their own or with normal IVR actions.</string>
+    <string name="label_private_number">Private number/No caller ID</string>
 </resources>

@@ -1134,8 +1134,12 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             subscriptionManager.activeSubscriptionInfoList.orEmpty()
                 .mapNotNull { info ->
                     val simOperatorName = runCatching {
-                        telephonyManager
-                            ?.createForSubscriptionId(info.subscriptionId)
+                        val subscriptionTelephony = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                            telephonyManager?.createForSubscriptionId(info.subscriptionId)
+                        } else {
+                            telephonyManager
+                        }
+                        subscriptionTelephony
                             ?.simOperatorName
                             .orEmpty()
                             .trim()
@@ -1588,8 +1592,7 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                 val time = Instant.ofEpochMilli(triggerAtMillis)
                     .atZone(ZoneId.systemDefault())
                     .toLocalTime()
-                val locale = getApplication<Application>().resources.configuration.locales[0]
-                    ?: Locale.getDefault()
+                val locale = currentLocale()
                 val formatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
                     .withLocale(locale)
                 str(R.string.status_call_scheduled_for, time.format(formatter))
@@ -1601,8 +1604,18 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    @Suppress("DEPRECATION")
+    private fun currentLocale(): Locale {
+        val configuration = getApplication<Application>().resources.configuration
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            configuration.locales[0] ?: Locale.getDefault()
+        } else {
+            configuration.locale ?: Locale.getDefault()
+        }
+    }
+
     private fun formatAlarmClockTime(hour: Int, minute: Int): String {
-        val locale = getApplication<Application>().resources.configuration.locales[0] ?: Locale.getDefault()
+        val locale = currentLocale()
         val formatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
         return ZonedDateTime.now()
             .withHour(hour.coerceIn(0, 23))

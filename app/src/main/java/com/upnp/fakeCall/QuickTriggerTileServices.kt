@@ -5,7 +5,9 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.widget.Toast
 import android.graphics.drawable.Icon
+import androidx.annotation.RequiresApi
 
+@RequiresApi(Build.VERSION_CODES.N)
 abstract class BaseQuickTriggerTileService : TileService() {
     abstract val presetSlot: Int
 
@@ -66,22 +68,27 @@ abstract class BaseQuickTriggerTileService : TileService() {
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.N)
 class QuickTriggerTile1Service : BaseQuickTriggerTileService() {
     override val presetSlot: Int = 1
 }
 
+@RequiresApi(Build.VERSION_CODES.N)
 class QuickTriggerTile2Service : BaseQuickTriggerTileService() {
     override val presetSlot: Int = 2
 }
 
+@RequiresApi(Build.VERSION_CODES.N)
 class QuickTriggerTile3Service : BaseQuickTriggerTileService() {
     override val presetSlot: Int = 3
 }
 
+@RequiresApi(Build.VERSION_CODES.N)
 class QuickTriggerTile4Service : BaseQuickTriggerTileService() {
     override val presetSlot: Int = 4
 }
 
+@RequiresApi(Build.VERSION_CODES.N)
 class QuickTriggerTile5Service : BaseQuickTriggerTileService() {
     override val presetSlot: Int = 5
 }

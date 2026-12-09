@@ -19,6 +19,19 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        val keyStorePath = System.getenv("QCALL_KEYSTORE")
+            ?: "${System.getProperty("user.home")}/.android/debug.keystore"
+        val keyStoreFile = file(keyStorePath)
+        if (keyStoreFile.exists()) {
+            create("releaseKey") {
+                storeFile = keyStoreFile
+                storePassword = System.getenv("QCALL_STORE_PASSWORD") ?: "android"
+                keyAlias = System.getenv("QCALL_KEY_ALIAS") ?: "androiddebugkey"
+                keyPassword = System.getenv("QCALL_KEY_PASSWORD") ?: "android"
+            }
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -26,6 +39,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfigs.findByName("releaseKey")?.let { signingConfig = it }
         }
     }
     compileOptions {

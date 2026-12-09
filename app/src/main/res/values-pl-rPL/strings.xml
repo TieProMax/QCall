@@ -415,4 +415,15 @@
     <string name="weekday_fri">Fri</string>
     <string name="weekday_sat">Sat</string>
     <string name="weekday_sun">Sun</string>
+    <string name="onboarding_skip_setup">Skip setup</string>
+    <string name="onboarding_adb_enable_title">Enable the calling account with adb</string>
+    <string name="onboarding_adb_enable_subtitle">If the switch is missing or the calling account stays off, open QCall once, connect the phone to a computer with USB debugging on, then run this command.</string>
+    <string name="onboarding_adb_share">Send command to computer</string>
+    <string name="onboarding_adb_share_chooser">Send command</string>
+    <string name="settings_category_setup">Setup</string>
+    <string name="settings_restart_setup_title">Run setup again</string>
+    <string name="settings_restart_setup_subtitle">Review permissions, calling account, SIM name, and battery steps.</string>
+    <string name="settings_ivr_keypress_broadcast_title">Keypress broadcasts</string>
+    <string name="settings_ivr_keypress_broadcast_subtitle">Choose the keys that send automation broadcasts. Selected keys work on their own or with normal IVR actions.</string>
+    <string name="label_private_number">Private number/No caller ID</string>
 </resources>

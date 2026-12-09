@@ -8,23 +8,26 @@ import android.widget.Toast
 
 class QuickTriggerAccessibilityService : AccessibilityService() {
 
-    private val buttonCallback = object : AccessibilityButtonController.AccessibilityButtonCallback() {
-        override fun onClicked(controller: AccessibilityButtonController) {
-            scheduleQuickTrigger()
-        }
-    }
+    private var buttonCallback: AccessibilityButtonController.AccessibilityButtonCallback? = null
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            accessibilityButtonController.registerAccessibilityButtonCallback(buttonCallback)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val callback = object : AccessibilityButtonController.AccessibilityButtonCallback() {
+            override fun onClicked(controller: AccessibilityButtonController) {
+                scheduleQuickTrigger()
+            }
         }
+        buttonCallback = callback
+        accessibilityButtonController?.registerAccessibilityButtonCallback(callback)
     }
 
     override fun onDestroy() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            accessibilityButtonController.unregisterAccessibilityButtonCallback(buttonCallback)
+        val callback = buttonCallback
+        if (callback != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            accessibilityButtonController?.unregisterAccessibilityButtonCallback(callback)
         }
+        buttonCallback = null
         super.onDestroy()
     }
 

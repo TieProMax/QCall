@@ -30,11 +30,20 @@ class FakeCallSchedulerService : Service() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var scheduleJob: Job? = null
 
+    @Suppress("DEPRECATION")
+    private fun stopForegroundCompat() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+        } else {
+            stopForeground(true)
+        }
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_CANCEL_CALL -> {
                 scheduleJob?.cancel()
-                runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
+                runCatching { stopForegroundCompat() }
                 stopSelf(startId)
                 return START_NOT_STICKY
             }
@@ -103,7 +112,7 @@ class FakeCallSchedulerService : Service() {
                         if (wakeLock.isHeld) {
                             runCatching { wakeLock.release() }
                         }
-                        runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
+                        runCatching { stopForegroundCompat() }
                         stopSelf(startId)
                     }
                 }
