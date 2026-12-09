@@ -333,25 +333,24 @@ fun FakeCallApp(
             ) {
                 HomeModeNavigationBar(
                     selectedRoute = if (currentRoute == ROUTE_ALARM) ROUTE_ALARM else ROUTE_DASHBOARD,
+                    // 这里刻意不用 saveState/restoreState。原来的写法在「来电 <-> 闹钟」
+                    // 两个顶层页面之间切换时，会把待恢复的 back stack 和刚保存的状态混在
+                    // 一起，首次点击经常被恢复逻辑覆盖回原页面，表现为必须点两次才切过去。
+                    // 两个页面的业务数据全部在 FakeCallViewModel 的 uiState 里，导航本身
+                    // 不需要保存任何状态，因此改成最直接的一进一出。
                     onSelectDashboard = {
                         if (currentRoute != ROUTE_DASHBOARD) {
                             navController.navigate(ROUTE_DASHBOARD) {
-                                popUpTo(ROUTE_DASHBOARD) {
-                                    saveState = true
-                                }
+                                popUpTo(ROUTE_ALARM) { inclusive = true }
                                 launchSingleTop = true
-                                restoreState = true
                             }
                         }
                     },
                     onSelectAlarm = {
                         if (currentRoute != ROUTE_ALARM) {
                             navController.navigate(ROUTE_ALARM) {
-                                popUpTo(ROUTE_DASHBOARD) {
-                                    saveState = true
-                                }
+                                popUpTo(ROUTE_DASHBOARD)
                                 launchSingleTop = true
-                                restoreState = true
                             }
                         }
                     }

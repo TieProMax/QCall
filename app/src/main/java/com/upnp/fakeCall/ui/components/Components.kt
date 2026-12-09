@@ -70,6 +70,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.composed
@@ -133,16 +134,24 @@ fun Modifier.bounceClick(
         Modifier
     }
 
+    // 用 rememberUpdatedState 持有最新回调：onClick 每次重组都是新 lambda，
+    // 若直接作为 pointerInput 的 key，会在手指已按下但未抬起时重启手势协程，
+    // 导致这一次点击被丢弃——表现就是"有时候要点两次、有时候点不动"。
+    val currentOnClick by rememberUpdatedState(onClick)
     val pointerModifier = if (enabled) {
-        Modifier.pointerInput(onClick) {
+        Modifier.pointerInput(Unit) {
             awaitPointerEventScope {
                 while (true) {
                     awaitFirstDown(requireUnconsumed = false)
                     pressed = true
-                    val up = waitForUpOrCancellation()
-                    pressed = false
-                    if (up != null && onClick != null) {
-                        onClick()
+                    try {
+                        val up = waitForUpOrCancellation()
+                        if (up != null) {
+                            currentOnClick?.invoke()
+                        }
+                    } finally {
+                        // 协程被取消时也要复位，否则控件会永久停在缩小态
+                        pressed = false
                     }
                 }
             }
@@ -732,15 +741,27 @@ fun TimingSelectionCard(
                     selected = selectedDelaySeconds == option,
                     onClick = { onPresetSelected(option) },
                     shape = SegmentedButtonDefaults.itemShape(index = index, count = count),
+                    // 所有预设统一尺寸：原先 10/30 单独放大到 100x52，导致同一排按钮
+                    // 视觉重量不一致、选中项带勾后文字被挤压。这里统一 88x48，
+                    // 并去掉选中勾图标，靠深色底区分，内容宽度才和相邻项一致。
                     modifier = Modifier
-                        .width(if (option == 10 || option == 30) 100.dp else 88.dp)
-                        .height(if (option == 10 || option == 30) 52.dp else 48.dp)
+                        .width(88.dp)
+                        .height(48.dp)
                         .bounceClick(),
                     colors = SegmentedButtonDefaults.colors(
                         activeContainerColor = MaterialTheme.colorScheme.primary,
                         activeContentColor = MaterialTheme.colorScheme.onPrimary
                     ),
-                    label = { Text(FakeCallViewModel.formatDelay(context, option), maxLines = 1, softWrap = false) }
+                    icon = {},
+                    label = {
+                        Text(
+                            text = FakeCallViewModel.formatDelay(context, option),
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Clip,
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
                 )
             }
         }

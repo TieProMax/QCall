@@ -837,11 +837,15 @@ private fun CustomCallSheet(
 
     val progress by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(durationMillis = 240, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
         label = "sheetProgress"
     )
 
-    if (visible || progress > 0f) {
+    // 只在 visible 为 true 时创建 Dialog。Dialog 是独立窗口，只要它还存活就会
+    // 挡住对下层首页的触摸。原先的条件是 `visible || progress > 0f`，点"使用此
+    // 时间"后会再保留 240ms 的退出动画，这期间用户立刻再点首页会被窗口吃掉一次
+    // 点击，表现就是"有时候点一次没反应、要再点第二次"。这里改成关闭即销毁。
+    if (visible) {
         val scrimAlpha = lerp(0f, 0.35f, progress)
         val cornerRadius = androidx.compose.ui.unit.lerp(40.dp, 22.dp, progress)
         val offsetY = androidx.compose.ui.unit.lerp(90.dp, 0.dp, progress)
@@ -1148,6 +1152,17 @@ private fun WheelPicker(
             .width(80.dp)
             .height(itemHeight * 3)
     ) {
+        // 高亮条必须画在滚轮之前：原先它声明在 LazyColumn 之后，
+        // 会盖在选中的数字上面，把文字整体压暗一层。
+        Box(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .height(itemHeight)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(14.dp))
+                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+        )
+
         androidx.compose.foundation.lazy.LazyColumn(
             state = listState.state,
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -1176,15 +1191,6 @@ private fun WheelPicker(
                 )
             }
         }
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .height(itemHeight)
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
-        )
 
         Text(
             text = label,
