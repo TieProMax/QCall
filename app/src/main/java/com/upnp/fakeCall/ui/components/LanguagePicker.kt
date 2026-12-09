@@ -147,7 +147,7 @@ fun currentLanguageLabel(): String {
     val context = LocalContext.current
     val tag = AppLocale.currentTag(context)
     if (tag.isBlank()) {
-        return stringResource(R.string.language_follow_system_suffix, Locale.getDefault().getDisplayName(Locale.getDefault()))
+        return stringResource(R.string.language_follow_system)
     }
     val self = AppLocale.displayName(tag)
     return self.ifBlank { tag }

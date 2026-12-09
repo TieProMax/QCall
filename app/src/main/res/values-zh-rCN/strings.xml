@@ -345,7 +345,6 @@
     <string name="settings_language_title">应用语言</string>
     <string name="settings_language_subtitle">更改 App 的显示语言。</string>
     <string name="language_follow_system">跟随系统</string>
-    <string name="language_follow_system_suffix">跟随系统（%1$s）</string>
     <string name="onboarding_language_title">选择你的语言</string>
     <string name="onboarding_language_subtitle">之后可以在设置里随时更改。</string>
     <string name="settings_category_app">应用</string>

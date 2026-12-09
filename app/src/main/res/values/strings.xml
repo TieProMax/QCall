@@ -347,7 +347,6 @@
     <string name="settings_language_title">App language</string>
     <string name="settings_language_subtitle">Change the display language of the app.</string>
     <string name="language_follow_system">Follow system</string>
-    <string name="language_follow_system_suffix">Follow system (%1$s)</string>
     <string name="onboarding_language_title">Choose your language</string>
     <string name="onboarding_language_subtitle">You can change this later in Settings.</string>
     <string name="settings_category_app">App</string>
