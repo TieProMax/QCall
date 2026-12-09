@@ -2,20 +2,20 @@
 <resources>
     <string name="app_name">QCall</string>
     <!-- Onboarding -->
-    <string name="onboarding_title">欢迎使用 Phony</string>
+    <string name="onboarding_title">欢迎使用 QCall</string>
     <string name="onboarding_subtitle">界面逼真的模拟来电，一键定时，随时脱身。</string>
     <string name="onboarding_features_title">主要功能</string>
-    <string name="feature_realistic_calls_title">逼真的来电</string>
-    <string name="feature_realistic_calls_subtitle">来电界面生动自然，支持智能定时。</string>
-    <string name="feature_quick_presets_title">快捷预设 + 精确时间</string>
-    <string name="feature_quick_presets_subtitle">马上来电，或设好时间自动响。</string>
-    <string name="feature_audio_ivr_title">音频 + IVR 按键导航</string>
+    <string name="feature_realistic_calls_title">原生模拟来电</string>
+    <string name="feature_realistic_calls_subtitle">使用系统来电界面，支持定时触发。</string>
+    <string name="feature_quick_presets_title">快捷预设与定时来电</string>
+    <string name="feature_quick_presets_subtitle">支持立即来电或定时来电。</string>
+    <string name="feature_audio_ivr_title">音频播放与语音菜单</string>
     <string name="feature_audio_ivr_subtitle">播放自定义音频，用按键选择菜单。</string>
     <string name="permission_mic_title">电话 + 麦克风权限</string>
     <string name="permission_mic_subtitle">模拟来电和录音所需权限。</string>
     <string name="permission_mic_action">授予权限</string>
     <string name="permission_phone_title">拨打与管理电话</string>
-    <string name="permission_phone_subtitle">在系统通话账户中启用 Phony。</string>
+    <string name="permission_phone_subtitle">在系统通话账户中启用 QCall。</string>
     <string name="permission_phone_action">打开通话账户</string>
     <string name="permission_alarms_title">精确闹钟与提醒</string>
     <string name="permission_alarms_subtitle">Android 12 及以上版本定时来电需要此权限。</string>
@@ -24,11 +24,11 @@
     <string name="permission_battery_subtitle">建议设置，避免锁屏后来电不响铃。</string>
     <string name="permission_battery_system_action">关闭系统电池优化</string>
     <string name="permission_battery_oem_action">打开厂商后台/自启动设置</string>
-    <string name="permission_battery_rom_hint_hyperos">小米/HyperOS：允许自启动，并将 Phony 的省电策略设为“无限制”。</string>
-    <string name="permission_battery_rom_hint_oxygenos">一加/OxygenOS：允许自启动和后台运行，并把 Phony 从电池优化名单里移除。</string>
-    <string name="permission_battery_rom_hint_coloros">ColorOS/realme UI：允许自启动，并关闭 Phony 的后台冻结和深度省电。</string>
-    <string name="permission_battery_rom_hint_oneui">三星 One UI：把 Phony 的电池策略设为“不受限制”，并允许后台运行。</string>
-    <string name="permission_battery_rom_hint_generic">如果锁屏后来电不响，请把 Phony 的电池策略设为“不受限制”，并允许后台运行和自启动。</string>
+    <string name="permission_battery_rom_hint_hyperos">小米/HyperOS：允许自启动，并将 QCall 的省电策略设为“无限制”。</string>
+    <string name="permission_battery_rom_hint_oxygenos">一加/OxygenOS：允许自启动和后台运行，并把 QCall 从电池优化名单里移除。</string>
+    <string name="permission_battery_rom_hint_coloros">ColorOS/realme UI：允许自启动，并关闭 QCall 的后台冻结和深度省电。</string>
+    <string name="permission_battery_rom_hint_oneui">三星 One UI：把 QCall 的电池策略设为“不受限制”，并允许后台运行。</string>
+    <string name="permission_battery_rom_hint_generic">如果锁屏后来电不响，请把 QCall 的电池策略设为“不受限制”，并允许后台运行和自启动。</string>
     <string name="permission_completed">已完成</string>
     <string name="onboarding_calling_accounts_help_title">打不开通话账户设置？</string>
     <string name="onboarding_calling_accounts_help_subtitle">部分一加、OPPO、realme、三星手机把这个设置藏起来了。可以用电脑连上手机，用 ADB 命令直接打开：</string>
@@ -37,7 +37,7 @@
     <string name="onboarding_finish_setup_needs_permissions">完成设置（还需要权限）</string>
     <string name="android6_dialog_message">注意：部分安卓 6.0 手机的系统设置里，没有开启通话账户的开关。
 
-点击“确定”后，在列表里找到 Phony 并打开。如果打不开这个页面或找不到开关，就得用电脑操作：手机用 USB 数据线连上电脑，装好 Android Platform-Tools（adb 工具），在命令行里运行下面这条命令：
+点击“确定”后，在列表里找到 QCall 并打开。如果打不开这个页面或找不到开关，就得用电脑操作：手机用 USB 数据线连上电脑，装好 Android Platform-Tools（adb 工具），在命令行里运行下面这条命令：
 
 %1$s
 
@@ -53,7 +53,7 @@
     <string name="schedule_kind_set_custom_time">设置自定义时间</string>
     <string name="schedule_kind_exact_time">精确时间</string>
     <string name="schedule_kind_countdown_timer">倒计时</string>
-    <string name="schedule_kind_manual_override">手动触发</string>
+    <string name="schedule_kind_manual_override">自定义来电时间</string>
     <string name="schedule_kind_quick_preset">快捷预设</string>
     <string name="error_exact_alarms_off_title">精确闹钟未开启。</string>
     <string name="error_exact_alarms_off_subtitle">开启后才能设置准点来电。</string>
@@ -137,7 +137,7 @@
     <string name="settings_quick_triggers_audio_note">快捷触发使用上方“音频”区域的设置，包括你选的文件或默认播放方式。</string>
     <string name="settings_quick_triggers_audio_note_with_preset">快捷触发默认使用“音频”区域的设置。你也可以在下方为每个预设单独启用音频文件。</string>
     <string name="settings_open_accessibility_settings">打开无障碍设置</string>
-    <string name="settings_accessibility_note">在里面开启 Phony 的无障碍服务，之后用系统的悬浮按钮或快捷方式就能立刻安排来电。</string>
+    <string name="settings_accessibility_note">在里面开启 QCall 的无障碍服务，之后用系统的悬浮按钮或快捷方式就能立刻安排来电。</string>
     <string name="settings_preset_name_label">预设名称（可选）</string>
     <string name="settings_save_preset_button">将当前设置存为预设（%1$d/%2$d）</string>
     <string name="settings_no_quick_trigger_presets">还没有快捷预设。保存一个后，就能在桌面长按图标和快捷设置磁贴中使用。</string>
@@ -154,8 +154,8 @@
     <string name="widget_contact_picker_title">星标联系人</string>
     <string name="widget_timing_picker_title">时间</string>
     <string name="widget_schedule_call">安排来电</string>
-    <string name="widget_open_app">打开 Phony</string>
-    <string name="widget_no_favorite_contacts">还没有星标联系人。在 Phony 里给联系人点上星标，就能用这个桌面小组件了。</string>
+    <string name="widget_open_app">打开 QCall</string>
+    <string name="widget_no_favorite_contacts">还没有星标联系人。在 QCall 里给联系人点上星标，就能用这个桌面小组件了。</string>
     <string name="widget_no_favorite_contacts_short">无星标</string>
     <string name="widget_star_contacts_hint">在 App 里给联系人点上星标。</string>
     <string name="widget_call_cancelled">已取消安排的来电。</string>
@@ -166,7 +166,7 @@
     <string name="widget_quick_presets_title">快捷预设</string>
     <string name="widget_quick_preset_empty">还没有快捷预设。</string>
     <string name="settings_category_mailbox">自定义按键（IVR）</string>
-    <string name="settings_mailbox_hub_subtitle">可以自己设置按键跳转，也可以把一堆 MP3 丢进文件夹自动变成菜单。</string>
+    <string name="settings_mailbox_hub_subtitle">支持自定义按键跳转，也可根据 MP3 文件夹自动生成语音菜单。</string>
     <string name="settings_import_mailbox_title">导入 IVR XML</string>
     <string name="settings_import_mailbox_subtitle">导入之前保存好的 IVR 菜单。</string>
     <string name="settings_ivr_mode_title">IVR 模式</string>
@@ -213,7 +213,7 @@
     <string name="action_create">创建</string>
     <string name="dialog_add_mapping_title">添加映射</string>
     <string name="dialog_digit_label">按键</string>
-    <string name="dialog_target_node_label">按这个键跳到哪</string>
+    <string name="dialog_target_node_label">按键对应的目标菜单</string>
     <string name="dialog_add_another_node">再建一个菜单，才能设置按键跳转。</string>
     <string name="action_add">添加</string>
     <!-- Components -->
@@ -263,20 +263,20 @@
     <string name="action_remove">移除</string>
     <string name="action_apply">应用</string>
     <string name="sim_provider_dialog_title">使用 SIM 卡运营商名称？</string>
-    <string name="sim_provider_dialog_subtitle">选一个 SIM 卡名称作为 Phony 的服务名称（不会乱变）。</string>
-    <string name="sim_provider_no_sims">没读到 SIM 卡名称。请检查电话权限，或手动填写服务名称。</string>
+    <string name="sim_provider_dialog_subtitle">选择 SIM 卡运营商作为通话服务名称。</string>
+    <string name="sim_provider_no_sims">未读取到 SIM 卡运营商名称。请检查电话权限，或手动填写服务名称。</string>
     <string name="sim_provider_slot_label">SIM 卡插槽 %1$d</string>
     <string name="sim_provider_use_this">使用这个</string>
     <string name="sim_provider_keep_current">保持当前</string>
     <!-- Default values -->
     <string name="default_audio_name">默认</string>
-    <string name="default_provider_name">Phony 服务</string>
+    <string name="default_provider_name">QCall 服务</string>
     <string name="default_ivr_node_title">菜单</string>
     <string name="default_caller_name">未知来电</string>
     <string name="default_selected_folder">已选文件夹</string>
     <string name="default_selected_audio">已选音频</string>
     <!-- Notifications -->
-    <string name="notification_channel_scheduler">Phony 定时</string>
+    <string name="notification_channel_scheduler">QCall 定时</string>
     <string name="notification_channel_recording">通话录音</string>
     <string name="notification_recording_title">正在录音</string>
     <string name="notification_recording_text">录音进行中</string>
@@ -289,17 +289,17 @@
     <string name="notification_unknown_caller">未知</string>
     <!-- Quick Trigger Tile -->
     <string name="tile_preset_label">预设 %d</string>
-    <string name="tile_service_preset_1">Phony 预设 1</string>
-    <string name="tile_service_preset_2">Phony 预设 2</string>
-    <string name="tile_service_preset_3">Phony 预设 3</string>
-    <string name="tile_service_preset_4">Phony 预设 4</string>
-    <string name="tile_service_preset_5">Phony 预设 5</string>
+    <string name="tile_service_preset_1">QCall 预设 1</string>
+    <string name="tile_service_preset_2">QCall 预设 2</string>
+    <string name="tile_service_preset_3">QCall 预设 3</string>
+    <string name="tile_service_preset_4">QCall 预设 4</string>
+    <string name="tile_service_preset_5">QCall 预设 5</string>
     <string name="tile_not_configured">未设置</string>
     <string name="toast_triggering_now">正在启动模拟来电…</string>
-    <string name="toast_scheduled_in">Phony 将在 %d 秒后响铃</string>
+    <string name="toast_scheduled_in">QCall 将在 %d 秒后响铃</string>
     <string name="toast_preset_not_configured">预设 %d 未设置</string>
     <string name="toast_preset_run_failed">无法运行预设 %d</string>
-    <string name="toast_call_scheduling_failed">无法安排 Phony 来电</string>
+    <string name="toast_call_scheduling_failed">无法安排 QCall 来电</string>
     <!-- Update banner -->
     <string name="update_available_banner">发现新版本 %s，点击更新！</string>
     <string name="action_download">下载</string>
@@ -377,15 +377,15 @@
     <string name="alarm_empty_title">还没有闹钟</string>
     <string name="alarm_empty_subtitle">创建你的第一个闹钟式模拟来电。</string>
     <string name="alarm_create_title">创建闹钟</string>
-    <string name="alarm_create_subtitle">简单设置重复、语音和贪睡</string>
+    <string name="alarm_create_subtitle">简单设置重复、语音和稍后提醒</string>
     <string name="alarm_edit_title">编辑闹钟</string>
-    <string name="alarm_edit_subtitle">调整时间、语音和贪睡设置</string>
+    <string name="alarm_edit_subtitle">调整时间、语音和稍后提醒设置</string>
     <string name="alarm_delete_title">删除闹钟？</string>
     <string name="alarm_delete_message">删除 %1$s 的闹钟？此操作无法撤销。</string>
     <string name="alarm_section_caller">来电人姓名 / 号码</string>
     <string name="alarm_section_schedule">时间</string>
     <string name="alarm_section_message">播报内容</string>
-    <string name="alarm_section_snooze">贪睡</string>
+    <string name="alarm_section_snooze">稍后提醒</string>
     <string name="alarm_section_speaker">默认扬声器</string>
     <string name="alarm_repeat_label">重复日期</string>
     <string name="alarm_repeat_once">仅一次</string>
@@ -401,8 +401,8 @@
     <string name="alarm_custom_audio_none">未选择自定义音频</string>
     <string name="alarm_select_audio">选择音频文件</string>
     <string name="alarm_record_audio">录制音频</string>
-    <string name="alarm_snooze_enable">允许贪睡</string>
-    <string name="alarm_snooze_hint">挂断正在响的来电，或在拨号盘按 1，就能再睡一会儿。</string>
+    <string name="alarm_snooze_enable">允许稍后提醒</string>
+    <string name="alarm_snooze_hint">挂断正在响铃的来电，或在拨号盘按 1，即可稍后再次提醒。</string>
     <string name="alarm_snooze_minutes">%1$d 分钟</string>
     <string name="alarm_speaker_earpiece">听筒</string>
     <string name="alarm_speaker_speaker">扬声器</string>
@@ -428,7 +428,7 @@
     <string name="onboarding_adb_command">adb shell am start -a android.intent.action.MAIN -n com.android.server.telecom/.settings.EnableAccountPreferenceActivity</string>
     <string name="onboarding_adb_command_telecomui">adb shell am start -a android.intent.action.MAIN -n com.google.android.telecomui/com.android.server.telecomui.settings.EnableAccountPreferenceActivity</string>
     <string name="onboarding_adb_enable_command">adb shell telecom set-phone-account-enabled com.upnp.fakeCall/com.upnp.fakeCall.FakeCallConnectionService fake_call_provider_account 0</string>
-    <string name="onboarding_adb_enable_subtitle">如果找不到开关，或者通话账户一直处于关闭状态：先打开一次 Phony，用 USB 数据线把手机连到电脑并开启 USB 调试，然后运行下面这条命令。</string>
+    <string name="onboarding_adb_enable_subtitle">如果找不到开关，或者通话账户一直处于关闭状态：先打开一次 QCall，用 USB 数据线把手机连到电脑并开启 USB 调试，然后运行下面这条命令。</string>
     <string name="onboarding_adb_enable_title">用 ADB 命令启用通话账户</string>
     <string name="onboarding_adb_share">把命令发送到电脑</string>
     <string name="onboarding_adb_share_chooser">发送命令</string>
