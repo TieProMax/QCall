@@ -104,6 +104,7 @@ import com.upnp.fakeCall.ui.components.expressiveSpring
 import com.upnp.fakeCall.ui.components.TimingSelectionCard
 import com.upnp.fakeCall.ui.components.bounceClick
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import java.time.Instant
 import java.time.ZoneId
@@ -251,6 +252,18 @@ fun DashboardScreen(
                                     (Build.VERSION.SDK_INT < Build.VERSION_CODES.N && !state.isProviderEnabled),
                             looksEnabled = canRunPrimaryAction,
                             label = actionLabel,
+                            countdownLabel = if (state.isTimerRunning) {
+                                val end = state.timerEndsAtMillis
+                                var remaining by remember(end) { mutableStateOf(((end - System.currentTimeMillis()).coerceAtLeast(0L) + 999L) / 1000L) }
+                                LaunchedEffect(end) {
+                                    while (true) {
+                                        remaining = ((end - System.currentTimeMillis()).coerceAtLeast(0L) + 999L) / 1000L
+                                        if (remaining == 0L) break
+                                        delay(200L)
+                                    }
+                                }
+                                String.format(Locale.getDefault(), "%02d:%02d", remaining / 60, remaining % 60)
+                            } else scheduleDisplay(context, state, is24Hour),
                             containerColor = actionContainerColor,
                             contentColor = actionContentColor,
                             isRinging = state.isTimerRunning,
@@ -707,6 +720,7 @@ private fun BottomActionBar(
     enabled: Boolean,
     looksEnabled: Boolean,
     label: String,
+    countdownLabel: String,
     containerColor: androidx.compose.ui.graphics.Color,
     contentColor: androidx.compose.ui.graphics.Color,
     isRinging: Boolean,
@@ -727,9 +741,10 @@ private fun BottomActionBar(
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .padding(bottom = extraBottomPadding)
     ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Surface(
             modifier = Modifier
-                .fillMaxWidth()
+                .weight(2f)
                 .height(64.dp)
                 .bounceClick(enabled = enabled, onClick = onClick),
             color = containerColor.copy(alpha = if (looksEnabled) 0.96f else 0.6f),
@@ -740,9 +755,9 @@ private fun BottomActionBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp),
+                    .padding(horizontal = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 AnimatedIcon(
                     imageVector = Icons.Rounded.Phone,
@@ -763,10 +778,26 @@ private fun BottomActionBar(
                     Text(
                         text = text,
                         style = MaterialTheme.typography.titleMedium,
-                        color = contentColor
+                        color = contentColor,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                 }
             }
+        }
+        Surface(
+            modifier = Modifier.weight(1f).height(64.dp),
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(countdownLabel, style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1, softWrap = false,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            }
+        }
         }
     }
 }
@@ -916,28 +947,31 @@ private fun CustomCallSheet(
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Button(
                                 onClick = onSavePreset,
-                                modifier = Modifier.weight(1f).bounceClick()
+                                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
+                                modifier = Modifier.weight(1.25f).height(48.dp).bounceClick()
                             ) {
-                                Text(stringResource(R.string.action_save_as_preset))
+                                Text(stringResource(R.string.action_save_as_preset), maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                             }
                             Button(
                                 onClick = onDismiss,
-                                modifier = Modifier.weight(1f).bounceClick()
+                                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
+                                modifier = Modifier.weight(0.85f).height(48.dp).bounceClick()
                             ) {
-                                Text(stringResource(R.string.action_cancel))
+                                Text(stringResource(R.string.action_cancel), maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                             }
                             Button(
                                 onClick = {
                                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                     onApply()
                                 },
-                                modifier = Modifier.weight(1f).bounceClick()
+                                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
+                                modifier = Modifier.weight(1.45f).height(48.dp).bounceClick()
                             ) {
-                                Text(stringResource(R.string.action_use_this_time))
+                                Text(stringResource(R.string.action_use_this_time), maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                             }
                         }
                     }
