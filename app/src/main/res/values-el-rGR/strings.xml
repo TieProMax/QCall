@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">QCall</string>
     <!-- Onboarding -->
-    <string name="onboarding_title">Καλώς ήρθατε στο Phony</string>
+    <string name="onboarding_title">Καλώς ήρθατε στο QCall</string>
     <string name="onboarding_subtitle">Μια μοναδική εμπειρία ψεύτικων κλήσεων με εκφραστική κίνηση και άμεσο προγραμματισμό.</string>
     <string name="onboarding_features_title">Κύρια χαρακτηριστικά</string>
     <string name="feature_realistic_calls_title">Ρεαλιστικές εισερχόμενες κλήσεις</string>
@@ -15,7 +15,7 @@
     <string name="permission_mic_subtitle">Απαιτείται για προσομοίωση κλήσεων και εγγραφή ήχου.</string>
     <string name="permission_mic_action">Χορήγηση αδειών</string>
     <string name="permission_phone_title">Πραγματοποίηση και διαχείριση τηλεφωνικών κλήσεων</string>
-    <string name="permission_phone_subtitle">Ενεργοποιήστε το Phony στους λογαριασμούς κλήσης του συστήματος.</string>
+    <string name="permission_phone_subtitle">Ενεργοποιήστε το QCall στους λογαριασμούς κλήσης του συστήματος.</string>
     <string name="permission_phone_action">Άνοιγμα λογαριασμών κλήσης</string>
     <string name="permission_alarms_title">Ακριβείς ειδοποιήσεις και υπενθυμίσεις</string>
     <string name="permission_alarms_subtitle">Απαιτείται για κλήσεις σε ακριβή ώρα στο Android 12+.</string>
@@ -24,18 +24,18 @@
     <string name="permission_battery_subtitle">Recommended on aggressive ROMs so calls still ring with screen off.</string>
     <string name="permission_battery_system_action">Disable system battery optimization</string>
     <string name="permission_battery_oem_action">Open ROM background/autostart settings</string>
-    <string name="permission_battery_rom_hint_hyperos">HyperOS/Xiaomi: allow Autostart and set Battery saver to No restrictions for Phony.</string>
-    <string name="permission_battery_rom_hint_oxygenos">OxygenOS/OnePlus: allow Auto launch + Background activity and remove Phony from app battery optimization.</string>
-    <string name="permission_battery_rom_hint_coloros">ColorOS/realme UI: allow Auto launch/Startup and disable background freezing or deep optimization for Phony.</string>
-    <string name="permission_battery_rom_hint_oneui">Samsung One UI: set Phony to Unrestricted battery and allow background activity.</string>
-    <string name="permission_battery_rom_hint_generic">If calls fail with screen off, set Phony battery mode to Unrestricted and allow background activity/autostart.</string>
+    <string name="permission_battery_rom_hint_hyperos">HyperOS/Xiaomi: allow Autostart and set Battery saver to No restrictions for QCall.</string>
+    <string name="permission_battery_rom_hint_oxygenos">OxygenOS/OnePlus: allow Auto launch + Background activity and remove QCall from app battery optimization.</string>
+    <string name="permission_battery_rom_hint_coloros">ColorOS/realme UI: allow Auto launch/Startup and disable background freezing or deep optimization for QCall.</string>
+    <string name="permission_battery_rom_hint_oneui">Samsung One UI: set QCall to Unrestricted battery and allow background activity.</string>
+    <string name="permission_battery_rom_hint_generic">If calls fail with screen off, set QCall battery mode to Unrestricted and allow background activity/autostart.</string>
     <string name="permission_completed">Ολοκληρώθηκε</string>
     <string name="onboarding_calling_accounts_help_title">Δεν μπορείτε να ανοίξετε τις ρυθμίσεις λογαριασμών κλήσης;</string>
     <string name="onboarding_calling_accounts_help_subtitle">Ορισμένες κατασκευές OnePlus/Oppo/Realme/Samsung κρύβουν την οθόνη. Μπορείτε να την ανοίξετε απευθείας μέσω ADB:</string>
     <string name="onboarding_all_set">Όλα έτοιμα! Είστε έτοιμοι να προγραμματίσετε την πρώτη σας ψεύτικη κλήση.</string>
     <string name="onboarding_finish_setup">Ολοκλήρωση ρυθμίσεων</string>
     <string name="onboarding_finish_setup_needs_permissions">Ολοκλήρωση ρυθμίσεων (απαιτούνται άδειες)</string>
-    <string name="android6_dialog_message">ΣΗΜΕΙΩΣΗ: Ορισμένες συσκευές Android 6 δεν διαθέτουν διακόπτη στις ρυθμίσεις για την ενεργοποίηση του λογαριασμού κλήσεων.\n\nΠατήστε OK, βρείτε το Phony στη λίστα και ενεργοποιήστε το. Αν η οθόνη δεν ανοίξει ή δεν υπάρχει διακόπτης, χρησιμοποιήστε υπολογιστή: συνδέστε το τηλέφωνο με καλώδιο USB, εγκαταστήστε το Android Platform-Tools και εκτελέστε αυτή την εντολή σε ένα τερματικό:\n\n%1$s\n\nΠλήρης οδηγός βήμα προς βήμα (Windows, macOS, Linux): https://github.com/DDOneApps/Phony#android-6-api-23-setup\n\nΣημείωση: πρόκειται για πειραματική έκδοση, επομένως ορισμένες λειτουργίες ενδέχεται να μη λειτουργούν σωστά και η εντολή μπορεί να διαφέρει ανάλογα με το τηλέφωνο και τον κατασκευαστή.</string>
+    <string name="android6_dialog_message">ΣΗΜΕΙΩΣΗ: Ορισμένες συσκευές Android 6 δεν διαθέτουν διακόπτη στις ρυθμίσεις για την ενεργοποίηση του λογαριασμού κλήσεων.\n\nΠατήστε OK, βρείτε το QCall στη λίστα και ενεργοποιήστε το. Αν η οθόνη δεν ανοίξει ή δεν υπάρχει διακόπτης, χρησιμοποιήστε υπολογιστή: συνδέστε το τηλέφωνο με καλώδιο USB, εγκαταστήστε το Android Platform-Tools και εκτελέστε αυτή την εντολή σε ένα τερματικό:\n\n%1$s\n\nΠλήρης οδηγός βήμα προς βήμα (Windows, macOS, Linux): https://github.com/DDOneApps/Phony#android-6-api-23-setup\n\nΣημείωση: πρόκειται για πειραματική έκδοση, επομένως ορισμένες λειτουργίες ενδέχεται να μη λειτουργούν σωστά και η εντολή μπορεί να διαφέρει ανάλογα με το τηλέφωνο και τον κατασκευαστή.</string>
     <!-- Dashboard -->
     <string name="app_title">QCall</string>
     <string name="app_subtitle">Προγραμματίστε την τέλεια διαφυγή σας</string>
@@ -129,7 +129,7 @@
     <string name="settings_quick_triggers_audio_note">Οι γρήγορες ενεργοποιήσεις χρησιμοποιούν ξανά τον ήχο που έχει ρυθμιστεί στην ενότητα Ήχου παραπάνω, συμπεριλαμβανομένου του επιλεγμένου αρχείου ή της προεπιλεγμένης συμπεριφοράς αναπαραγωγής.</string>
     <string name="settings_quick_triggers_audio_note_with_preset">Quick triggers use the Audio section by default. You can enable a custom audio file per saved preset below.</string>
     <string name="settings_open_accessibility_settings">Άνοιγμα ρυθμίσεων προσβασιμότητας</string>
-    <string name="settings_accessibility_note">Ενεργοποιήστε την υπηρεσία προσβασιμότητας Phony εκεί, για να χρησιμοποιήσετε το κουμπί προσβασιμότητας του συστήματος ή τη συντόμευση για άμεσο προγραμματισμό.</string>
+    <string name="settings_accessibility_note">Ενεργοποιήστε την υπηρεσία προσβασιμότητας QCall εκεί, για να χρησιμοποιήσετε το κουμπί προσβασιμότητας του συστήματος ή τη συντόμευση για άμεσο προγραμματισμό.</string>
     <string name="settings_preset_name_label">Όνομα προρύθμισης (προαιρετικό)</string>
     <string name="settings_save_preset_button">Αποθήκευση τρέχουσας προεπιλογής ως προρύθμιση (%1$d/%2$d)</string>
     <string name="settings_no_quick_trigger_presets">Καμία προρύθμιση γρήγορης ενεργοποίησης ακόμα. Αποθηκεύστε μία για να την εκθέσετε ως συντόμευση εικονιδίου εφαρμογής και πλακίδιο γρήγορων ρυθμίσεων.</string>
@@ -146,8 +146,8 @@
     <string name="widget_contact_picker_title">Favorite Contact</string>
     <string name="widget_timing_picker_title">Timing</string>
     <string name="widget_schedule_call">Schedule Call</string>
-    <string name="widget_open_app">Open Phony</string>
-    <string name="widget_no_favorite_contacts">No starred contacts yet. Star contacts in Phony to use this widget.</string>
+    <string name="widget_open_app">Open QCall</string>
+    <string name="widget_no_favorite_contacts">No starred contacts yet. Star contacts in QCall to use this widget.</string>
     <string name="widget_no_favorite_contacts_short">No favorites</string>
     <string name="widget_star_contacts_hint">Mark contacts with a star in the app.</string>
     <string name="widget_call_cancelled">Scheduled call cancelled.</string>
@@ -255,20 +255,20 @@
     <string name="action_remove">Αφαίρεση</string>
     <string name="action_apply">Εφαρμογή</string>
     <string name="sim_provider_dialog_title">Use a SIM provider name?</string>
-    <string name="sim_provider_dialog_subtitle">Choose which stable SIM card name should be shown as the Phony provider.</string>
+    <string name="sim_provider_dialog_subtitle">Choose which stable SIM card name should be shown as the QCall provider.</string>
     <string name="sim_provider_no_sims">No stable SIM card name was found. Check phone permissions or enter a provider name manually.</string>
     <string name="sim_provider_slot_label">SIM slot %1$d</string>
     <string name="sim_provider_use_this">Use this provider</string>
     <string name="sim_provider_keep_current">Keep current</string>
     <!-- Default values -->
     <string name="default_audio_name">Προεπιλεγμένος</string>
-    <string name="default_provider_name">Πάροχος Phony</string>
+    <string name="default_provider_name">Πάροχος QCall</string>
     <string name="default_ivr_node_title">Μενού</string>
     <string name="default_caller_name">Άγνωστος καλών</string>
     <string name="default_selected_folder">Επιλεγμένος φάκελος</string>
     <string name="default_selected_audio">Επιλεγμένος ήχος</string>
     <!-- Notifications -->
-    <string name="notification_channel_scheduler">Προγραμματιστής Phony</string>
+    <string name="notification_channel_scheduler">Προγραμματιστής QCall</string>
     <string name="notification_channel_recording">Εγγραφή κλήσης</string>
     <string name="notification_recording_title">Εγγραφή κλήσης</string>
     <string name="notification_recording_text">Η εγγραφή είναι ενεργή</string>
@@ -281,17 +281,17 @@
     <string name="notification_unknown_caller">Άγνωστος</string>
     <!-- Quick Trigger Tile -->
     <string name="tile_preset_label">Προρύθμιση %d</string>
-    <string name="tile_service_preset_1">Προρύθμιση Phony 1</string>
-    <string name="tile_service_preset_2">Προρύθμιση Phony 2</string>
-    <string name="tile_service_preset_3">Προρύθμιση Phony 3</string>
-    <string name="tile_service_preset_4">Προρύθμιση Phony 4</string>
-    <string name="tile_service_preset_5">Προρύθμιση Phony 5</string>
+    <string name="tile_service_preset_1">Προρύθμιση QCall 1</string>
+    <string name="tile_service_preset_2">Προρύθμιση QCall 2</string>
+    <string name="tile_service_preset_3">Προρύθμιση QCall 3</string>
+    <string name="tile_service_preset_4">Προρύθμιση QCall 4</string>
+    <string name="tile_service_preset_5">Προρύθμιση QCall 5</string>
     <string name="tile_not_configured">Δεν έχει ρυθμιστεί</string>
-    <string name="toast_triggering_now">Ενεργοποίηση Phony τώρα...</string>
-    <string name="toast_scheduled_in">Phony προγραμματισμένη σε %d δευτερόλεπτα</string>
+    <string name="toast_triggering_now">Ενεργοποίηση QCall τώρα...</string>
+    <string name="toast_scheduled_in">QCall προγραμματισμένη σε %d δευτερόλεπτα</string>
     <string name="toast_preset_not_configured">Η προρύθμιση %d δεν έχει ρυθμιστεί</string>
     <string name="toast_preset_run_failed">Δεν ήταν δυνατή η εκτέλεση της προρύθμισης %d</string>
-    <string name="toast_call_scheduling_failed">Δεν ήταν δυνατός ο προγραμματισμός του Phony</string>
+    <string name="toast_call_scheduling_failed">Δεν ήταν δυνατός ο προγραμματισμός του QCall</string>
     <!-- Update banner -->
     <string name="update_available_banner">Ενημέρωση %s διαθέσιμη!</string>
     <string name="action_download">Λήψη</string>

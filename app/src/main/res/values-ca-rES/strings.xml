@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">QCall</string>
     <!-- Onboarding -->
-    <string name="onboarding_title">Welcome to Phony</string>
+    <string name="onboarding_title">Welcome to QCall</string>
     <string name="onboarding_subtitle">A premium fake call experience with expressive motion and instant scheduling.</string>
     <string name="onboarding_features_title">Main features</string>
     <string name="feature_realistic_calls_title">Realistic incoming calls</string>
@@ -15,7 +15,7 @@
     <string name="permission_mic_subtitle">Required to simulate calls and record audio.</string>
     <string name="permission_mic_action">Grant permissions</string>
     <string name="permission_phone_title">Make &amp; manage phone calls</string>
-    <string name="permission_phone_subtitle">Enable Phony in system Calling Accounts.</string>
+    <string name="permission_phone_subtitle">Enable QCall in system Calling Accounts.</string>
     <string name="permission_phone_action">Open calling accounts</string>
     <string name="permission_alarms_title">Precise alarms &amp; reminders</string>
     <string name="permission_alarms_subtitle">Needed for exact-time calls on Android 12+.</string>
@@ -24,18 +24,18 @@
     <string name="permission_battery_subtitle">Recommended on aggressive ROMs so calls still ring with screen off.</string>
     <string name="permission_battery_system_action">Disable system battery optimization</string>
     <string name="permission_battery_oem_action">Open ROM background/autostart settings</string>
-    <string name="permission_battery_rom_hint_hyperos">HyperOS/Xiaomi: allow Autostart and set Battery saver to No restrictions for Phony.</string>
-    <string name="permission_battery_rom_hint_oxygenos">OxygenOS/OnePlus: allow Auto launch + Background activity and remove Phony from app battery optimization.</string>
-    <string name="permission_battery_rom_hint_coloros">ColorOS/realme UI: allow Auto launch/Startup and disable background freezing or deep optimization for Phony.</string>
-    <string name="permission_battery_rom_hint_oneui">Samsung One UI: set Phony to Unrestricted battery and allow background activity.</string>
-    <string name="permission_battery_rom_hint_generic">If calls fail with screen off, set Phony battery mode to Unrestricted and allow background activity/autostart.</string>
+    <string name="permission_battery_rom_hint_hyperos">HyperOS/Xiaomi: allow Autostart and set Battery saver to No restrictions for QCall.</string>
+    <string name="permission_battery_rom_hint_oxygenos">OxygenOS/OnePlus: allow Auto launch + Background activity and remove QCall from app battery optimization.</string>
+    <string name="permission_battery_rom_hint_coloros">ColorOS/realme UI: allow Auto launch/Startup and disable background freezing or deep optimization for QCall.</string>
+    <string name="permission_battery_rom_hint_oneui">Samsung One UI: set QCall to Unrestricted battery and allow background activity.</string>
+    <string name="permission_battery_rom_hint_generic">If calls fail with screen off, set QCall battery mode to Unrestricted and allow background activity/autostart.</string>
     <string name="permission_completed">Completed</string>
     <string name="onboarding_calling_accounts_help_title">Can\'t open Calling Accounts settings?</string>
     <string name="onboarding_calling_accounts_help_subtitle">Some OnePlus/Oppo/Realme/Samsung builds hide the screen. You can open it directly via ADB:</string>
     <string name="onboarding_all_set">All set! You\'re ready to schedule your first fake call.</string>
     <string name="onboarding_finish_setup">Finish setup</string>
     <string name="onboarding_finish_setup_needs_permissions">Finish setup (needs permissions)</string>
-    <string name="android6_dialog_message">NOTA: Alguns dispositius Android 6 no tenen un interruptor a la configuració per activar el compte de trucades.\n\nToca D\'acord, busca Phony a la llista i activa\'l. Si la pantalla no s\'obre o no hi ha cap interruptor, fes servir un ordinador: connecta el telèfon amb un cable USB, instal·la Android Platform-Tools i executa aquesta ordre en un terminal:\n\n%1$s\n\nGuia completa pas a pas (Windows, macOS, Linux): https://github.com/DDOneApps/Phony#android-6-api-23-setup\n\nTingues en compte: aquesta és una versió experimental, així que algunes funcions poden no funcionar correctament, i l\'ordre pot variar segons el telèfon i el fabricant.</string>
+    <string name="android6_dialog_message">NOTA: Alguns dispositius Android 6 no tenen un interruptor a la configuració per activar el compte de trucades.\n\nToca D\'acord, busca QCall a la llista i activa\'l. Si la pantalla no s\'obre o no hi ha cap interruptor, fes servir un ordinador: connecta el telèfon amb un cable USB, instal·la Android Platform-Tools i executa aquesta ordre en un terminal:\n\n%1$s\n\nGuia completa pas a pas (Windows, macOS, Linux): https://github.com/DDOneApps/Phony#android-6-api-23-setup\n\nTingues en compte: aquesta és una versió experimental, així que algunes funcions poden no funcionar correctament, i l\'ordre pot variar segons el telèfon i el fabricant.</string>
     <!-- Dashboard -->
     <string name="app_title">QCall</string>
     <string name="app_subtitle">Schedule your perfect escape</string>
@@ -129,7 +129,7 @@
     <string name="settings_quick_triggers_audio_note">Quick triggers reuse the audio configured in the Audio section above, including your selected file or default playback behavior.</string>
     <string name="settings_quick_triggers_audio_note_with_preset">Quick triggers use the Audio section by default. You can enable a custom audio file per saved preset below.</string>
     <string name="settings_open_accessibility_settings">Open Accessibility Settings</string>
-    <string name="settings_accessibility_note">Enable the Phony accessibility service there to use the system accessibility button or shortcut for instant scheduling.</string>
+    <string name="settings_accessibility_note">Enable the QCall accessibility service there to use the system accessibility button or shortcut for instant scheduling.</string>
     <string name="settings_preset_name_label">Preset name (optional)</string>
     <string name="settings_save_preset_button">Save Current Defaults As Preset (%1$d/%2$d)</string>
     <string name="settings_no_quick_trigger_presets">No quick trigger presets yet. Save one to expose it as launcher app action and Quick Settings tile.</string>
@@ -146,8 +146,8 @@
     <string name="widget_contact_picker_title">Favorite Contact</string>
     <string name="widget_timing_picker_title">Timing</string>
     <string name="widget_schedule_call">Schedule Call</string>
-    <string name="widget_open_app">Open Phony</string>
-    <string name="widget_no_favorite_contacts">No starred contacts yet. Star contacts in Phony to use this widget.</string>
+    <string name="widget_open_app">Open QCall</string>
+    <string name="widget_no_favorite_contacts">No starred contacts yet. Star contacts in QCall to use this widget.</string>
     <string name="widget_no_favorite_contacts_short">No favorites</string>
     <string name="widget_star_contacts_hint">Mark contacts with a star in the app.</string>
     <string name="widget_call_cancelled">Scheduled call cancelled.</string>
@@ -255,20 +255,20 @@
     <string name="action_remove">Remove</string>
     <string name="action_apply">Apply</string>
     <string name="sim_provider_dialog_title">Use a SIM provider name?</string>
-    <string name="sim_provider_dialog_subtitle">Choose which stable SIM card name should be shown as the Phony provider.</string>
+    <string name="sim_provider_dialog_subtitle">Choose which stable SIM card name should be shown as the QCall provider.</string>
     <string name="sim_provider_no_sims">No stable SIM card name was found. Check phone permissions or enter a provider name manually.</string>
     <string name="sim_provider_slot_label">SIM slot %1$d</string>
     <string name="sim_provider_use_this">Use this provider</string>
     <string name="sim_provider_keep_current">Keep current</string>
     <!-- Default values -->
     <string name="default_audio_name">Default</string>
-    <string name="default_provider_name">Phony Provider</string>
+    <string name="default_provider_name">QCall Provider</string>
     <string name="default_ivr_node_title">Menu</string>
     <string name="default_caller_name">Unknown Caller</string>
     <string name="default_selected_folder">Selected folder</string>
     <string name="default_selected_audio">Selected audio</string>
     <!-- Notifications -->
-    <string name="notification_channel_scheduler">Phony Scheduler</string>
+    <string name="notification_channel_scheduler">QCall Scheduler</string>
     <string name="notification_channel_recording">Call recording</string>
     <string name="notification_recording_title">Recording call</string>
     <string name="notification_recording_text">Recording is active</string>
@@ -281,17 +281,17 @@
     <string name="notification_unknown_caller">Unknown</string>
     <!-- Quick Trigger Tile -->
     <string name="tile_preset_label">Preset %d</string>
-    <string name="tile_service_preset_1">Phony Preset 1</string>
-    <string name="tile_service_preset_2">Phony Preset 2</string>
-    <string name="tile_service_preset_3">Phony Preset 3</string>
-    <string name="tile_service_preset_4">Phony Preset 4</string>
-    <string name="tile_service_preset_5">Phony Preset 5</string>
+    <string name="tile_service_preset_1">QCall Preset 1</string>
+    <string name="tile_service_preset_2">QCall Preset 2</string>
+    <string name="tile_service_preset_3">QCall Preset 3</string>
+    <string name="tile_service_preset_4">QCall Preset 4</string>
+    <string name="tile_service_preset_5">QCall Preset 5</string>
     <string name="tile_not_configured">Not configured</string>
-    <string name="toast_triggering_now">Triggering Phony now\u2026</string>
-    <string name="toast_scheduled_in">Phony scheduled in %d seconds</string>
+    <string name="toast_triggering_now">Triggering QCall now\u2026</string>
+    <string name="toast_scheduled_in">QCall scheduled in %d seconds</string>
     <string name="toast_preset_not_configured">Preset %d is not configured</string>
     <string name="toast_preset_run_failed">Could not run preset %d</string>
-    <string name="toast_call_scheduling_failed">Phony couldn\'t be scheduled</string>
+    <string name="toast_call_scheduling_failed">QCall couldn\'t be scheduled</string>
     <!-- Update banner -->
     <string name="update_available_banner">Update %s available!</string>
     <string name="action_download">Download</string>
