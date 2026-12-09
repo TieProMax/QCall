@@ -11,9 +11,6 @@
     <string name="feature_quick_presets_subtitle">Programa al instante o elige una hora precisa.</string>
     <string name="feature_audio_ivr_title">Audio + enrutamiento IVR</string>
     <string name="feature_audio_ivr_subtitle">Reproducir audio personalizado y ruta con tonos del teclado.</string>
-    <string name="permission_mic_title">Permisos de teléfono + Micrófono</string>
-    <string name="permission_mic_subtitle">Requerido para simular llamadas y grabar audio.</string>
-    <string name="permission_mic_action">Conceder permisos</string>
     <string name="permission_phone_title">Haz que &amp; se encargue de las llamadas telefónicas</string>
     <string name="permission_phone_subtitle">Activa QCall en las Cuentas de Llamada del sistema.</string>
     <string name="permission_phone_action">Abrir cuentas de llamada</string>
@@ -109,14 +106,6 @@
     <string name="settings_alarm_ring_timeout_subtitle">Cuánto tiempo deben sonar las llamadas en modo alarma antes de terminar cuando no se responda.</string>
     <string name="settings_alarm_ring_timeout_label">Llamada de modo de alarma</string>
     <string name="settings_ring_timeout_unlimited">Ilimitado (seguir sonando)</string>
-    <string name="settings_mic_recording_title">Grabación del micrófono</string>
-    <string name="settings_mic_recording_enabled">Activado</string>
-    <string name="settings_mic_recording_disabled">Desactivado</string>
-    <string name="settings_category_storage">Almacenamiento</string>
-    <string name="settings_recording_folder_title">Carpeta de grabaciones</string>
-    <string name="settings_recording_folder_subtitle">Guardar en: %s</string>
-    <string name="settings_reset_recording_folder_title">Restablecer carpeta de grabaciones</string>
-    <string name="settings_reset_recording_folder_subtitle">Usar Descargas/QCall</string>
     <string name="settings_category_automation">Automation</string>
     <string name="settings_automation_title">Automation &amp; Quick Trigger Defaults</string>
     <string name="settings_automation_subtitle">Used by external intents and the accessibility shortcut.</string>
@@ -269,12 +258,6 @@
     <string name="default_selected_audio">Audio seleccionado</string>
     <!-- Notifications -->
     <string name="notification_channel_scheduler">Programador de Llamadas Falsas</string>
-    <string name="notification_channel_recording">Grabación de llamada</string>
-    <string name="notification_recording_title">Grabando llamada</string>
-    <string name="notification_recording_text">La grabación está activa</string>
-    <string name="dashboard_recording_title">Grabación de llamada</string>
-    <string name="dashboard_recording_enabled">La grabación está habilitada para llamadas contestadas.</string>
-    <string name="dashboard_recording_disabled">La grabación está desactivada.</string>
     <string name="notification_scheduled_title_no_name">Llamada falsa programada</string>
     <string name="notification_scheduled_title_with_name">Llamada falsa: %s</string>
     <string name="notification_scheduled_text">Llamada entrante en %1$d segundos desde %2$s</string>
@@ -320,14 +303,10 @@
     <string name="status_preset_removed">Preajuste removido.</string>
     <string name="status_audio_selected">Archivo de audio seleccionado: %s</string>
     <string name="status_audio_disabled">Deshabilitando salida de audio en Llamada.</string>
-    <string name="status_recording_enabled">Grabación de llamada activada.</string>
-    <string name="status_recording_disabled">Grabación de llamada desactivada.</string>
     <string name="status_mailbox_exported">Buzón exportado.</string>
     <string name="status_export_failed">Exportación fallida.</string>
     <string name="status_mailbox_imported">Buzón importado.</string>
     <string name="status_import_failed">Importación fallida.</string>
-    <string name="status_recording_folder_set">Carpeta de grabación establecida en: %s</string>
-    <string name="status_recording_folder_reset">Carpeta de grabaciones restablecida en Descargas/QCall.</string>
     <string name="status_provider_saved">Proveedor guardado. Verifique que está habilitado en las Cuentas de Llamada.</string>
     <string name="status_provider_register_failed">No se pudo registrar el proveedor. Compruebe los permisos del teléfono y vuelva a intentarlo.</string>
     <string name="status_grant_permissions_scheduling">Concede permisos del teléfono antes de programar.</string>

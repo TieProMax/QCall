@@ -53,7 +53,6 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Refresh
@@ -152,11 +151,6 @@ fun SettingsScreen(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         viewModel.onAudioFileSelected(uri)
-    }
-    val recordingsFolderLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocumentTree()
-    ) { uri ->
-        viewModel.onRecordingFolderSelected(uri)
     }
     val mp3IvrFolderLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree()
@@ -516,29 +510,6 @@ fun SettingsScreen(
                     }
 
                     item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Mic,
-                            title = stringResource(R.string.settings_mic_recording_title),
-                            subtitle = if (state.isRecordingEnabled) stringResource(R.string.settings_mic_recording_enabled) else stringResource(R.string.settings_mic_recording_disabled),
-                            onClick = null,
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Switch(
-                                        checked = state.isRecordingEnabled,
-                                        onCheckedChange = viewModel::onRecordingEnabledChange
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    androidx.compose.material3.Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        )
-                    }
-
-                    item {
                         PreferenceCategoryHeader(stringResource(R.string.settings_category_call_behavior))
                     }
 
@@ -638,27 +609,6 @@ fun SettingsScreen(
                         }
                     }
 
-                    item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_storage))
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Folder,
-                            title = stringResource(R.string.settings_recording_folder_title),
-                            subtitle = stringResource(R.string.settings_recording_folder_subtitle, state.recordingsFolderName),
-                            onClick = { recordingsFolderLauncher.launch(null) }
-                        )
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Refresh,
-                            title = stringResource(R.string.settings_reset_recording_folder_title),
-                            subtitle = stringResource(R.string.settings_reset_recording_folder_subtitle),
-                            onClick = viewModel::clearRecordingFolderSelection
-                        )
-                    }
                 }
 
                 if (submenu == SettingsSubmenu.MAIN) {

@@ -19,7 +19,6 @@ QCall lets you schedule simulated incoming calls, customize caller details and p
 - **Custom caller details:** choose a display name, number or private-number presentation.
 - **Audio playback:** play a selected audio file after answering.
 - **Interactive voice menus (IVR):** assign audio to keypad digits, including nested menus and folder-based MP3 menus.
-- **Simulated call recording:** record microphone audio during a simulation, subject to permission and consent.
 - **Alarm mode:** use a simulated call as a reminder, with snooze.
 - **Quick triggers:** launch saved presets via shortcuts, quick settings tiles or accessibility controls.
 - **Automation:** supports Tasker, MacroDroid and ADB broadcast integration.
@@ -53,7 +52,7 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
 
 ## Responsible use
 
-For lawful personal reminders, demonstrations, testing and entertainment only. Do not use simulated calls for impersonation, fraud or harassment. Obtain consent before recording others and follow applicable laws.
+For lawful personal reminders, demonstrations, testing and entertainment only. Do not use simulated calls for impersonation, fraud or harassment. Follow applicable laws.
 
 ## License and credits
 

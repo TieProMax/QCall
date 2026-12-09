@@ -109,8 +109,6 @@ data class FakeCallUiState(
     val isTimerRunning: Boolean = false,
     val timerEndsAtMillis: Long = 0L,
     val statusMessage: String = "",
-    val isRecordingEnabled: Boolean = false,
-    val recordingsFolderName: String = "",
     val quickTriggerCallerName: String = "",
     val quickTriggerCallerNumber: String = "",
     val quickTriggerDelaySeconds: Int = QuickTriggerManager.DEFAULT_DELAY_SECONDS,
@@ -177,8 +175,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             selectedAudioUri = prefs.getString(KEY_AUDIO_URI, "").orEmpty(),
             selectedAudioName = prefs.getString(KEY_AUDIO_NAME, application.getString(R.string.default_audio_name)).orEmpty(),
             timerEndsAtMillis = prefs.getLong(KEY_TIMER_ENDS_AT, 0L),
-            isRecordingEnabled = prefs.getBoolean(KEY_RECORDING_ENABLED, DEFAULT_RECORDING_ENABLED),
-            recordingsFolderName = prefs.getString(KEY_RECORDINGS_FOLDER_NAME, application.getString(R.string.default_recordings_folder)).orEmpty(),
             quickTriggerCallerName = quickTriggerDefaults.callerName,
             quickTriggerCallerNumber = quickTriggerDefaults.callerNumber,
             quickTriggerDelaySeconds = quickTriggerDefaults.delaySeconds,
@@ -865,16 +861,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
     }
 
 
-    fun onRecordingEnabledChange(enabled: Boolean) {
-        prefs.edit().putBoolean(KEY_RECORDING_ENABLED, enabled).apply()
-        _uiState.update {
-            it.copy(
-                isRecordingEnabled = enabled,
-                statusMessage = if (enabled) str(R.string.status_recording_enabled) else str(R.string.status_recording_disabled)
-            )
-        }
-    }
-
     fun addIvrNode(title: String) {
         val safeTitle = title.trim().ifBlank { str(R.string.default_ivr_node_title) }
         updateIvrConfig { config ->
@@ -997,48 +983,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             _uiState.update { it.copy(ivrConfig = parsed, statusMessage = str(R.string.status_mailbox_imported)) }
         }.onFailure {
             _uiState.update { it.copy(statusMessage = str(R.string.status_import_failed)) }
-        }
-    }
-
-    fun onRecordingFolderSelected(uri: Uri?) {
-        if (uri == null) return
-
-        val app = getApplication<Application>()
-        val resolver = app.contentResolver
-
-        runCatching {
-            resolver.takePersistableUriPermission(
-                uri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            )
-        }
-
-        val folderName = runCatching { readableTreeLabel(uri) }.getOrDefault(str(R.string.default_selected_folder))
-
-        prefs.edit()
-            .putString(KEY_RECORDINGS_TREE_URI, uri.toString())
-            .putString(KEY_RECORDINGS_FOLDER_NAME, folderName)
-            .apply()
-
-        _uiState.update {
-            it.copy(
-                recordingsFolderName = folderName,
-                statusMessage = str(R.string.status_recording_folder_set, folderName)
-            )
-        }
-    }
-
-    fun clearRecordingFolderSelection() {
-        prefs.edit()
-            .remove(KEY_RECORDINGS_TREE_URI)
-            .putString(KEY_RECORDINGS_FOLDER_NAME, str(R.string.default_recordings_folder))
-            .apply()
-
-        _uiState.update {
-            it.copy(
-                recordingsFolderName = str(R.string.default_recordings_folder),
-                statusMessage = str(R.string.status_recording_folder_reset)
-            )
         }
     }
 
@@ -1984,9 +1928,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         private const val KEY_ANSWER_AUDIO_MODE = "answer_audio_mode"
         private const val KEY_AUDIO_URI = "audio_uri"
         private const val KEY_AUDIO_NAME = "audio_name"
-        private const val KEY_RECORDING_ENABLED = "recording_enabled"
-        private const val KEY_RECORDINGS_TREE_URI = "recordings_tree_uri"
-        private const val KEY_RECORDINGS_FOLDER_NAME = "recordings_folder_name"
         private const val KEY_MP3_IVR_MODE_ENABLED = "mp3_ivr_mode_enabled"
         private const val KEY_MP3_IVR_FOLDER_URI = "mp3_ivr_folder_uri"
         private const val KEY_MP3_IVR_FOLDER_NAME = "mp3_ivr_folder_name"
@@ -1996,7 +1937,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         private const val KEY_ALARM_RING_TIMEOUT_SECONDS = "alarm_ring_timeout_seconds"
         private const val DEFAULT_CALL_RING_TIMEOUT_SECONDS = 45
         private const val DEFAULT_ALARM_RING_TIMEOUT_SECONDS = 0
-        private const val DEFAULT_RECORDING_ENABLED = false
         private const val MISSED_CALL_RETRY_WINDOW_MS = 5 * 60 * 1_000L
         private const val MAX_RECENT_CONTACTS = 12
         private const val MAX_PINNED_CONTACTS = 8

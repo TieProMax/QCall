@@ -11,9 +11,6 @@
     <string name="feature_quick_presets_subtitle">Schedule instantly or pick a precise time.</string>
     <string name="feature_audio_ivr_title">Audio + IVR routing</string>
     <string name="feature_audio_ivr_subtitle">Play custom audio and route with keypad tones.</string>
-    <string name="permission_mic_title">Phone + Microphone permissions</string>
-    <string name="permission_mic_subtitle">Required to simulate calls and record audio.</string>
-    <string name="permission_mic_action">Grant permissions</string>
     <string name="permission_phone_title">Make &amp; manage phone calls</string>
     <string name="permission_phone_subtitle">Enable QCall in system Calling Accounts.</string>
     <string name="permission_phone_action">Open calling accounts</string>
@@ -112,14 +109,6 @@
     <string name="settings_alarm_ring_timeout_subtitle">How long alarm-mode calls should ring before ending when unanswered.</string>
     <string name="settings_alarm_ring_timeout_label">Alarm-mode call</string>
     <string name="settings_ring_timeout_unlimited">Unlimited (keep ringing)</string>
-    <string name="settings_mic_recording_title">Microphone recording</string>
-    <string name="settings_mic_recording_enabled">Enabled</string>
-    <string name="settings_mic_recording_disabled">Disabled</string>
-    <string name="settings_category_storage">Storage</string>
-    <string name="settings_recording_folder_title">Recording folder</string>
-    <string name="settings_recording_folder_subtitle">Save to: %s</string>
-    <string name="settings_reset_recording_folder_title">Reset recording folder</string>
-    <string name="settings_reset_recording_folder_subtitle">Use Downloads/Phony</string>
     <string name="settings_category_automation">Automation</string>
     <string name="settings_automation_title">Automation &amp; Quick Trigger Defaults</string>
     <string name="settings_automation_subtitle">Used by external intents and the accessibility shortcut.</string>
@@ -272,12 +261,6 @@
     <string name="default_selected_audio">Selected audio</string>
     <!-- Notifications -->
     <string name="notification_channel_scheduler">QCall Scheduler</string>
-    <string name="notification_channel_recording">Call recording</string>
-    <string name="notification_recording_title">Recording call</string>
-    <string name="notification_recording_text">Recording is active</string>
-    <string name="dashboard_recording_title">Call recording</string>
-    <string name="dashboard_recording_enabled">Recording is enabled for answered calls.</string>
-    <string name="dashboard_recording_disabled">Recording is off.</string>
     <string name="notification_scheduled_title_no_name">Fake call scheduled</string>
     <string name="notification_scheduled_title_with_name">Fake call: %s</string>
     <string name="notification_scheduled_text">Incoming call in %1$d seconds from %2$s</string>
@@ -323,14 +306,10 @@
     <string name="status_preset_removed">Preset removed.</string>
     <string name="status_audio_selected">Selected audio file: %s</string>
     <string name="status_audio_disabled">Disabling audio output on Call.</string>
-    <string name="status_recording_enabled">Call recording enabled.</string>
-    <string name="status_recording_disabled">Call recording disabled.</string>
     <string name="status_mailbox_exported">Mailbox exported.</string>
     <string name="status_export_failed">Export failed.</string>
     <string name="status_mailbox_imported">Mailbox imported.</string>
     <string name="status_import_failed">Import failed.</string>
-    <string name="status_recording_folder_set">Recording folder set to: %s</string>
-    <string name="status_recording_folder_reset">Recording folder reset to Downloads/Phony.</string>
     <string name="status_provider_saved">Provider saved. Verify it is enabled in Calling Accounts.</string>
     <string name="status_provider_register_failed">Could not register provider. Check phone permissions and try again.</string>
     <string name="status_grant_permissions_scheduling">Grant phone permissions before scheduling.</string>

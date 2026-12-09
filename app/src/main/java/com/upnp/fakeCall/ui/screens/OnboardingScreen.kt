@@ -31,7 +31,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WarningAmber
@@ -143,20 +142,6 @@ fun OnboardingScreen(
 
             item {
                 FeatureCard()
-            }
-
-            item {
-                PermissionCard(
-                    title = stringResource(R.string.permission_mic_title),
-                    subtitle = stringResource(R.string.permission_mic_subtitle),
-                    icon = Icons.Outlined.Mic,
-                    isReady = permissionsReady,
-                    actionLabel = stringResource(R.string.permission_mic_action),
-                    onAction = {
-                        haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                        onRequestPermissions()
-                    }
-                )
             }
 
             item {

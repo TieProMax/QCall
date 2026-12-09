@@ -118,8 +118,6 @@ private val RequiredPermissions: Array<String> = buildList {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         add(Manifest.permission.READ_PHONE_NUMBERS)
     }
-
-    add(Manifest.permission.RECORD_AUDIO)
 }.toTypedArray()
 
 @Composable
@@ -558,8 +556,6 @@ private fun hasAllPermissions(context: Context): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             add(Manifest.permission.READ_PHONE_NUMBERS)
         }
-
-        add(Manifest.permission.RECORD_AUDIO)
     }
 
     return requiredPermissions.all {

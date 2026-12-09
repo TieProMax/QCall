@@ -1,22 +1,16 @@
 package com.upnp.fakeCall
 
-import android.Manifest
-import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
-import android.media.MediaRecorder
 import android.net.Uri
 import android.os.Build
-import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.provider.DocumentsContract
-import android.provider.MediaStore
 import android.media.ToneGenerator
 import android.telecom.CallAudioState
 import android.telecom.Connection
@@ -27,12 +21,8 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.telephony.PhoneNumberUtils
 import android.util.Log
-import androidx.core.content.ContextCompat
 import com.upnp.fakeCall.ivr.IvrConfigStore
 import com.upnp.fakeCall.ivr.IvrStateMachine
-import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 
 class FakeConnection(
@@ -44,9 +34,6 @@ class FakeConnection(
 
     private var mediaPlayer: MediaPlayer? = null
     private var audioFocusRequest: AudioFocusRequest? = null
-    private var mediaRecorder: MediaRecorder? = null
-    private var recordingTempFile: File? = null
-    private var recordingDestination: RecordingDestination? = null
     private val audioManager: AudioManager = context.getSystemService(AudioManager::class.java)
     private val ivrStore = IvrConfigStore()
     private var ivrStateMachine: IvrStateMachine? = null
@@ -109,7 +96,6 @@ class FakeConnection(
             }
             applyAudioRoute(defaultRoute)
         }
-        maybeStartMicRecording()
         startVoicePlayback()
     }
 
@@ -132,8 +118,8 @@ class FakeConnection(
         super.onCallAudioStateChanged(state)
         if (!wasAnswered) return   // Faster ringtone
         runCatching {
-            // Keep the mic live while we are actively recording to avoid unexpected dropouts.
-            audioManager.isMicrophoneMute = if (mediaRecorder != null) false else state.isMuted
+            // Respect the system mute toggle so the phone app's mic button behaves as expected.
+            audioManager.isMicrophoneMute = state.isMuted
         }
         runCatching {
             // Respect the system route (earpiece vs. speaker) so the phone app toggle works.
@@ -218,7 +204,6 @@ class FakeConnection(
         stopAndReleasePlayer()
         shutdownTts()
         folderNavStack.clear()
-        stopAndReleaseRecording()
         runCatching {
             audioManager.mode = AudioManager.MODE_NORMAL
         }
@@ -620,48 +605,6 @@ class FakeConnection(
         ttsEngine = null
     }
 
-    private fun maybeStartMicRecording() {
-        if (!isRecordingEnabled()) return
-        if (!hasRecordAudioPermission()) return
-
-        runCatching { CallRecordingForegroundService.start(context) }
-            .onFailure { Log.e(TAG, "Failed to start recording foreground service.", it) }
-
-        val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-        val filename = "fake_call_$timestamp.m4a"
-        val destination = createRecordingDestination(filename) ?: return
-        val tempFile = buildTempRecordingFile(filename)
-
-        runCatching {
-            val recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                MediaRecorder(context)
-            } else {
-                @Suppress("DEPRECATION")
-                MediaRecorder()
-            }
-
-            recorder.apply {
-                setAudioSource(MediaRecorder.AudioSource.MIC)
-                setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-                setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-                setAudioEncodingBitRate(256_000)
-                setAudioSamplingRate(48_000)
-                setAudioChannels(1)
-                setOutputFile(tempFile.absolutePath)
-                prepare()
-                start()
-            }
-
-            mediaRecorder = recorder
-            recordingTempFile = tempFile
-            recordingDestination = destination
-        }.onFailure {
-            runCatching { tempFile.delete() }
-            cleanupRecordingDestination(destination)
-            stopAndReleaseRecording()
-        }
-    }
-
     private fun startPlayerFromUri(
         uri: Uri,
         audioAttributes: AudioAttributes,
@@ -702,88 +645,6 @@ class FakeConnection(
             .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
             .build()
-    }
-
-    private fun buildInternalRecordingFile(filename: String): File {
-        val recordingsDir = File(context.filesDir, "recordings").apply { mkdirs() }
-        return File(recordingsDir, filename)
-    }
-
-    private fun buildTempRecordingFile(filename: String): File {
-        val tempDir = File(context.cacheDir, "recordings_tmp").apply { mkdirs() }
-        return File(tempDir, filename)
-    }
-
-    private fun createRecordingDestination(filename: String): RecordingDestination? {
-        val resolver = context.contentResolver
-
-        val selectedTreeUri = loadRecordingsTreeUri()
-        if (selectedTreeUri != null) {
-            val fileUri = runCatching {
-                val treeDocumentId = DocumentsContract.getTreeDocumentId(selectedTreeUri)
-                val parentDocumentUri = DocumentsContract.buildDocumentUriUsingTree(
-                    selectedTreeUri,
-                    treeDocumentId
-                )
-                DocumentsContract.createDocument(
-                    resolver,
-                    parentDocumentUri,
-                    "audio/mp4",
-                    filename
-                )
-            }.getOrNull()
-
-            if (fileUri != null) {
-                return RecordingDestination(uri = fileUri, file = null)
-            }
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val values = ContentValues().apply {
-                put(MediaStore.MediaColumns.DISPLAY_NAME, filename)
-                put(MediaStore.MediaColumns.MIME_TYPE, "audio/mp4")
-                put(
-                    MediaStore.MediaColumns.RELATIVE_PATH,
-                    Environment.DIRECTORY_DOWNLOADS + File.separator + "Phony"
-                )
-            }
-            val mediaStoreUri = runCatching {
-                resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-            }.getOrNull()
-
-            if (mediaStoreUri != null) {
-                return RecordingDestination(uri = mediaStoreUri, file = null)
-            }
-        }
-
-        return RecordingDestination(
-            uri = null,
-            file = buildInternalRecordingFile(filename)
-        )
-    }
-
-    private fun isRecordingEnabled(): Boolean {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        return prefs.getBoolean(KEY_RECORDING_ENABLED, DEFAULT_RECORDING_ENABLED)
-    }
-
-    private fun hasRecordAudioPermission(): Boolean {
-        return ContextCompat.checkSelfPermission(
-            context,
-            Manifest.permission.RECORD_AUDIO
-        ) == PackageManager.PERMISSION_GRANTED
-    }
-
-    private fun stopAndReleaseRecording() {
-        var stoppedCleanly = false
-        mediaRecorder?.run {
-            stoppedCleanly = runCatching { stop() }.isSuccess
-            runCatching { reset() }
-            runCatching { release() }
-        }
-        mediaRecorder = null
-        finalizeRecordingDestination(stoppedCleanly)
-        runCatching { CallRecordingForegroundService.stop(context) }
     }
 
     private fun loadSelectedAudioUri(): Uri? {
@@ -916,13 +777,6 @@ class FakeConnection(
         }
     }
 
-    private fun loadRecordingsTreeUri(): Uri? {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        val value = prefs.getString(KEY_RECORDINGS_TREE_URI, "").orEmpty()
-        if (value.isBlank()) return null
-        return runCatching { Uri.parse(value) }.getOrNull()
-    }
-
     private fun requestAudioFocus() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
@@ -996,9 +850,6 @@ class FakeConnection(
         private const val KEY_RUNTIME_SNOOZE_PROVIDER_NAME = "runtime_snooze_provider_name"
         private const val RUNTIME_MESSAGE_MODE_CUSTOM = "custom_audio"
         private const val RUNTIME_MESSAGE_MODE_TTS = "tts"
-        private const val KEY_RECORDING_ENABLED = "recording_enabled"
-        private const val KEY_RECORDINGS_TREE_URI = "recordings_tree_uri"
-        private const val DEFAULT_RECORDING_ENABLED = false
         private const val KEY_MP3_IVR_MODE_ENABLED = "mp3_ivr_mode_enabled"
         private const val KEY_MP3_IVR_FOLDER_URI = "mp3_ivr_folder_uri"
         private const val KEY_MP3_IVR_FOLDER_NAME = "mp3_ivr_folder_name"
@@ -1008,67 +859,8 @@ class FakeConnection(
         private const val KEY_PRIVATE_NUMBER = "private_number"
     }
 
-    private fun finalizeRecordingDestination(stoppedCleanly: Boolean) {
-        val tempFile = recordingTempFile
-        val destination = recordingDestination
-
-        recordingTempFile = null
-        recordingDestination = null
-
-        if (tempFile == null || destination == null) {
-            runCatching { tempFile?.delete() }
-            return
-        }
-
-        if (!stoppedCleanly || !tempFile.exists()) {
-            runCatching { tempFile.delete() }
-            cleanupRecordingDestination(destination)
-            Log.w(TAG, "Recorder stop failed; discarded broken recording.")
-            return
-        }
-
-        val moved = runCatching {
-            when {
-                destination.uri != null -> {
-                    context.contentResolver.openOutputStream(destination.uri, "w")?.use { out ->
-                        tempFile.inputStream().use { input ->
-                            input.copyTo(out)
-                        }
-                    } ?: error("Could not open output stream for destination Uri.")
-                }
-                destination.file != null -> {
-                    destination.file.parentFile?.mkdirs()
-                    tempFile.copyTo(destination.file, overwrite = true)
-                }
-                else -> error("No recording destination.")
-            }
-            true
-        }.getOrElse {
-            Log.e(TAG, "Failed to export recording to destination.", it)
-            false
-        }
-
-        runCatching { tempFile.delete() }
-
-        if (!moved) {
-            cleanupRecordingDestination(destination)
-        }
-    }
-
-    private fun cleanupRecordingDestination(destination: RecordingDestination) {
-        destination.uri?.let { uri ->
-            runCatching { context.contentResolver.delete(uri, null, null) }
-        }
-        destination.file?.let { file ->
-            runCatching { file.delete() }
-        }
-    }
 }
 
-private data class RecordingDestination(
-    val uri: Uri?,
-    val file: File?
-)
 
 private data class TtsRequest(
     val message: String,

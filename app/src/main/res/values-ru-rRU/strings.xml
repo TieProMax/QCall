@@ -11,9 +11,6 @@
     <string name="feature_quick_presets_subtitle">Запланируйте мгновенно или выберите точное время.</string>
     <string name="feature_audio_ivr_title">Аудио + IVR-маршрутизация</string>
     <string name="feature_audio_ivr_subtitle">Воспроизводите аудио и управляйте маршрутами тонами клавиатуры.</string>
-    <string name="permission_mic_title">Разрешения на телефон и микрофон</string>
-    <string name="permission_mic_subtitle">Необходимы для симуляции звонков и записи аудио.</string>
-    <string name="permission_mic_action">Предоставить разрешения</string>
     <string name="permission_phone_title">Совершение звонков и управление ими</string>
     <string name="permission_phone_subtitle">Включите QCall в системных аккаунтах звонков.</string>
     <string name="permission_phone_action">Открыть аккаунты звонков</string>
@@ -109,14 +106,6 @@
     <string name="settings_alarm_ring_timeout_subtitle">How long alarm-mode calls should ring before ending when unanswered.</string>
     <string name="settings_alarm_ring_timeout_label">Alarm-mode call</string>
     <string name="settings_ring_timeout_unlimited">Unlimited (keep ringing)</string>
-    <string name="settings_mic_recording_title">Запись с микрофона</string>
-    <string name="settings_mic_recording_enabled">Включена</string>
-    <string name="settings_mic_recording_disabled">Отключена</string>
-    <string name="settings_category_storage">Хранилище</string>
-    <string name="settings_recording_folder_title">Папка для записей</string>
-    <string name="settings_recording_folder_subtitle">Сохранять в: %s</string>
-    <string name="settings_reset_recording_folder_title">Сбросить папку записей</string>
-    <string name="settings_reset_recording_folder_subtitle">Использовать Downloads/Phony</string>
     <string name="settings_category_automation">Автоматизация</string>
     <string name="settings_automation_title">Автоматизация и значения по умолчанию</string>
     <string name="settings_automation_subtitle">Используются внешними интентами и ярлыком специальных возможностей.</string>
@@ -269,12 +258,6 @@
     <string name="default_selected_audio">Выбранное аудио</string>
     <!-- Notifications -->
     <string name="notification_channel_scheduler">Планировщик QCall</string>
-    <string name="notification_channel_recording">Запись звонка</string>
-    <string name="notification_recording_title">Запись звонка</string>
-    <string name="notification_recording_text">Запись активна</string>
-    <string name="dashboard_recording_title">Call recording</string>
-    <string name="dashboard_recording_enabled">Recording is enabled for answered calls.</string>
-    <string name="dashboard_recording_disabled">Recording is off.</string>
     <string name="notification_scheduled_title_no_name">Фейковый звонок запланирован</string>
     <string name="notification_scheduled_title_with_name">Фейковый звонок: %s</string>
     <string name="notification_scheduled_text">Входящий звонок через %1$d сек. от %2$s</string>
@@ -320,14 +303,10 @@
     <string name="status_preset_removed">Пресет удалён.</string>
     <string name="status_audio_selected">Выбран аудиофайл: %s</string>
     <string name="status_audio_disabled">Аудио при звонке отключается.</string>
-    <string name="status_recording_enabled">Запись звонков включена.</string>
-    <string name="status_recording_disabled">Запись звонков отключена.</string>
     <string name="status_mailbox_exported">Почтовый ящик экспортирован.</string>
     <string name="status_export_failed">Экспорт не удался.</string>
     <string name="status_mailbox_imported">Почтовый ящик импортирован.</string>
     <string name="status_import_failed">Импорт не удался.</string>
-    <string name="status_recording_folder_set">Папка записей задана: %s</string>
-    <string name="status_recording_folder_reset">Папка записей сброшена на Downloads/Phony.</string>
     <string name="status_provider_saved">Провайдер сохранён. Убедитесь, что он включён в аккаунтах звонков.</string>
     <string name="status_provider_register_failed">Не удалось зарегистрировать провайдер. Проверьте разрешения на звонки и попробуйте снова.</string>
     <string name="status_grant_permissions_scheduling">Предоставьте разрешения на звонки перед планированием.</string>

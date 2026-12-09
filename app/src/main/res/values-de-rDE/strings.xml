@@ -11,9 +11,6 @@
     <string name="feature_quick_presets_subtitle">Sofort planen oder eine genaue Uhrzeit wählen.</string>
     <string name="feature_audio_ivr_title">Audio + IVR-Routing</string>
     <string name="feature_audio_ivr_subtitle">Eigene Audiodateien abspielen und per Tastenrouting verzweigen.</string>
-    <string name="permission_mic_title">Telefon- und Mikrofonberechtigungen</string>
-    <string name="permission_mic_subtitle">Erforderlich, um Anrufe zu simulieren und Audio aufzunehmen.</string>
-    <string name="permission_mic_action">Berechtigungen erteilen</string>
     <string name="permission_phone_title">Anrufe tätigen &amp; verwalten</string>
     <string name="permission_phone_subtitle">Aktiviere QCall in den systemweiten Anrufkonten.</string>
     <string name="permission_phone_action">Anrufkonten öffnen</string>
@@ -113,14 +110,6 @@
     <string name="settings_alarm_ring_timeout_subtitle">Wie lange Alarm-Anrufe klingeln sollen, bevor sie ohne Antwort beendet werden.</string>
     <string name="settings_alarm_ring_timeout_label">Alarm-Anruf</string>
     <string name="settings_ring_timeout_unlimited">Unbegrenzt (klingelt weiter)</string>
-    <string name="settings_mic_recording_title">Mikrofonaufnahme</string>
-    <string name="settings_mic_recording_enabled">Aktiviert</string>
-    <string name="settings_mic_recording_disabled">Deaktiviert</string>
-    <string name="settings_category_storage">Speicher</string>
-    <string name="settings_recording_folder_title">Aufnahmeordner</string>
-    <string name="settings_recording_folder_subtitle">Speichern unter: %s</string>
-    <string name="settings_reset_recording_folder_title">Aufnahmeordner zurücksetzen</string>
-    <string name="settings_reset_recording_folder_subtitle">Downloads/Phony verwenden</string>
     <string name="settings_category_automation">Benutzerdefinierte Presets und Automatisierung</string>
     <string name="settings_automation_title">Benutzerdefinierte Presets und Automatisierung</string>
     <string name="settings_automation_subtitle">Wird für Schnelleinstellungen-Kacheln, Homescreen-Shortcuts, Widget, Bedienungshilfen-Kurzbefehl und externe API-Intents verwendet.</string>
@@ -273,12 +262,6 @@
     <string name="default_selected_audio">Ausgewähltes Audio</string>
     <!-- Notifications -->
     <string name="notification_channel_scheduler">Fake-Call-Planung</string>
-    <string name="notification_channel_recording">Anrufaufnahme</string>
-    <string name="notification_recording_title">Anruf wird aufgenommen</string>
-    <string name="notification_recording_text">Aufnahme ist aktiv</string>
-    <string name="dashboard_recording_title">Anrufaufnahme</string>
-    <string name="dashboard_recording_enabled">Aufnahme ist für angenommene Anrufe aktiviert.</string>
-    <string name="dashboard_recording_disabled">Aufnahme ist aus.</string>
     <string name="notification_scheduled_title_no_name">Fake-Anruf geplant</string>
     <string name="notification_scheduled_title_with_name">Fake-Anruf: %s</string>
     <string name="notification_scheduled_text">Eingehender Anruf in %1$d Sekunden von %2$s</string>
@@ -324,14 +307,10 @@
     <string name="status_preset_removed">Preset entfernt.</string>
     <string name="status_audio_selected">Ausgewählte Audiodatei: %s</string>
     <string name="status_audio_disabled">Audioausgabe im Anruf wird deaktiviert.</string>
-    <string name="status_recording_enabled">Anrufaufnahme aktiviert.</string>
-    <string name="status_recording_disabled">Anrufaufnahme deaktiviert.</string>
     <string name="status_mailbox_exported">Mailbox exportiert.</string>
     <string name="status_export_failed">Export fehlgeschlagen.</string>
     <string name="status_mailbox_imported">Mailbox importiert.</string>
     <string name="status_import_failed">Import fehlgeschlagen.</string>
-    <string name="status_recording_folder_set">Aufnahmeordner gesetzt auf: %s</string>
-    <string name="status_recording_folder_reset">Aufnahmeordner auf Downloads/Phony zurückgesetzt.</string>
     <string name="status_provider_saved">Anbieter gespeichert. Prüfe, ob er in den Anrufkonten aktiviert ist.</string>
     <string name="status_provider_register_failed">Anbieter konnte nicht registriert werden. Prüfe die Telefonberechtigungen und versuche es erneut.</string>
     <string name="status_grant_permissions_scheduling">Erteile Telefonberechtigungen vor der Planung.</string>

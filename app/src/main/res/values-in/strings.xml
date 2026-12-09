@@ -11,9 +11,6 @@
     <string name="feature_quick_presets_subtitle">Jadwalkan langsung atau pilih waktu yang pas.</string>
     <string name="feature_audio_ivr_title">Audio + routing IVR</string>
     <string name="feature_audio_ivr_subtitle">Putar audio sendiri dan arahkan pakai nada tombol.</string>
-    <string name="permission_mic_title">Izin Telepon + Mikrofon</string>
-    <string name="permission_mic_subtitle">Dibutuhkan untuk meniru panggilan dan merekam audio.</string>
-    <string name="permission_mic_action">Beri izin</string>
     <string name="permission_phone_title">Melakukan &amp; mengelola panggilan telepon</string>
     <string name="permission_phone_subtitle">Aktifkan QCall di Akun Panggilan sistem.</string>
     <string name="permission_phone_action">Buka akun panggilan</string>
@@ -115,14 +112,6 @@
     <string name="settings_alarm_ring_timeout_subtitle">Berapa lama panggilan mode alarm berdering sebelum berakhir kalau nggak diangkat.</string>
     <string name="settings_alarm_ring_timeout_label">Panggilan mode alarm</string>
     <string name="settings_ring_timeout_unlimited">Nggak ada batas (terus berdering)</string>
-    <string name="settings_mic_recording_title">Rekaman mikrofon</string>
-    <string name="settings_mic_recording_enabled">Aktif</string>
-    <string name="settings_mic_recording_disabled">Nonaktif</string>
-    <string name="settings_category_storage">Penyimpanan</string>
-    <string name="settings_recording_folder_title">Folder rekaman</string>
-    <string name="settings_recording_folder_subtitle">Simpan ke: %s</string>
-    <string name="settings_reset_recording_folder_title">Atur ulang folder rekaman</string>
-    <string name="settings_reset_recording_folder_subtitle">Pakai Downloads/Phony</string>
     <string name="settings_category_automation">Preset sendiri dan otomatisasi</string>
     <string name="settings_automation_title">Preset sendiri dan otomatisasi</string>
     <string name="settings_automation_subtitle">Dipakai sama tile Quick Settings, pintasan layar utama, widget, pintasan aksesibilitas, dan intent API eksternal.</string>
@@ -273,7 +262,6 @@
     <!-- Default values -->
     <string name="default_audio_name">Bawaan</string>
     <string name="default_provider_name">Penyedia QCall</string>
-    <string name="default_recordings_folder" translatable="false">Downloads/Phony</string>
     <string name="default_ivr_node_title">Menu</string>
     <string name="default_caller_name">Penelepon Tidak Dikenal</string>
     <string name="default_selected_folder">Folder terpilih</string>
@@ -281,12 +269,6 @@
 
     <!-- Notifications -->
     <string name="notification_channel_scheduler">Penjadwal QCall</string>
-    <string name="notification_channel_recording">Rekaman panggilan</string>
-    <string name="notification_recording_title">Merekam panggilan</string>
-    <string name="notification_recording_text">Rekaman aktif</string>
-    <string name="dashboard_recording_title">Rekaman panggilan</string>
-    <string name="dashboard_recording_enabled">Rekaman aktif untuk panggilan yang dijawab.</string>
-    <string name="dashboard_recording_disabled">Rekaman nonaktif.</string>
     <string name="notification_scheduled_title_no_name">Panggilan palsu terjadwal</string>
     <string name="notification_scheduled_title_with_name">Panggilan palsu: %s</string>
     <string name="notification_scheduled_text">Panggilan masuk dalam %1$d detik dari %2$s</string>
@@ -336,14 +318,10 @@
     <string name="status_preset_removed">Preset dihapus.</string>
     <string name="status_audio_selected">File audio dipilih: %s</string>
     <string name="status_audio_disabled">Audio di Panggilan dimatikan.</string>
-    <string name="status_recording_enabled">Rekaman panggilan aktif.</string>
-    <string name="status_recording_disabled">Rekaman panggilan nonaktif.</string>
     <string name="status_mailbox_exported">Mailbox diekspor.</string>
     <string name="status_export_failed">Ekspor gagal.</string>
     <string name="status_mailbox_imported">Mailbox diimpor.</string>
     <string name="status_import_failed">Impor gagal.</string>
-    <string name="status_recording_folder_set">Folder rekaman diset ke: %s</string>
-    <string name="status_recording_folder_reset">Folder rekaman direset ke Downloads/Phony.</string>
     <string name="status_provider_saved">Penyedia tersimpan. Pastikan udah aktif di Akun Panggilan.</string>
     <string name="status_provider_register_failed">Nggak bisa daftarin penyedia. Cek izin telepon dan coba lagi.</string>
     <string name="status_grant_permissions_scheduling">Beri izin telepon dulu sebelum jadwalin.</string>

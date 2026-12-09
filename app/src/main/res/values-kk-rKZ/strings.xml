@@ -11,9 +11,6 @@
     <string name="feature_quick_presets_subtitle">Лезде жоспарлаңыз немесе нақты уақытты таңдаңыз.</string>
     <string name="feature_audio_ivr_title">Аудио + IVR бағыттау</string>
     <string name="feature_audio_ivr_subtitle">Теңшелген аудиоды ойнатып, пернетақта сигналдарымен бағыттаңыз.</string>
-    <string name="permission_mic_title">Телефон + Микрофон рұқсаттары</string>
-    <string name="permission_mic_subtitle">Қоңырауларды симуляциялау және дыбысты жазу үшін қажет.</string>
-    <string name="permission_mic_action">Рұқсаттарды беру</string>
     <string name="permission_phone_title">Телефон қоңырауларын жасау және басқару</string>
     <string name="permission_phone_subtitle">Жүйе Қоңырау аккаунттарында QCall-ді қосыңыз.</string>
     <string name="permission_phone_action">Қоңырау аккаунттарын ашу</string>
@@ -109,14 +106,6 @@
     <string name="settings_alarm_ring_timeout_subtitle">How long alarm-mode calls should ring before ending when unanswered.</string>
     <string name="settings_alarm_ring_timeout_label">Alarm-mode call</string>
     <string name="settings_ring_timeout_unlimited">Unlimited (keep ringing)</string>
-    <string name="settings_mic_recording_title">Микрофон жазбасы</string>
-    <string name="settings_mic_recording_enabled">Қосылған</string>
-    <string name="settings_mic_recording_disabled">Өшірілген</string>
-    <string name="settings_category_storage">Жад</string>
-    <string name="settings_recording_folder_title">Жазба қалтасы</string>
-    <string name="settings_recording_folder_subtitle">Сақтау орны: %s</string>
-    <string name="settings_reset_recording_folder_title">Жазба қалтасын қалпына келтіру</string>
-    <string name="settings_reset_recording_folder_subtitle">Downloads/Phony пайдалану</string>
     <string name="settings_category_automation">Автоматтандыру</string>
     <string name="settings_automation_title">Автоматтандыру және жылдам іске қосу әдепкілері</string>
     <string name="settings_automation_subtitle">Сыртқы интенттер және арнайы мүмкіндіктер таңбашасы пайдаланады.</string>
@@ -269,12 +258,6 @@
     <string name="default_selected_audio">Таңдалған аудио</string>
     <!-- Notifications -->
     <string name="notification_channel_scheduler">Жалған қоңырау жоспарлаушысы</string>
-    <string name="notification_channel_recording">Қоңырауды жазу</string>
-    <string name="notification_recording_title">Қоңырауды жазу</string>
-    <string name="notification_recording_text">Жазба белсенді</string>
-    <string name="dashboard_recording_title">Call recording</string>
-    <string name="dashboard_recording_enabled">Recording is enabled for answered calls.</string>
-    <string name="dashboard_recording_disabled">Recording is off.</string>
     <string name="notification_scheduled_title_no_name">Жалған қоңырау жоспарланды</string>
     <string name="notification_scheduled_title_with_name">Жалған қоңырау: %s</string>
     <string name="notification_scheduled_text">%2$s нөмірінен %1$d секундтан кейін кіріс қоңырау</string>
@@ -320,14 +303,10 @@
     <string name="status_preset_removed">Алдын ала орнату жойылды.</string>
     <string name="status_audio_selected">Таңдалған аудио файл: %s</string>
     <string name="status_audio_disabled">Қоңырауда аудио шығысы өшірілуде.</string>
-    <string name="status_recording_enabled">Қоңырауды жазу қосылды.</string>
-    <string name="status_recording_disabled">Қоңырауды жазу өшірілді.</string>
     <string name="status_mailbox_exported">Пошта жәшігі экспортталды.</string>
     <string name="status_export_failed">Экспорт сәтсіз аяқталды.</string>
     <string name="status_mailbox_imported">Пошта жәшігі импортталды.</string>
     <string name="status_import_failed">Импорт сәтсіз аяқталды.</string>
-    <string name="status_recording_folder_set">Жазба қалтасы орнатылды: %s</string>
-    <string name="status_recording_folder_reset">Жазба қалтасы Downloads/Phony-ге қалпына келтірілді.</string>
     <string name="status_provider_saved">Провайдер сақталды. Оның Қоңырау аккаунттарында қосылғанын тексеріңіз.</string>
     <string name="status_provider_register_failed">Провайдерді тіркеу мүмкін болмады. Телефон рұқсаттарын тексеріп, қайталап көріңіз.</string>
     <string name="status_grant_permissions_scheduling">Жоспарлаудан бұрын телефон рұқсаттарын беріңіз.</string>
