@@ -732,8 +732,15 @@ fun TimingSelectionCard(
                     selected = selectedDelaySeconds == option,
                     onClick = { onPresetSelected(option) },
                     shape = SegmentedButtonDefaults.itemShape(index = index, count = count),
-                    modifier = Modifier.bounceClick(),
-                    label = { Text(FakeCallViewModel.formatDelay(context, option)) }
+                    modifier = Modifier
+                        .width(if (option == 10 || option == 30) 100.dp else 88.dp)
+                        .height(if (option == 10 || option == 30) 52.dp else 48.dp)
+                        .bounceClick(),
+                    colors = SegmentedButtonDefaults.colors(
+                        activeContainerColor = MaterialTheme.colorScheme.primary,
+                        activeContentColor = MaterialTheme.colorScheme.onPrimary
+                    ),
+                    label = { Text(FakeCallViewModel.formatDelay(context, option), maxLines = 1, softWrap = false) }
                 )
             }
         }
