@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">SMS жазбасы: %1$s</string>
     <string name="sms_diag_receiver">SMS қабылдағыш: %1$s</string>
     <string name="sms_diag_mms">MMS қабылдағышы: %1$s</string>
+    <string name="sms_diag_respond">Жылдам жауап жазбасы: %1$s</string>
     <string name="sms_diag_role">Рөл қызметі: %1$s</string>
 </resources>

@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">Запис SMS: %1$s</string>
     <string name="sms_diag_receiver">Одержувач SMS: %1$s</string>
     <string name="sms_diag_mms">Одержувач MMS: %1$s</string>
+    <string name="sms_diag_respond">Запис швидкої відповіді: %1$s</string>
     <string name="sms_diag_role">Служба ролі: %1$s</string>
 </resources>

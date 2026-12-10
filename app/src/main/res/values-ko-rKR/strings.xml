@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">SMS 항목: %1$s</string>
     <string name="sms_diag_receiver">SMS 수신자: %1$s</string>
     <string name="sms_diag_mms">MMS 수신기: %1$s</string>
+    <string name="sms_diag_respond">빠른 답장 입력: %1$s</string>
     <string name="sms_diag_role">역할 서비스: %1$s</string>
 </resources>

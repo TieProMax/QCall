@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">Mục nhập SMS: %1$s</string>
     <string name="sms_diag_receiver">Người nhận SMS: %1$s</string>
     <string name="sms_diag_mms">Người nhận MMS: %1$s</string>
+    <string name="sms_diag_respond">Mục trả lời nhanh: %1$s</string>
     <string name="sms_diag_role">Dịch vụ vai trò: %1$s</string>
 </resources>

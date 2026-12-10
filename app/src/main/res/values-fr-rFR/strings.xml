@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">Entrée SMS : %1$s</string>
     <string name="sms_diag_receiver">Récepteur SMS : %1$s</string>
     <string name="sms_diag_mms">Récepteur MMS : %1$s</string>
+    <string name="sms_diag_respond">Saisie de réponse rapide: %1$s</string>
     <string name="sms_diag_role">Service de rôle : %1$s</string>
 </resources>

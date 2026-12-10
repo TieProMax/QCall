@@ -413,5 +413,6 @@
     <string name="sms_diag_entry">短信入口：%1$s</string>
     <string name="sms_diag_receiver">短信接收器：%1$s</string>
     <string name="sms_diag_mms">彩信接收器：%1$s</string>
+    <string name="sms_diag_respond">快速回复入口: %1$s</string>
     <string name="sms_diag_role">角色服务：%1$s</string>
 </resources>

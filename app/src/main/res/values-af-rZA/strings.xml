@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">SMS-inskrywing: %1$s</string>
     <string name="sms_diag_receiver">SMS-ontvanger: %1$s</string>
     <string name="sms_diag_mms">MMS-ontvanger: %1$s</string>
+    <string name="sms_diag_respond">Vinnige antwoord inskrywing: %1$s</string>
     <string name="sms_diag_role">Roldiens: %1$s</string>
 </resources>

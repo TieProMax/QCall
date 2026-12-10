@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">إدخال الرسائل القصيرة: %1$s</string>
     <string name="sms_diag_receiver">متلقي الرسائل القصيرة: %1$s</string>
     <string name="sms_diag_mms">مستلم رسائل الوسائط المتعددة: %1$s</string>
+    <string name="sms_diag_respond">إدخال الرد السريع: %1$s</string>
     <string name="sms_diag_role">خدمة الدور: %1$s</string>
 </resources>

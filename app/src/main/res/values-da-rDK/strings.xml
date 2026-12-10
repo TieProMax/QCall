@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">SMS-indtastning: %1$s</string>
     <string name="sms_diag_receiver">SMS-modtager: %1$s</string>
     <string name="sms_diag_mms">MMS-modtager: %1$s</string>
+    <string name="sms_diag_respond">Hurtigt svar: %1$s</string>
     <string name="sms_diag_role">Rolletjeneste: %1$s</string>
 </resources>

@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">Tekstiviesti: %1$s</string>
     <string name="sms_diag_receiver">Tekstiviestivastaanotin: %1$s</string>
     <string name="sms_diag_mms">MMS-vastaanotin: %1$s</string>
+    <string name="sms_diag_respond">Pikavastaussyöttö: %1$s</string>
     <string name="sms_diag_role">Roolipalvelu: %1$s</string>
 </resources>

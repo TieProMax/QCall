@@ -415,5 +415,6 @@
     <string name="sms_diag_entry">SMS entry: %1$s</string>
     <string name="sms_diag_receiver">SMS receiver: %1$s</string>
     <string name="sms_diag_mms">MMS receiver: %1$s</string>
+    <string name="sms_diag_respond">Quick reply entry: %1$s</string>
     <string name="sms_diag_role">Role service: %1$s</string>
 </resources>

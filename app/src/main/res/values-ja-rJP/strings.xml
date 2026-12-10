@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">SMS エントリ: %1$s</string>
     <string name="sms_diag_receiver">SMS 受信者: %1$s</string>
     <string name="sms_diag_mms">MMS 受信者: %1$s</string>
+    <string name="sms_diag_respond">クイック返信エントリ: %1$s</string>
     <string name="sms_diag_role">役割サービス: %1$s</string>
 </resources>

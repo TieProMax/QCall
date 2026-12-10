@@ -411,5 +411,6 @@
     <string name="sms_diag_entry">Entri SMS: %1$s</string>
     <string name="sms_diag_receiver">Penerima SMS: %1$s</string>
     <string name="sms_diag_mms">Penerima MMS: %1$s</string>
+    <string name="sms_diag_respond">Entri balasan cepat: %1$s</string>
     <string name="sms_diag_role">Layanan peran: %1$s</string>
 </resources>

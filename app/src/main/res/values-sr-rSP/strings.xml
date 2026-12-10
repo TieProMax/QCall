@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">СМС унос: %1$s</string>
     <string name="sms_diag_receiver">СМС пријемник: %1$s</string>
     <string name="sms_diag_mms">ММС пријемник: %1$s</string>
+    <string name="sms_diag_respond">Унос брзог одговора: %1$s</string>
     <string name="sms_diag_role">Услуга улоге: %1$s</string>
 </resources>

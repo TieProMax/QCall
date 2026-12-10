@@ -37,6 +37,7 @@ object SmsRoleHelper {
 
     private const val ACTION_SMS_DELIVER = "android.provider.Telephony.SMS_DELIVER"
     private const val ACTION_WAP_PUSH_DELIVER = "android.provider.Telephony.WAP_PUSH_DELIVER"
+    private const val ACTION_RESPOND_VIA_MESSAGE = "android.intent.action.RESPOND_VIA_MESSAGE"
 
     /** 成为默认短信应用必须持有的五个运行时权限（官方文档列举的就是这五个）。 */
     val RequiredPermissions = arrayOf(
@@ -105,16 +106,19 @@ object SmsRoleHelper {
     }
 
     /**
-     * 申请默认短信角色的全部候选路径，按本机实际能解析到的结果排序。
+     * 申请默认短信角色的候选路径，按"最容易成为一键确认"的顺序排列。
      *
-     * 为什么不能只用 RoleManager：部分定制 ROM（澎湃 / MIUI / EMUI）里
-     * `createRequestRoleIntent` 会启动一个判定不合格就立刻 finish 的页面，用户看到的
-     * 就是"没有窗口"。而 AOSP 兼容 intent `ACTION_CHANGE_DEFAULT` 由系统设置接管，
-     * 多数 ROM 都保留了这个入口，所以它排第一。
+     * 顺序是刻意的：RoleManager 的请求会弹系统自己的确认框（"允许 QCall 收发短信？"），
+     * 用户点一下就完成，这才是"一键设置"；ACTION_CHANGE_DEFAULT 只是把用户丢进
+     * "默认应用 → 短信"列表页，还得自己挑一行再点。所以 RoleManager 排第一，
+     * 兼容 intent 作为定制 ROM 上的兜底。
+     *
+     * 注意：这两条路线都要求包本身"合格"（见 manifest 里那四个必需组件）。不合格时
+     * RoleManager 的页面会被系统立刻 finish，ACTION_CHANGE_DEFAULT 打开的列表里也没有
+     * 本应用——历史版本看到的"点了没反应"就是这么来的。
      */
     fun requestIntents(context: Context): List<Intent> {
         val candidates = mutableListOf<Intent>()
-        candidates += Intent(ACTION_CHANGE_DEFAULT).putExtra(EXTRA_PACKAGE_NAME, context.packageName)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             runCatching {
                 val roleManager = context.getSystemService(RoleManager::class.java)
@@ -126,6 +130,7 @@ object SmsRoleHelper {
                 }
             }.onFailure { Log.w(TAG, "role manager intent failed", it) }
         }
+        candidates += Intent(ACTION_CHANGE_DEFAULT).putExtra(EXTRA_PACKAGE_NAME, context.packageName)
         return candidates.filter { it.resolveActivity(context.packageManager) != null }
     }
 
@@ -141,11 +146,12 @@ object SmsRoleHelper {
         val handlesSmsUri: Boolean,
         val hasDeliverReceiver: Boolean,
         val hasWapPushReceiver: Boolean,
+        val hasRespondService: Boolean,
         val roleAvailable: Boolean
     ) {
         val qualified: Boolean
             get() = missingPermissions.isEmpty() &&
-                handlesSmsUri && hasDeliverReceiver && hasWapPushReceiver
+                handlesSmsUri && hasDeliverReceiver && hasWapPushReceiver && hasRespondService
     }
 
     fun diagnose(context: Context): Diagnostics {
@@ -172,6 +178,12 @@ object SmsRoleHelper {
                 PackageManager.MATCH_ALL
             ).isNotEmpty()
         }.getOrDefault(false)
+        val respond = runCatching {
+            pm.queryIntentServices(
+                Intent(ACTION_RESPOND_VIA_MESSAGE, Uri.parse("smsto:")),
+                PackageManager.MATCH_ALL
+            ).any { it.serviceInfo?.packageName == pkg }
+        }.getOrDefault(false)
         val roleAvailable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             context.getSystemService(RoleManager::class.java)
                 ?.isRoleAvailable(RoleManager.ROLE_SMS) == true
@@ -183,6 +195,7 @@ object SmsRoleHelper {
             handlesSmsUri = handlesSms,
             hasDeliverReceiver = deliver,
             hasWapPushReceiver = wap,
+            hasRespondService = respond,
             roleAvailable = roleAvailable
         )
     }

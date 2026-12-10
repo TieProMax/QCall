@@ -100,6 +100,8 @@ import java.util.Locale
 fun VirtualSmsScreen(
     onBack: () -> Unit,
     initialAddress: String = "",
+    /** 从「拒接来电 → 快捷回复」进来的正文，原样填进输入框，不静默丢弃。 */
+    initialBody: String = "",
     /** 底部「来电 / 闹钟 / 短信」切换条占掉的高度，FAB 和输入栏都要避开它。 */
     bottomBarInset: Dp = 0.dp
 ) {
@@ -110,8 +112,9 @@ fun VirtualSmsScreen(
     var pendingCount by remember { mutableStateOf(VirtualSmsRepository.pending().size) }
     var notificationsGranted by remember { mutableStateOf(SmsNotifier.canPostNotifications(context)) }
     var openAddress by remember { mutableStateOf<String?>(null) }
-    var composerOpen by remember { mutableStateOf(initialAddress.isNotBlank()) }
+    var composerOpen by remember { mutableStateOf(initialAddress.isNotBlank() || initialBody.isNotBlank()) }
     var composerAddress by remember { mutableStateOf(initialAddress) }
+    var composerBody by remember { mutableStateOf(initialBody) }
 
     val notificationLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -374,6 +377,7 @@ fun VirtualSmsScreen(
             FloatingActionButton(
                 onClick = {
                     composerAddress = ""
+                    composerBody = ""
                     composerOpen = true
                 },
                 modifier = Modifier
@@ -390,6 +394,7 @@ fun VirtualSmsScreen(
     if (composerOpen) {
         ComposerDialog(
             initialAddress = composerAddress,
+            initialBody = composerBody,
             onDismiss = { composerOpen = false },
             onConfirm = { address, body, incoming, writeSystem, contactName ->
                 composerOpen = false
@@ -488,6 +493,7 @@ private fun buildDiagnosticLines(
         context.getString(R.string.sms_diag_entry, if (diagnostics.handlesSmsUri) pass else fail),
         context.getString(R.string.sms_diag_receiver, if (diagnostics.hasDeliverReceiver) pass else fail),
         context.getString(R.string.sms_diag_mms, if (diagnostics.hasWapPushReceiver) pass else fail),
+        context.getString(R.string.sms_diag_respond, if (diagnostics.hasRespondService) pass else fail),
         context.getString(R.string.sms_diag_role, if (diagnostics.roleAvailable) pass else fail)
     )
 }
@@ -915,12 +921,13 @@ private fun MessageBubble(message: VirtualSms) {
 @Composable
 private fun ComposerDialog(
     initialAddress: String,
+    initialBody: String = "",
     onDismiss: () -> Unit,
     onConfirm: (String, String, Boolean, Boolean, String) -> Unit
 ) {
     val context = LocalContext.current
     var address by remember { mutableStateOf(initialAddress) }
-    var body by remember { mutableStateOf("") }
+    var body by remember { mutableStateOf(initialBody) }
     var incoming by remember { mutableStateOf(true) }
     var writeSystem by remember { mutableStateOf(SmsSettings.writeToSystemDefault(context)) }
     var contactName by remember { mutableStateOf("") }

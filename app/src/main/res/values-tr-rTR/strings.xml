@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">SMS girişi: %1$s</string>
     <string name="sms_diag_receiver">SMS alıcısı: %1$s</string>
     <string name="sms_diag_mms">MMS alıcısı: %1$s</string>
+    <string name="sms_diag_respond">Hızlı yanıt girişi: %1$s</string>
     <string name="sms_diag_role">Rol hizmeti: %1$s</string>
 </resources>

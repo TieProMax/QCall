@@ -192,6 +192,22 @@
             </intent-filter>
         </receiver>
 
+        <!-- 「拒接来电回短信」入口。这不是可选功能，是默认短信应用资格的必需品：
+             AOSP roles.xml 里 SMS 角色的四个 required-components 之一，permission 必须
+             严格等于 android.permission.SEND_RESPOND_VIA_MESSAGE（系统按字符串相等匹配），
+             scheme 必须是 smsto。缺了它，QCall 永远进不了"默认应用 → 短信"的候选列表，
+             系统请求框也会被立刻关闭。 -->
+        <service
+            android:name=".sms.SmsRespondService"
+            android:exported="true"
+            android:permission="android.permission.SEND_RESPOND_VIA_MESSAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.RESPOND_VIA_MESSAGE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="smsto" />
+            </intent-filter>
+        </service>
+
         <!-- 官方要求的"应用内切换默认短信应用"入口。系统在计算候选时也会查这个
              action，缺了它 QCall 就不会出现在"默认应用 → 短信"的候选列表里。 -->
         <activity

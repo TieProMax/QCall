@@ -131,7 +131,8 @@ fun FakeCallApp(
     viewModel: FakeCallViewModel = viewModel(),
     startInSettings: Boolean = false,
     startInSms: Boolean = false,
-    initialSmsAddress: String = ""
+    initialSmsAddress: String = "",
+    initialSmsBody: String = ""
 ) {
     val navController = rememberNavController()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -290,6 +291,7 @@ fun FakeCallApp(
                             }
                         },
                         initialAddress = initialSmsAddress,
+                        initialBody = initialSmsBody,
                         bottomBarInset = homeModeBarInset()
                     )
                 }

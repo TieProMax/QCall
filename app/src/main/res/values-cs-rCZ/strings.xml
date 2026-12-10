@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">Záznam SMS: %1$s</string>
     <string name="sms_diag_receiver">Příjemce SMS: %1$s</string>
     <string name="sms_diag_mms">Přijímač MMS: %1$s</string>
+    <string name="sms_diag_respond">Rychlé zadání odpovědi: %1$s</string>
     <string name="sms_diag_role">Služba role: %1$s</string>
 </resources>

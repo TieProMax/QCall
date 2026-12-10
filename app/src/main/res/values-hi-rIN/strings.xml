@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">एसएमएस प्रविष्टि: %1$s</string>
     <string name="sms_diag_receiver">एसएमएस रिसीवर: %1$s</string>
     <string name="sms_diag_mms">एमएमएस रिसीवर: %1$s</string>
+    <string name="sms_diag_respond">त्वरित उत्तर प्रविष्टि: %1$s</string>
     <string name="sms_diag_role">भूमिका सेवा: %1$s</string>
 </resources>

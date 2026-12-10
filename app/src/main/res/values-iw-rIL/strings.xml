@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">רשומת SMS: %1$s</string>
     <string name="sms_diag_receiver">מקלט SMS: %1$s</string>
     <string name="sms_diag_mms">מקלט MMS: %1$s</string>
+    <string name="sms_diag_respond">ערך תשובה מהירה: %1$s</string>
     <string name="sms_diag_role">שירות תפקידים: %1$s</string>
 </resources>

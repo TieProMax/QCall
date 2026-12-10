@@ -27,12 +27,14 @@ class MainActivity : ComponentActivity() {
         val startInSettings = shouldOpenSettings(intent)
         val startInSms = intent?.action == ACTION_OPEN_SMS
         val smsAddress = intent?.getStringExtra(EXTRA_SMS_ADDRESS).orEmpty()
+        val smsBody = intent?.getStringExtra(EXTRA_SMS_BODY).orEmpty()
         setContent {
             FakecallTheme {
                 FakeCallApp(
                     startInSettings = startInSettings,
                     startInSms = startInSms,
-                    initialSmsAddress = smsAddress
+                    initialSmsAddress = smsAddress,
+                    initialSmsBody = smsBody
                 )
             }
         }
@@ -53,6 +55,7 @@ class MainActivity : ComponentActivity() {
         const val ACTION_OPEN_SETTINGS = "com.upnp.fakeCall.action.OPEN_SETTINGS"
         const val ACTION_OPEN_SMS = "com.upnp.fakeCall.action.OPEN_SMS"
         const val EXTRA_SMS_ADDRESS = "extra_sms_address"
+        const val EXTRA_SMS_BODY = "extra_sms_body"
         private const val ACTION_QS_TILE_PREFERENCES = "android.service.quicksettings.action.QS_TILE_PREFERENCES"
     }
 }

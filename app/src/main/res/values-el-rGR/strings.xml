@@ -401,5 +401,6 @@
     <string name="sms_diag_entry">Καταχώρηση SMS: %1$s</string>
     <string name="sms_diag_receiver">Δέκτης SMS: %1$s</string>
     <string name="sms_diag_mms">Δέκτης MMS: %1$s</string>
+    <string name="sms_diag_respond">Καταχώρηση γρήγορης απάντησης: %1$s</string>
     <string name="sms_diag_role">Υπηρεσία ρόλου: %1$s</string>
 </resources>
