@@ -347,6 +347,17 @@
     <string name="sms_new_title">הודעה מדומה חדשה</string>
     <string name="sms_field_address">מספר טלפון</string>
     <string name="sms_field_body">טקסט הודעה</string>
+    <string name="sms_field_time">זְמַן</string>
+    <string name="sms_time_now">עַכשָׁיו</string>
+    <string name="sms_action_edit">לַעֲרוֹך</string>
+    <string name="sms_action_delete">לִמְחוֹק</string>
+    <string name="sms_edit_title">ערוך הודעה</string>
+    <string name="sms_delete_title">למחוק את ההודעה הזו?</string>
+    <string name="sms_delete_body">זה יוסר מ-QCall.</string>
+    <string name="sms_delete_body_system">זה גם יוסר מאפליקציית הודעות המערכת אם QCall עדיין מחזיק בתפקיד ברירת המחדל של אפליקציית SMS.</string>
+    <string name="sms_updated">מְעוּדכָּן</string>
+    <string name="sms_deleted">נמחק</string>
+    <string name="sms_system_untouched">לא השתנה באפליקציית הודעות המערכת, מכיוון ש-QCall אינה אפליקציית ברירת המחדל ל-SMS כעת.</string>
     <string name="sms_direction_incoming">התקבל</string>
     <string name="sms_direction_outgoing">נשלח</string>
     <string name="sms_action_send">שלח</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">אפשר את QCall כאפליקציית ברירת המחדל ל-SMS, ואז חזור.</string>
     <string name="sms_role_unsupported">מכשיר זה אינו מאפשר לשנות את אפליקציית ברירת המחדל של SMS מתוך אפליקציה.</string>
     <string name="sms_detail_subtitle">שיחה מדומה</string>
-    <string name="sms_marker_suffix">[הודעה מדומה QCall]</string>
     <string name="sms_relay_channel_name">הודעות אמיתיות בעוד QCall הוא ברירת המחדל</string>
     <string name="sms_relay_channel_desc">מעביר טקסטים אמיתיים נכנסים כך ששום דבר לא ילך לאיבוד.</string>
     <string name="sms_relay_subtext">הודעה אמיתית - QCall היא אפליקציית ה-SMS ברירת המחדל</string>

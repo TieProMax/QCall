@@ -347,6 +347,17 @@
     <string name="sms_new_title">Nou mesaj simulat</string>
     <string name="sms_field_address">Număr de telefon</string>
     <string name="sms_field_body">Textul mesajului</string>
+    <string name="sms_field_time">Timp</string>
+    <string name="sms_time_now">Acum</string>
+    <string name="sms_action_edit">Edita</string>
+    <string name="sms_action_delete">Şterge</string>
+    <string name="sms_edit_title">Editați mesajul</string>
+    <string name="sms_delete_title">Ștergeți acest mesaj?</string>
+    <string name="sms_delete_body">Acesta va fi eliminat din QCall.</string>
+    <string name="sms_delete_body_system">De asemenea, va fi eliminat din aplicația Mesaje de sistem dacă QCall deține încă rolul implicit al aplicației SMS.</string>
+    <string name="sms_updated">Actualizat</string>
+    <string name="sms_deleted">Șters</string>
+    <string name="sms_system_untouched">Nu s-a schimbat în aplicația de mesaje de sistem, deoarece QCall nu este aplicația SMS implicită acum.</string>
     <string name="sms_direction_incoming">Primit</string>
     <string name="sms_direction_outgoing">Trimis</string>
     <string name="sms_action_send">Trimite</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Permiteți QCall ca aplicație SMS implicită, apoi reveniți.</string>
     <string name="sms_role_unsupported">Acest dispozitiv nu permite schimbarea aplicației SMS implicite din interiorul unei aplicații.</string>
     <string name="sms_detail_subtitle">Conversație simulată</string>
-    <string name="sms_marker_suffix">[Mesaj simulat QCall]</string>
     <string name="sms_relay_channel_name">Mesaje reale în timp ce QCall este implicit</string>
     <string name="sms_relay_channel_desc">Redirecționează textele reale primite, astfel încât nimic să nu se piardă.</string>
     <string name="sms_relay_subtext">Mesaj real - QCall este aplicația implicită pentru SMS</string>

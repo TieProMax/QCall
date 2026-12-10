@@ -347,6 +347,17 @@
     <string name="sms_new_title">Жаңа имитацияланған хабарлама</string>
     <string name="sms_field_address">Телефон нөмірі</string>
     <string name="sms_field_body">Хабарлама мәтіні</string>
+    <string name="sms_field_time">Уақыт</string>
+    <string name="sms_time_now">Қазір</string>
+    <string name="sms_action_edit">Өңдеу</string>
+    <string name="sms_action_delete">Жою</string>
+    <string name="sms_edit_title">Хабарламаны өңдеу</string>
+    <string name="sms_delete_title">Бұл хабарды жою қажет пе?</string>
+    <string name="sms_delete_body">Ол QCall қызметінен жойылады.</string>
+    <string name="sms_delete_body_system">Сондай-ақ, QCall әдепкі SMS қолданбасының рөлін сақтайтын болса, ол жүйелік хабарлар қолданбасынан жойылады.</string>
+    <string name="sms_updated">Жаңартылған</string>
+    <string name="sms_deleted">Жойылды</string>
+    <string name="sms_system_untouched">Жүйелік хабарлар қолданбасында өзгертілмеген, себебі QCall қазір әдепкі SMS қолданбасы емес.</string>
     <string name="sms_direction_incoming">Алынған</string>
     <string name="sms_direction_outgoing">Жіберілді</string>
     <string name="sms_action_send">Жіберу</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">QCall қолданбасына әдепкі SMS қолданбасы ретінде рұқсат беріңіз, содан кейін қайта оралыңыз.</string>
     <string name="sms_role_unsupported">Бұл құрылғы қолданбаның ішінен әдепкі SMS қолданбасын өзгертуге рұқсат бермейді.</string>
     <string name="sms_detail_subtitle">Имитациялық әңгіме</string>
-    <string name="sms_marker_suffix">[QCall имитацияланған хабарлама]</string>
     <string name="sms_relay_channel_name">QCall әдепкі болған кезде нақты хабарлар</string>
     <string name="sms_relay_channel_desc">Ештеңе жоғалмауы үшін кіріс нақты мәтіндерді бағыттаңыз.</string>
     <string name="sms_relay_subtext">Нақты хабар - QCall әдепкі SMS қолданбасы</string>

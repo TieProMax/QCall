@@ -347,6 +347,17 @@
     <string name="sms_new_title">Nová simulovaná zpráva</string>
     <string name="sms_field_address">Telefonní číslo</string>
     <string name="sms_field_body">Text zprávy</string>
+    <string name="sms_field_time">Čas</string>
+    <string name="sms_time_now">Teď</string>
+    <string name="sms_action_edit">Upravit</string>
+    <string name="sms_action_delete">Vymazat</string>
+    <string name="sms_edit_title">Upravit zprávu</string>
+    <string name="sms_delete_title">Smazat tuto zprávu?</string>
+    <string name="sms_delete_body">Bude odstraněn z QCall.</string>
+    <string name="sms_delete_body_system">Bude také odstraněna ze systémové aplikace Zprávy, pokud má QCall stále výchozí roli aplikace SMS.</string>
+    <string name="sms_updated">Aktualizováno</string>
+    <string name="sms_deleted">Smazáno</string>
+    <string name="sms_system_untouched">Nezměněno v systémové aplikaci Zprávy, protože QCall nyní není výchozí aplikací pro SMS.</string>
     <string name="sms_direction_incoming">Přijato</string>
     <string name="sms_direction_outgoing">Odesláno</string>
     <string name="sms_action_send">Odeslat</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Povolte QCall jako výchozí aplikaci pro SMS a poté se vraťte.</string>
     <string name="sms_role_unsupported">Toto zařízení neumožňuje změnu výchozí aplikace SMS z aplikace.</string>
     <string name="sms_detail_subtitle">Simulovaný rozhovor</string>
-    <string name="sms_marker_suffix">[Simulovaná zpráva QCall]</string>
     <string name="sms_relay_channel_name">Skutečné zprávy, zatímco QCall je výchozí</string>
     <string name="sms_relay_channel_desc">Přepošle příchozí skutečné texty, aby se nic neztratilo.</string>
     <string name="sms_relay_subtext">Skutečná zpráva – QCall je výchozí aplikace pro SMS</string>

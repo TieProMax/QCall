@@ -347,6 +347,17 @@
     <string name="sms_new_title">Uusi simuloitu viesti</string>
     <string name="sms_field_address">Puhelinnumero</string>
     <string name="sms_field_body">Viestin teksti</string>
+    <string name="sms_field_time">Aika</string>
+    <string name="sms_time_now">Nyt</string>
+    <string name="sms_action_edit">Muokata</string>
+    <string name="sms_action_delete">Poistaa</string>
+    <string name="sms_edit_title">Muokkaa viestiä</string>
+    <string name="sms_delete_title">Poistetaanko tämä viesti?</string>
+    <string name="sms_delete_body">Se poistetaan QCallista.</string>
+    <string name="sms_delete_body_system">Se poistetaan myös järjestelmän Viestit-sovelluksesta, jos QCallilla on edelleen SMS-sovelluksen oletusrooli.</string>
+    <string name="sms_updated">Päivitetty</string>
+    <string name="sms_deleted">Poistettu</string>
+    <string name="sms_system_untouched">Ei muutettu järjestelmän Viestit-sovelluksessa, koska QCall ei ole nyt oletustekstiviestisovellus.</string>
     <string name="sms_direction_incoming">Vastaanotettu</string>
     <string name="sms_direction_outgoing">Lähetetty</string>
     <string name="sms_action_send">Lähetä</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Salli QCall oletustekstiviestisovelluksena ja palaa sitten.</string>
     <string name="sms_role_unsupported">Tämä laite ei salli oletustekstiviestisovelluksen vaihtamista sovelluksen sisältä.</string>
     <string name="sms_detail_subtitle">Simuloitu keskustelu</string>
-    <string name="sms_marker_suffix">[QCall-simuloitu viesti]</string>
     <string name="sms_relay_channel_name">Oikeat viestit, kun QCall on oletusarvo</string>
     <string name="sms_relay_channel_desc">Välittää saapuvat oikeat tekstit, jotta mikään ei katoa.</string>
     <string name="sms_relay_subtext">Todellinen viesti - QCall on oletustekstiviestisovellus</string>

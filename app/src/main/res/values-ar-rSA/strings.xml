@@ -347,6 +347,17 @@
     <string name="sms_new_title">رسالة محاكاة جديدة</string>
     <string name="sms_field_address">رقم التليفون</string>
     <string name="sms_field_body">نص الرسالة</string>
+    <string name="sms_field_time">وقت</string>
+    <string name="sms_time_now">الآن</string>
+    <string name="sms_action_edit">يحرر</string>
+    <string name="sms_action_delete">يمسح</string>
+    <string name="sms_edit_title">تحرير الرسالة</string>
+    <string name="sms_delete_title">هل تريد حذف هذه الرسالة؟</string>
+    <string name="sms_delete_body">ستتم إزالته من QCall.</string>
+    <string name="sms_delete_body_system">ستتم إزالته أيضًا من تطبيق رسائل النظام إذا كان QCall لا يزال يحتفظ بدور تطبيق الرسائل القصيرة الافتراضي.</string>
+    <string name="sms_updated">تم التحديث</string>
+    <string name="sms_deleted">تم الحذف</string>
+    <string name="sms_system_untouched">لم يتغير في تطبيق رسائل النظام، لأن QCall ليس تطبيق الرسائل القصيرة الافتراضي الآن.</string>
     <string name="sms_direction_incoming">تلقى</string>
     <string name="sms_direction_outgoing">مرسل</string>
     <string name="sms_action_send">إرسال</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">اسمح بـ QCall كتطبيق الرسائل القصيرة الافتراضي، ثم عد.</string>
     <string name="sms_role_unsupported">لا يسمح هذا الجهاز بتغيير تطبيق الرسائل القصيرة الافتراضي من داخل التطبيق.</string>
     <string name="sms_detail_subtitle">محادثة محاكاة</string>
-    <string name="sms_marker_suffix">[رسالة محاكاة QCall]</string>
     <string name="sms_relay_channel_name">رسائل حقيقية بينما QCall هو الإعداد الافتراضي</string>
     <string name="sms_relay_channel_desc">إعادة توجيه النصوص الحقيقية الواردة حتى لا يضيع أي شيء.</string>
     <string name="sms_relay_subtext">رسالة حقيقية - QCall هو تطبيق الرسائل القصيرة الافتراضي</string>

@@ -347,6 +347,17 @@
     <string name="sms_new_title">Tin nhắn mô phỏng mới</string>
     <string name="sms_field_address">Số điện thoại</string>
     <string name="sms_field_body">Nội dung tin nhắn</string>
+    <string name="sms_field_time">Thời gian</string>
+    <string name="sms_time_now">Hiện nay</string>
+    <string name="sms_action_edit">Biên tập</string>
+    <string name="sms_action_delete">Xóa bỏ</string>
+    <string name="sms_edit_title">Chỉnh sửa tin nhắn</string>
+    <string name="sms_delete_title">Xóa tin nhắn này?</string>
+    <string name="sms_delete_body">Nó sẽ bị xóa khỏi QCall.</string>
+    <string name="sms_delete_body_system">Nó cũng sẽ bị xóa khỏi ứng dụng Tin nhắn hệ thống nếu QCall vẫn giữ vai trò ứng dụng SMS mặc định.</string>
+    <string name="sms_updated">Đã cập nhật</string>
+    <string name="sms_deleted">Đã xóa</string>
+    <string name="sms_system_untouched">Không thay đổi trong ứng dụng Tin nhắn hệ thống vì QCall hiện không phải là ứng dụng SMS mặc định.</string>
     <string name="sms_direction_incoming">Đã nhận</string>
     <string name="sms_direction_outgoing">Đã gửi</string>
     <string name="sms_action_send">Gửi</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Cho phép QCall làm ứng dụng SMS mặc định, sau đó quay lại.</string>
     <string name="sms_role_unsupported">Thiết bị này không cho phép thay đổi ứng dụng SMS mặc định từ bên trong ứng dụng.</string>
     <string name="sms_detail_subtitle">Cuộc trò chuyện mô phỏng</string>
-    <string name="sms_marker_suffix">[Tin nhắn mô phỏng QCall]</string>
     <string name="sms_relay_channel_name">Tin nhắn thực trong khi QCall là mặc định</string>
     <string name="sms_relay_channel_desc">Chuyển tiếp văn bản thực đến để không có gì bị mất.</string>
     <string name="sms_relay_subtext">Tin nhắn thật - QCall là ứng dụng SMS mặc định</string>

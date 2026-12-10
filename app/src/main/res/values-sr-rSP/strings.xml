@@ -347,6 +347,17 @@
     <string name="sms_new_title">Нова симулирана порука</string>
     <string name="sms_field_address">Број телефона</string>
     <string name="sms_field_body">Текст поруке</string>
+    <string name="sms_field_time">Време</string>
+    <string name="sms_time_now">Сада</string>
+    <string name="sms_action_edit">Уреди</string>
+    <string name="sms_action_delete">Избриши</string>
+    <string name="sms_edit_title">Уреди поруку</string>
+    <string name="sms_delete_title">Избрисати ову поруку?</string>
+    <string name="sms_delete_body">Биће уклоњен из КЦалл-а.</string>
+    <string name="sms_delete_body_system">Такође ће бити уклоњен из системске апликације Поруке ако КЦалл и даље држи подразумевану улогу СМС апликације.</string>
+    <string name="sms_updated">Ажурирано</string>
+    <string name="sms_deleted">Избрисано</string>
+    <string name="sms_system_untouched">Није промењено у системској апликацији Мессагес, јер КЦалл сада није подразумевана апликација за СМС.</string>
     <string name="sms_direction_incoming">Примљено</string>
     <string name="sms_direction_outgoing">Послано</string>
     <string name="sms_action_send">Пошаљи</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Дозволите ККБРАНД као подразумевану СМС апликацију, а затим се вратите.</string>
     <string name="sms_role_unsupported">Овај уређај не дозвољава промену подразумеване СМС апликације из апликације.</string>
     <string name="sms_detail_subtitle">Симулирани разговор</string>
-    <string name="sms_marker_suffix">[ККБРАНД симулирана порука]</string>
     <string name="sms_relay_channel_name">Праве поруке док је ККБРАНД подразумевано</string>
     <string name="sms_relay_channel_desc">Прослеђује долазне праве текстове тако да се ништа не изгуби.</string>
     <string name="sms_relay_subtext">Права порука - ККБРАНД је подразумевана СМС апликација</string>

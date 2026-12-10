@@ -357,6 +357,17 @@
     <string name="sms_new_title">新建模拟短信</string>
     <string name="sms_field_address">号码</string>
     <string name="sms_field_body">短信内容</string>
+    <string name="sms_field_time">时间</string>
+    <string name="sms_time_now">现在</string>
+    <string name="sms_action_edit">编辑</string>
+    <string name="sms_action_delete">删除</string>
+    <string name="sms_edit_title">编辑短信</string>
+    <string name="sms_delete_title">删除这条短信？</string>
+    <string name="sms_delete_body">这条短信会从 QCall 里删掉。</string>
+    <string name="sms_delete_body_system">QCall 仍是默认短信应用时，系统「信息」里的同一条也会一起删除。</string>
+    <string name="sms_updated">已修改</string>
+    <string name="sms_deleted">已删除</string>
+    <string name="sms_system_untouched">系统「信息」里那条没有改动：QCall 现在不是默认短信应用，改或删请到「信息」里操作。</string>
     <string name="sms_direction_incoming">收到</string>
     <string name="sms_direction_outgoing">发出</string>
     <string name="sms_action_send">发送</string>
@@ -376,7 +387,6 @@
     <string name="sms_role_request_hint">请在系统弹窗里允许 QCall 成为默认短信应用，然后返回。</string>
     <string name="sms_role_unsupported">这台设备不支持在应用内切换默认短信应用。</string>
     <string name="sms_detail_subtitle">模拟会话</string>
-    <string name="sms_marker_suffix">［QCall 模拟短信］</string>
     <string name="sms_relay_channel_name">QCall 接管期间的真实短信</string>
     <string name="sms_relay_channel_desc">转发真实短信通知，避免漏收。</string>
     <string name="sms_relay_subtext">真实短信 · QCall 正接管短信</string>

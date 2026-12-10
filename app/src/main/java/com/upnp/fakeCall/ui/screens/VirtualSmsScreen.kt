@@ -1,6 +1,8 @@
 package com.upnp.fakeCall.ui.screens
 
 import android.Manifest
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,7 +14,9 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +46,8 @@ import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -80,7 +86,6 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.upnp.fakeCall.R
-import com.upnp.fakeCall.sms.SmsMarker
 import com.upnp.fakeCall.sms.SmsNotifier
 import com.upnp.fakeCall.sms.SmsRestoreLauncher
 import com.upnp.fakeCall.sms.SmsRoleHelper
@@ -92,6 +97,7 @@ import com.upnp.fakeCall.sms.VirtualSmsWriter
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -253,13 +259,21 @@ fun VirtualSmsScreen(
         body: String,
         incoming: Boolean,
         writeSystem: Boolean,
-        contactName: String = ""
+        contactName: String = "",
+        timestamp: Long = System.currentTimeMillis()
     ) {
         val target = address.trim()
         val text = body.trim()
         if (target.isEmpty() || text.isEmpty()) return
 
-        val message = VirtualSms.create(target, text, incoming, writeSystem, contactName)
+        val message = VirtualSms.create(
+            address = target,
+            body = text,
+            incoming = incoming,
+            pendingWrite = writeSystem,
+            contactName = contactName,
+            timestamp = timestamp
+        )
         VirtualSmsRepository.append(message)
         pendingCount = VirtualSmsRepository.pending().size
 
@@ -269,8 +283,7 @@ fun VirtualSmsScreen(
         }
 
         if (SmsRoleHelper.isDefaultSmsApp(context)) {
-            val bodyForSystem = SmsMarker.decorate(context, text, SmsSettings.markerEnabled(context))
-            val ok = VirtualSmsWriter.writeAndMark(context, message, bodyForSystem)
+            val ok = VirtualSmsWriter.writeAndMark(context, message)
             pendingCount = VirtualSmsRepository.pending().size
             Toast.makeText(
                 context,
@@ -281,6 +294,50 @@ fun VirtualSmsScreen(
         } else {
             requestRole()
         }
+    }
+
+    /** 修改一条已存在的虚拟短信：本地先改，系统库里能定位到就一起改。 */
+    fun applyEdit(
+        original: VirtualSms,
+        body: String,
+        incoming: Boolean,
+        timestamp: Long
+    ) {
+        val text = body.trim()
+        if (text.isEmpty()) return
+        val updated = original.copy(
+            body = text,
+            incoming = incoming,
+            timestamp = timestamp
+        )
+        VirtualSmsRepository.upsert(updated)
+
+        if (!original.writtenToSystem) {
+            Toast.makeText(context, R.string.sms_updated, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val synced = VirtualSmsWriter.updateInSystem(context, updated)
+        Toast.makeText(
+            context,
+            if (synced) R.string.sms_updated else R.string.sms_system_untouched,
+            Toast.LENGTH_LONG
+        ).show()
+    }
+
+    /** 删除一条虚拟短信：系统库里那一条同步删掉（有 uri 且当前有权限才会成功）。 */
+    fun applyDelete(message: VirtualSms) {
+        VirtualSmsRepository.deleteMessage(message.id)
+        pendingCount = VirtualSmsRepository.pending().size
+        if (!message.writtenToSystem) {
+            Toast.makeText(context, R.string.sms_deleted, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val removed = VirtualSmsWriter.deleteFromSystem(context, message)
+        Toast.makeText(
+            context,
+            if (removed) R.string.sms_deleted else R.string.sms_system_untouched,
+            Toast.LENGTH_LONG
+        ).show()
     }
 
     val selected = openAddress
@@ -299,7 +356,11 @@ fun VirtualSmsScreen(
                     writeSystem = writeSystem,
                     contactName = selectedThread?.displayName.orEmpty()
                 )
-            }
+            },
+            onEdit = { message, body, incoming, timestamp ->
+                applyEdit(message, body, incoming, timestamp)
+            },
+            onDelete = { message -> applyDelete(message) }
         )
         return
     }
@@ -396,9 +457,9 @@ fun VirtualSmsScreen(
             initialAddress = composerAddress,
             initialBody = composerBody,
             onDismiss = { composerOpen = false },
-            onConfirm = { address, body, incoming, writeSystem, contactName ->
+            onConfirm = { address, body, incoming, writeSystem, contactName, timestamp ->
                 composerOpen = false
-                commit(address, body, incoming, writeSystem, contactName)
+                commit(address, body, incoming, writeSystem, contactName, timestamp)
             }
         )
     }
@@ -724,7 +785,9 @@ private fun ThreadDetailScreen(
     displayName: String,
     bottomBarInset: Dp,
     onBack: () -> Unit,
-    onSend: (String, Boolean, Boolean) -> Unit
+    onSend: (String, Boolean, Boolean) -> Unit,
+    onEdit: (VirtualSms, String, Boolean, Long) -> Unit,
+    onDelete: (VirtualSms) -> Unit
 ) {
     val context = LocalContext.current
     val threads by VirtualSmsRepository.threads.collectAsStateWithLifecycle()
@@ -733,6 +796,8 @@ private fun ThreadDetailScreen(
     }
     var input by remember { mutableStateOf("") }
     var writeSystem by remember { mutableStateOf(SmsSettings.writeToSystemDefault(context)) }
+    var editing by remember { mutableStateOf<VirtualSms?>(null) }
+    var deleting by remember { mutableStateOf<VirtualSms?>(null) }
     val listState = rememberLazyListState()
     // 键盘弹起时底部切换条被键盘挡住，这时候不需要再让出它的高度
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
@@ -796,7 +861,11 @@ private fun ThreadDetailScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(messages, key = { it.id }) { message ->
-                    MessageBubble(message)
+                    MessageBubble(
+                        message = message,
+                        onEdit = { editing = message },
+                        onDelete = { deleting = message }
+                    )
                 }
             }
 
@@ -852,23 +921,83 @@ private fun ThreadDetailScreen(
             }
         }
     }
+
+    // 修改：复用新建对话框，号码只读（改号码等于把消息搬到另一个会话，容易误操作）
+    editing?.let { target ->
+        ComposerDialog(
+            initialAddress = target.address,
+            initialBody = target.body,
+            initialIncoming = target.incoming,
+            initialTime = target.timestamp,
+            editing = true,
+            onDismiss = { editing = null },
+            onConfirm = { _, body, incoming, _, _, timestamp ->
+                editing = null
+                onEdit(target, body, incoming, timestamp)
+            }
+        )
+    }
+
+    // 删除：二次确认，避免长按菜单误触
+    deleting?.let { target ->
+        AlertDialog(
+            onDismissRequest = { deleting = null },
+            title = { Text(stringResource(R.string.sms_delete_title)) },
+            text = {
+                Text(
+                    if (target.writtenToSystem) {
+                        stringResource(R.string.sms_delete_body_system)
+                    } else {
+                        stringResource(R.string.sms_delete_body)
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        deleting = null
+                        onDelete(target)
+                    }
+                ) {
+                    Text(stringResource(R.string.sms_action_delete))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { deleting = null }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun MessageBubble(message: VirtualSms) {
+private fun MessageBubble(
+    message: VirtualSms,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit
+) {
+    var menuOpen by remember { mutableStateOf(false) }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = if (message.incoming) Arrangement.Start else Arrangement.End
     ) {
-        Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = if (message.incoming) {
-                MaterialTheme.colorScheme.surfaceContainerHigh
-            } else {
-                MaterialTheme.colorScheme.primaryContainer
-            },
-            modifier = Modifier.fillMaxWidth(0.82f)
-        ) {
+        Box {
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = if (message.incoming) {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                } else {
+                    MaterialTheme.colorScheme.primaryContainer
+                },
+                modifier = Modifier
+                    .fillMaxWidth(0.82f)
+                    .combinedClickable(
+                        onClick = {},
+                        onLongClick = { menuOpen = true }
+                    )
+            ) {
             Column(modifier = Modifier.padding(12.dp)) {
                 Text(
                     text = message.body,
@@ -914,6 +1043,24 @@ private fun MessageBubble(message: VirtualSms) {
                     }
                 }
             }
+            }
+            // 长按气泡弹出的操作菜单。放在 Box 里是为了贴着气泡展开，不是屏幕底部那种
+            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.sms_action_edit)) },
+                    onClick = {
+                        menuOpen = false
+                        onEdit()
+                    }
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.sms_action_delete)) },
+                    onClick = {
+                        menuOpen = false
+                        onDelete()
+                    }
+                )
+            }
         }
     }
 }
@@ -922,13 +1069,17 @@ private fun MessageBubble(message: VirtualSms) {
 private fun ComposerDialog(
     initialAddress: String,
     initialBody: String = "",
+    initialIncoming: Boolean = true,
+    initialTime: Long = System.currentTimeMillis(),
+    editing: Boolean = false,
     onDismiss: () -> Unit,
-    onConfirm: (String, String, Boolean, Boolean, String) -> Unit
+    onConfirm: (String, String, Boolean, Boolean, String, Long) -> Unit
 ) {
     val context = LocalContext.current
     var address by remember { mutableStateOf(initialAddress) }
     var body by remember { mutableStateOf(initialBody) }
-    var incoming by remember { mutableStateOf(true) }
+    var incoming by remember { mutableStateOf(initialIncoming) }
+    var time by remember { mutableStateOf(initialTime) }
     var writeSystem by remember { mutableStateOf(SmsSettings.writeToSystemDefault(context)) }
     var contactName by remember { mutableStateOf("") }
     var pickedNumber by remember { mutableStateOf("") }
@@ -992,7 +1143,9 @@ private fun ComposerDialog(
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Text(
-                    text = stringResource(R.string.sms_new_title),
+                    text = stringResource(
+                        if (editing) R.string.sms_edit_title else R.string.sms_new_title
+                    ),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -1005,13 +1158,19 @@ private fun ComposerDialog(
                     },
                     label = { Text(stringResource(R.string.sms_field_address)) },
                     singleLine = true,
+                    // 改号码等于把这条消息搬去另一个会话，编辑模式下锁住，避免误操作
+                    enabled = !editing,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                    trailingIcon = {
-                        IconButton(onClick = { openContactPicker() }) {
-                            Icon(
-                                imageVector = Icons.Outlined.Contacts,
-                                contentDescription = stringResource(R.string.sms_pick_contact)
-                            )
+                    trailingIcon = if (editing) {
+                        null
+                    } else {
+                        {
+                            IconButton(onClick = { openContactPicker() }) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Contacts,
+                                    contentDescription = stringResource(R.string.sms_pick_contact)
+                                )
+                            }
                         }
                     },
                     supportingText = if (contactName.isNotBlank()) {
@@ -1038,25 +1197,32 @@ private fun ComposerDialog(
                     onSelect = { incoming = it },
                     modifier = Modifier.padding(top = 12.dp)
                 )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.sms_toggle_write_system),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.sms_toggle_write_system_hint),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                TimeRow(
+                    time = time,
+                    onChange = { time = it },
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+                if (!editing) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.sms_toggle_write_system),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = stringResource(R.string.sms_toggle_write_system_hint),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(checked = writeSystem, onCheckedChange = { writeSystem = it })
                     }
-                    Switch(checked = writeSystem, onCheckedChange = { writeSystem = it })
                 }
                 Row(
                     modifier = Modifier
@@ -1068,7 +1234,9 @@ private fun ComposerDialog(
                         Text(stringResource(R.string.action_cancel))
                     }
                     Button(
-                        onClick = { onConfirm(address, body, incoming, writeSystem, contactName) },
+                        onClick = {
+                            onConfirm(address, body, incoming, writeSystem, contactName, time)
+                        },
                         enabled = address.isNotBlank() && body.isNotBlank(),
                         modifier = Modifier.padding(start = 8.dp)
                     ) {
@@ -1079,6 +1247,72 @@ private fun ComposerDialog(
         }
     }
 }
+
+@Composable
+private fun TimeRow(
+    time: Long,
+    onChange: (Long) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = stringResource(R.string.sms_field_time),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f)
+        )
+        TextButton(onClick = { pickDateTime(context, time, onChange) }) {
+            Text(formatDateTime(time))
+        }
+        TextButton(onClick = { onChange(System.currentTimeMillis()) }) {
+            Text(stringResource(R.string.sms_time_now))
+        }
+    }
+}
+
+/**
+ * 选时间：先日期再时刻，两级系统对话框。
+ *
+ * 用系统自带的 DatePickerDialog / TimePickerDialog 而不是 Compose 的实验组件，
+ * 一是这些对话框自带 34 种语言的本地化，二是低版本 ROM 上更稳。
+ */
+private fun pickDateTime(context: Context, current: Long, onPicked: (Long) -> Unit) {
+    val base = Calendar.getInstance().apply { timeInMillis = current }
+    DatePickerDialog(
+        context,
+        { _, year, month, day ->
+            val picked = Calendar.getInstance().apply {
+                timeInMillis = current
+                set(Calendar.YEAR, year)
+                set(Calendar.MONTH, month)
+                set(Calendar.DAY_OF_MONTH, day)
+            }
+            TimePickerDialog(
+                context,
+                { _, hour, minute ->
+                    picked.set(Calendar.HOUR_OF_DAY, hour)
+                    picked.set(Calendar.MINUTE, minute)
+                    picked.set(Calendar.SECOND, 0)
+                    picked.set(Calendar.MILLISECOND, 0)
+                    onPicked(picked.timeInMillis)
+                },
+                picked.get(Calendar.HOUR_OF_DAY),
+                picked.get(Calendar.MINUTE),
+                true
+            ).show()
+        },
+        base.get(Calendar.YEAR),
+        base.get(Calendar.MONTH),
+        base.get(Calendar.DAY_OF_MONTH)
+    ).show()
+}
+
+private fun formatDateTime(timestamp: Long): String =
+    SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(timestamp))
 
 @Composable
 private fun DirectionPicker(
@@ -1178,7 +1412,11 @@ private fun avatarLetter(address: String): String {
 
 private fun formatTime(timestamp: Long): String {
     val now = System.currentTimeMillis()
-    val pattern = if (now - timestamp < 24 * 60 * 60 * 1000L) "HH:mm" else "MM-dd"
+    val sameDay = SimpleDateFormat("yyyyMMdd", Locale.getDefault())
+        .format(Date(timestamp)) == SimpleDateFormat("yyyyMMdd", Locale.getDefault()).format(Date(now))
+    // 时间可以由用户自选，可能是几天前甚至几个月前，所以跨天时把日期一起显示出来，
+    // 只写"07-12"会让用户以为不知道具体几点
+    val pattern = if (sameDay) "HH:mm" else "MM-dd HH:mm"
     return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(timestamp))
 }
 

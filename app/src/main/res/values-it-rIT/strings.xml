@@ -347,6 +347,17 @@
     <string name="sms_new_title">Nuovo messaggio simulato</string>
     <string name="sms_field_address">Numero di telefono</string>
     <string name="sms_field_body">Testo del messaggio</string>
+    <string name="sms_field_time">Tempo</string>
+    <string name="sms_time_now">Ora</string>
+    <string name="sms_action_edit">Modificare</string>
+    <string name="sms_action_delete">Eliminare</string>
+    <string name="sms_edit_title">Modifica messaggio</string>
+    <string name="sms_delete_title">Eliminare questo messaggio?</string>
+    <string name="sms_delete_body">Verrà rimosso da QCall.</string>
+    <string name="sms_delete_body_system">Verrà rimosso anche dall\'app Messaggi di sistema se QCall mantiene ancora il ruolo predefinito dell\'app SMS.</string>
+    <string name="sms_updated">Aggiornato</string>
+    <string name="sms_deleted">Eliminato</string>
+    <string name="sms_system_untouched">Non è cambiato nell\'app Messaggi di sistema, perché QCall non è ora l\'app SMS predefinita.</string>
     <string name="sms_direction_incoming">Ricevuto</string>
     <string name="sms_direction_outgoing">Inviato</string>
     <string name="sms_action_send">Invia</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Consenti QCall come app SMS predefinita, quindi torna indietro.</string>
     <string name="sms_role_unsupported">Questo dispositivo non consente di modificare l\'app SMS predefinita dall\'interno di un\'app.</string>
     <string name="sms_detail_subtitle">Conversazione simulata</string>
-    <string name="sms_marker_suffix">[Messaggio simulato QCall]</string>
     <string name="sms_relay_channel_name">Messaggi reali mentre QCall è predefinito</string>
     <string name="sms_relay_channel_desc">Inoltra i testi reali in arrivo in modo che nulla vada perso.</string>
     <string name="sms_relay_subtext">Messaggio reale: QCall è l\'app SMS predefinita</string>

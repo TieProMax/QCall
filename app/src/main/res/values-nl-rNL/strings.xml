@@ -347,6 +347,17 @@
     <string name="sms_new_title">Nieuw gesimuleerd bericht</string>
     <string name="sms_field_address">Telefoonnummer</string>
     <string name="sms_field_body">Berichttekst</string>
+    <string name="sms_field_time">Tijd</string>
+    <string name="sms_time_now">Nu</string>
+    <string name="sms_action_edit">Bewerking</string>
+    <string name="sms_action_delete">Verwijderen</string>
+    <string name="sms_edit_title">Bericht bewerken</string>
+    <string name="sms_delete_title">Dit bericht verwijderen?</string>
+    <string name="sms_delete_body">Het wordt verwijderd uit QCall.</string>
+    <string name="sms_delete_body_system">Het wordt ook verwijderd uit de systeemberichten-app als QCall nog steeds de standaard SMS-app-rol heeft.</string>
+    <string name="sms_updated">Bijgewerkt</string>
+    <string name="sms_deleted">Verwijderd</string>
+    <string name="sms_system_untouched">Niet gewijzigd in de systeemberichten-app, omdat QCall nu niet de standaard sms-app is.</string>
     <string name="sms_direction_incoming">Ontvangen</string>
     <string name="sms_direction_outgoing">Verstuurd</string>
     <string name="sms_action_send">Verzenden</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Sta QCall toe als de standaard sms-app en kom dan terug.</string>
     <string name="sms_role_unsupported">Met dit apparaat is het niet mogelijk om de standaard sms-app vanuit een app te wijzigen.</string>
     <string name="sms_detail_subtitle">Gesimuleerd gesprek</string>
-    <string name="sms_marker_suffix">[QCall gesimuleerd bericht]</string>
     <string name="sms_relay_channel_name">Echte berichten terwijl QCall standaard is</string>
     <string name="sms_relay_channel_desc">Stuurt inkomende echte teksten door, zodat er niets verloren gaat.</string>
     <string name="sms_relay_subtext">Echt bericht - QCall is de standaard sms-app</string>

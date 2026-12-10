@@ -347,6 +347,17 @@
     <string name="sms_new_title">Nowa symulowana wiadomość</string>
     <string name="sms_field_address">Numer telefonu</string>
     <string name="sms_field_body">Tekst wiadomości</string>
+    <string name="sms_field_time">Czas</string>
+    <string name="sms_time_now">Teraz</string>
+    <string name="sms_action_edit">Redagować</string>
+    <string name="sms_action_delete">Usuwać</string>
+    <string name="sms_edit_title">Edytuj wiadomość</string>
+    <string name="sms_delete_title">Usunąć tę wiadomość?</string>
+    <string name="sms_delete_body">Zostanie usunięty z QCall.</string>
+    <string name="sms_delete_body_system">Zostanie ona również usunięta z systemowej aplikacji Wiadomości, jeśli QCall nadal będzie pełnić domyślną rolę aplikacji SMS.</string>
+    <string name="sms_updated">Zaktualizowano</string>
+    <string name="sms_deleted">Usunięto</string>
+    <string name="sms_system_untouched">Niezmienione w systemowej aplikacji Wiadomości, ponieważ QCall nie jest teraz domyślną aplikacją do SMS-ów.</string>
     <string name="sms_direction_incoming">Otrzymane</string>
     <string name="sms_direction_outgoing">Wysłano</string>
     <string name="sms_action_send">Wyślij</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Zezwól na QCall jako domyślną aplikację do SMS-ów, a następnie wróć.</string>
     <string name="sms_role_unsupported">To urządzenie nie pozwala na zmianę domyślnej aplikacji SMS z poziomu aplikacji.</string>
     <string name="sms_detail_subtitle">Symulowana rozmowa</string>
-    <string name="sms_marker_suffix">[Symulowany komunikat QCall]</string>
     <string name="sms_relay_channel_name">Prawdziwe wiadomości, gdy QCall jest domyślny</string>
     <string name="sms_relay_channel_desc">Przekazuje przychodzące prawdziwe SMS-y, aby nic nie zginęło.</string>
     <string name="sms_relay_subtext">Prawdziwy przekaz – QCall to domyślna aplikacja do obsługi SMS-ów</string>

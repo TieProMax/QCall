@@ -25,7 +25,15 @@ data class VirtualSms(
     val writtenToSystem: Boolean = false,
     val pendingWrite: Boolean = false,
     /** 从通讯录选号码时记下的联系人名；纯手输号码时为空。 */
-    val contactName: String = ""
+    val contactName: String = "",
+    /**
+     * 写进系统短信库后系统返回的那条记录的 uri。
+     *
+     * 存下来是为了"改了要能改回去、删了要能删掉"：没有它就只能靠 address+body+date
+     * 去系统库里猜是哪一条，猜错就会动到别人的真实短信。老版本写入的消息没有这个字段，
+     * 值为 null，界面上会如实告诉用户"系统里的那条需要你自己处理"。
+     */
+    val systemUri: String? = null
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)
@@ -36,6 +44,7 @@ data class VirtualSms(
         put("ws", writtenToSystem)
         put("pw", pendingWrite)
         put("cn", contactName)
+        put("su", systemUri.orEmpty())
     }
 
     companion object {
@@ -44,12 +53,13 @@ data class VirtualSms(
             body: String,
             incoming: Boolean,
             pendingWrite: Boolean,
-            contactName: String = ""
+            contactName: String = "",
+            timestamp: Long = System.currentTimeMillis()
         ): VirtualSms = VirtualSms(
             id = UUID.randomUUID().toString(),
             address = address,
             body = body,
-            timestamp = System.currentTimeMillis(),
+            timestamp = timestamp,
             incoming = incoming,
             writtenToSystem = false,
             pendingWrite = pendingWrite,
@@ -64,7 +74,8 @@ data class VirtualSms(
             incoming = o.optBoolean("in", true),
             writtenToSystem = o.optBoolean("ws", false),
             pendingWrite = o.optBoolean("pw", false),
-            contactName = o.optString("cn")
+            contactName = o.optString("cn"),
+            systemUri = o.optString("su").ifBlank { null }
         )
     }
 }
@@ -159,8 +170,8 @@ object VirtualSmsRepository {
         .flatMap { it.messages }
         .filter { it.pendingWrite }
 
-    fun markWritten(message: VirtualSms): VirtualSms {
-        val updated = message.copy(writtenToSystem = true, pendingWrite = false)
+    fun markWritten(message: VirtualSms, systemUri: String?): VirtualSms {
+        val updated = message.copy(writtenToSystem = true, pendingWrite = false, systemUri = systemUri)
         upsert(updated)
         return updated
     }

@@ -347,6 +347,17 @@
     <string name="sms_new_title">Νέο προσομοιωμένο μήνυμα</string>
     <string name="sms_field_address">Αριθμός τηλεφώνου</string>
     <string name="sms_field_body">Κείμενο μηνύματος</string>
+    <string name="sms_field_time">Φορά</string>
+    <string name="sms_time_now">Τώρα</string>
+    <string name="sms_action_edit">Εκδίδω</string>
+    <string name="sms_action_delete">Διαγράφω</string>
+    <string name="sms_edit_title">Επεξεργασία μηνύματος</string>
+    <string name="sms_delete_title">Διαγραφή αυτού του μηνύματος;</string>
+    <string name="sms_delete_body">Θα αφαιρεθεί από το QCall.</string>
+    <string name="sms_delete_body_system">Θα αφαιρεθεί επίσης από την εφαρμογή Μηνύματα συστήματος εάν το QCall εξακολουθεί να διατηρεί τον προεπιλεγμένο ρόλο της εφαρμογής SMS.</string>
+    <string name="sms_updated">Ενημερώθηκε</string>
+    <string name="sms_deleted">Διαγράφηκε</string>
+    <string name="sms_system_untouched">Δεν άλλαξε στην εφαρμογή Μηνύματα συστήματος, επειδή το QCall δεν είναι η προεπιλεγμένη εφαρμογή SMS τώρα.</string>
     <string name="sms_direction_incoming">Ελήφθη</string>
     <string name="sms_direction_outgoing">Στάλθηκε</string>
     <string name="sms_action_send">Αποστολή</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Επιτρέψτε το QCall ως την προεπιλεγμένη εφαρμογή SMS και, στη συνέχεια, επιστρέψτε.</string>
     <string name="sms_role_unsupported">Αυτή η συσκευή δεν επιτρέπει την αλλαγή της προεπιλεγμένης εφαρμογής SMS μέσα από μια εφαρμογή.</string>
     <string name="sms_detail_subtitle">Προσομοίωση συνομιλίας</string>
-    <string name="sms_marker_suffix">[Μήνυμα προσομοίωσης QCall]</string>
     <string name="sms_relay_channel_name">Πραγματικά μηνύματα ενώ το QCall είναι προεπιλεγμένο</string>
     <string name="sms_relay_channel_desc">Προώθηση εισερχόμενων αληθινών κειμένων, ώστε να μην χάνεται τίποτα.</string>
     <string name="sms_relay_subtext">Πραγματικό μήνυμα - Το QCall είναι η προεπιλεγμένη εφαρμογή SMS</string>

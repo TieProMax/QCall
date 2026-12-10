@@ -347,6 +347,17 @@
     <string name="sms_new_title">Новое смоделированное сообщение</string>
     <string name="sms_field_address">Номер телефона</string>
     <string name="sms_field_body">Текст сообщения</string>
+    <string name="sms_field_time">Время</string>
+    <string name="sms_time_now">Сейчас</string>
+    <string name="sms_action_edit">Редактировать</string>
+    <string name="sms_action_delete">Удалить</string>
+    <string name="sms_edit_title">Редактировать сообщение</string>
+    <string name="sms_delete_title">Удалить это сообщение?</string>
+    <string name="sms_delete_body">Он будет удален из QCall.</string>
+    <string name="sms_delete_body_system">Он также будет удален из системного приложения «Сообщения», если QCall по-прежнему выполняет роль приложения SMS по умолчанию.</string>
+    <string name="sms_updated">Обновлено</string>
+    <string name="sms_deleted">Удалено</string>
+    <string name="sms_system_untouched">Не изменено в системном приложении «Сообщения», поскольку QCall теперь не является приложением SMS по умолчанию.</string>
     <string name="sms_direction_incoming">Полученный</string>
     <string name="sms_direction_outgoing">Отправил</string>
     <string name="sms_action_send">Отправить</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Разрешите QCall в качестве приложения для SMS по умолчанию, а затем вернитесь.</string>
     <string name="sms_role_unsupported">Это устройство не позволяет изменить приложение SMS по умолчанию изнутри приложения.</string>
     <string name="sms_detail_subtitle">Имитация разговора</string>
-    <string name="sms_marker_suffix">[Имитированное сообщение QCall]</string>
     <string name="sms_relay_channel_name">Реальные сообщения, хотя QCall используется по умолчанию</string>
     <string name="sms_relay_channel_desc">Пересылает входящие настоящие тексты, чтобы ничего не потерялось.</string>
     <string name="sms_relay_subtext">Реальное сообщение: QCall — приложение для SMS по умолчанию.</string>

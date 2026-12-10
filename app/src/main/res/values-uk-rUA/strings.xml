@@ -347,6 +347,17 @@
     <string name="sms_new_title">Нове змодельоване повідомлення</string>
     <string name="sms_field_address">Номер телефону</string>
     <string name="sms_field_body">Текст повідомлення</string>
+    <string name="sms_field_time">час</string>
+    <string name="sms_time_now">Зараз</string>
+    <string name="sms_action_edit">Редагувати</string>
+    <string name="sms_action_delete">Видалити</string>
+    <string name="sms_edit_title">Редагувати повідомлення</string>
+    <string name="sms_delete_title">Видалити це повідомлення?</string>
+    <string name="sms_delete_body">Його буде видалено з QCall.</string>
+    <string name="sms_delete_body_system">Його також буде видалено із системної програми Повідомлення, якщо QCall все ще виконує роль програми SMS за умовчанням.</string>
+    <string name="sms_updated">Оновлено</string>
+    <string name="sms_deleted">Видалено</string>
+    <string name="sms_system_untouched">Не змінено в системній програмі Повідомлення, оскільки QCall зараз не є програмою для SMS за умовчанням.</string>
     <string name="sms_direction_incoming">Отримано</string>
     <string name="sms_direction_outgoing">Надіслано</string>
     <string name="sms_action_send">Надіслати</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Дозвольте QCall як програму для SMS за умовчанням, а потім поверніться.</string>
     <string name="sms_role_unsupported">Цей пристрій не дозволяє змінювати програму SMS за умовчанням із програми.</string>
     <string name="sms_detail_subtitle">Імітація розмови</string>
-    <string name="sms_marker_suffix">[Змодельоване повідомлення QCall]</string>
     <string name="sms_relay_channel_name">Справжні повідомлення, тоді як QCall є типовим</string>
     <string name="sms_relay_channel_desc">Пересилає вхідні справжні тексти, щоб нічого не загубити.</string>
     <string name="sms_relay_subtext">Справжнє повідомлення - QCall є стандартною програмою для SMS</string>

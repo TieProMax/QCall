@@ -347,6 +347,17 @@
     <string name="sms_new_title">新しいシミュレートされたメッセージ</string>
     <string name="sms_field_address">電話番号</string>
     <string name="sms_field_body">メッセージテキスト</string>
+    <string name="sms_field_time">時間</string>
+    <string name="sms_time_now">今</string>
+    <string name="sms_action_edit">編集</string>
+    <string name="sms_action_delete">消去</string>
+    <string name="sms_edit_title">メッセージを編集する</string>
+    <string name="sms_delete_title">このメッセージを削除しますか?</string>
+    <string name="sms_delete_body">QCall から削除されます。</string>
+    <string name="sms_delete_body_system">QCall がまだデフォルトの SMS アプリの役割を保持している場合、システムのメッセージ アプリからも削除されます。</string>
+    <string name="sms_updated">更新されました</string>
+    <string name="sms_deleted">削除されました</string>
+    <string name="sms_system_untouched">QCall は現在デフォルトの SMS アプリではないため、システムのメッセージ アプリでは変更されません。</string>
     <string name="sms_direction_incoming">受け取った</string>
     <string name="sms_direction_outgoing">送信済み</string>
     <string name="sms_action_send">送信</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">QCall をデフォルトの SMS アプリとして許可してから、戻ってください。</string>
     <string name="sms_role_unsupported">このデバイスでは、アプリ内からデフォルトの SMS アプリを変更することはできません。</string>
     <string name="sms_detail_subtitle">模擬会話</string>
-    <string name="sms_marker_suffix">【QCall模擬メッセージ】</string>
     <string name="sms_relay_channel_name">QCall がデフォルトの場合の実際のメッセージ</string>
     <string name="sms_relay_channel_desc">何も失われないように、受信した実際のテキストを転送します。</string>
     <string name="sms_relay_subtext">リアルメッセージ - QCall がデフォルトの SMS アプリです</string>

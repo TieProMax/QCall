@@ -357,6 +357,17 @@
     <string name="sms_new_title">Pesan simulasi baru</string>
     <string name="sms_field_address">Nomor telepon</string>
     <string name="sms_field_body">Teks pesan</string>
+    <string name="sms_field_time">Waktu</string>
+    <string name="sms_time_now">Sekarang</string>
+    <string name="sms_action_edit">Sunting</string>
+    <string name="sms_action_delete">Menghapus</string>
+    <string name="sms_edit_title">Sunting pesan</string>
+    <string name="sms_delete_title">Hapus pesan ini?</string>
+    <string name="sms_delete_body">Ini akan dihapus dari QCall.</string>
+    <string name="sms_delete_body_system">Ini juga akan dihapus dari aplikasi Pesan sistem jika QCall masih memegang peran aplikasi SMS default.</string>
+    <string name="sms_updated">Diperbarui</string>
+    <string name="sms_deleted">Dihapus</string>
+    <string name="sms_system_untouched">Tidak berubah di aplikasi Pesan sistem, karena QCall bukan aplikasi SMS default sekarang.</string>
     <string name="sms_direction_incoming">Diterima</string>
     <string name="sms_direction_outgoing">Terkirim</string>
     <string name="sms_action_send">Kirim</string>
@@ -376,7 +387,6 @@
     <string name="sms_role_request_hint">Izinkan QCall sebagai aplikasi SMS default, lalu kembali lagi.</string>
     <string name="sms_role_unsupported">Perangkat ini tidak mengizinkan perubahan aplikasi SMS default dari dalam aplikasi.</string>
     <string name="sms_detail_subtitle">Percakapan simulasi</string>
-    <string name="sms_marker_suffix">[Pesan simulasi QCall]</string>
     <string name="sms_relay_channel_name">Pesan nyata saat QCall adalah default</string>
     <string name="sms_relay_channel_desc">Meneruskan teks nyata yang masuk sehingga tidak ada yang hilang.</string>
     <string name="sms_relay_subtext">Pesan nyata - QCall adalah aplikasi SMS default</string>

@@ -347,6 +347,17 @@
     <string name="sms_new_title">नयाँ सिमुलेटेड सन्देश</string>
     <string name="sms_field_address">फोन नम्बर</string>
     <string name="sms_field_body">सन्देश पाठ</string>
+    <string name="sms_field_time">समय</string>
+    <string name="sms_time_now">अब</string>
+    <string name="sms_action_edit">सम्पादन गर्नुहोस्</string>
+    <string name="sms_action_delete">मेट्नुहोस्</string>
+    <string name="sms_edit_title">सन्देश सम्पादन गर्नुहोस्</string>
+    <string name="sms_delete_title">यो सन्देश मेट्ने हो?</string>
+    <string name="sms_delete_body">यो QCall बाट हटाइनेछ।</string>
+    <string name="sms_delete_body_system">QCall ले अझै पनि पूर्वनिर्धारित SMS एप भूमिका राखेको खण्डमा यसलाई प्रणाली सन्देश एपबाट पनि हटाइनेछ।</string>
+    <string name="sms_updated">अद्यावधिक गरियो</string>
+    <string name="sms_deleted">मेटाइयो</string>
+    <string name="sms_system_untouched">प्रणाली सन्देश एपमा परिवर्तन गरिएको छैन, किनभने QCall अहिले पूर्वनिर्धारित SMS एप होइन।</string>
     <string name="sms_direction_incoming">प्राप्त भयो</string>
     <string name="sms_direction_outgoing">पठाइयो</string>
     <string name="sms_action_send">पठाउनु</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">QCall लाई पूर्वनिर्धारित SMS एपको रूपमा अनुमति दिनुहोस्, त्यसपछि फर्कनुहोस्।</string>
     <string name="sms_role_unsupported">यो यन्त्रले एप भित्रबाट पूर्वनिर्धारित SMS एप परिवर्तन गर्न अनुमति दिँदैन।</string>
     <string name="sms_detail_subtitle">सिमुलेटेड कुराकानी</string>
-    <string name="sms_marker_suffix">[QCall सिमुलेटेड सन्देश]</string>
     <string name="sms_relay_channel_name">QCall पूर्वनिर्धारित हुँदा वास्तविक सन्देशहरू</string>
     <string name="sms_relay_channel_desc">आगमन वास्तविक पाठहरू फर्वार्ड गर्नुहोस् ताकि केहि पनि हराउने छैन।</string>
     <string name="sms_relay_subtext">वास्तविक सन्देश - QCall पूर्वनिर्धारित SMS एप हो</string>

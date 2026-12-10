@@ -347,6 +347,17 @@
     <string name="sms_new_title">Új szimulált üzenet</string>
     <string name="sms_field_address">Telefonszám</string>
     <string name="sms_field_body">Üzenet szövege</string>
+    <string name="sms_field_time">Idő</string>
+    <string name="sms_time_now">Jelenleg</string>
+    <string name="sms_action_edit">Szerkesztés</string>
+    <string name="sms_action_delete">Töröl</string>
+    <string name="sms_edit_title">Üzenet szerkesztése</string>
+    <string name="sms_delete_title">Törli ezt az üzenetet?</string>
+    <string name="sms_delete_body">El lesz távolítva a QCallból.</string>
+    <string name="sms_delete_body_system">A rendszer eltávolítja a rendszer Üzenetek alkalmazásából is, ha a QCall továbbra is rendelkezik az SMS-alkalmazás alapértelmezett szerepkörével.</string>
+    <string name="sms_updated">Frissítve</string>
+    <string name="sms_deleted">Törölve</string>
+    <string name="sms_system_untouched">A rendszer Üzenetek alkalmazásban nem változott, mert a QCall most nem az alapértelmezett SMS-alkalmazás.</string>
     <string name="sms_direction_incoming">Megkapta</string>
     <string name="sms_direction_outgoing">Küldött</string>
     <string name="sms_action_send">Küldés</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Engedélyezze a QCall-ot alapértelmezett SMS-alkalmazásként, majd térjen vissza.</string>
     <string name="sms_role_unsupported">Ez az eszköz nem teszi lehetővé az alapértelmezett SMS-alkalmazás módosítását az alkalmazáson belül.</string>
     <string name="sms_detail_subtitle">Szimulált beszélgetés</string>
-    <string name="sms_marker_suffix">[QCall szimulált üzenet]</string>
     <string name="sms_relay_channel_name">Valódi üzenetek, miközben a QCall az alapértelmezett</string>
     <string name="sms_relay_channel_desc">Továbbítja a bejövő valódi szövegeket, így semmi sem vész el.</string>
     <string name="sms_relay_subtext">Valódi üzenet – a QCall az alapértelmezett SMS-alkalmazás</string>

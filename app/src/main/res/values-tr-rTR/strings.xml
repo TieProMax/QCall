@@ -347,6 +347,17 @@
     <string name="sms_new_title">Yeni simüle edilmiş mesaj</string>
     <string name="sms_field_address">Telefon numarası</string>
     <string name="sms_field_body">Mesaj metni</string>
+    <string name="sms_field_time">Zaman</string>
+    <string name="sms_time_now">Şimdi</string>
+    <string name="sms_action_edit">Düzenlemek</string>
+    <string name="sms_action_delete">Silmek</string>
+    <string name="sms_edit_title">Mesajı düzenle</string>
+    <string name="sms_delete_title">Bu mesaj silinsin mi?</string>
+    <string name="sms_delete_body">QCall\'dan kaldırılacaktır.</string>
+    <string name="sms_delete_body_system">Ayrıca, QCall hala varsayılan SMS uygulaması rolünü üstleniyorsa sistem Mesajlar uygulamasından da kaldırılacaktır.</string>
+    <string name="sms_updated">Güncellendi</string>
+    <string name="sms_deleted">Silindi</string>
+    <string name="sms_system_untouched">Sistem Mesajları uygulamasında değişmedi çünkü QCall artık varsayılan SMS uygulaması değil.</string>
     <string name="sms_direction_incoming">Kabul edilmiş</string>
     <string name="sms_direction_outgoing">Gönderilmiş</string>
     <string name="sms_action_send">Gönder</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">QCall\'ın varsayılan SMS uygulaması olmasına izin verin, ardından geri gelin.</string>
     <string name="sms_role_unsupported">Bu cihaz, varsayılan SMS uygulamasının bir uygulamanın içinden değiştirilmesine izin vermez.</string>
     <string name="sms_detail_subtitle">Simüle edilmiş konuşma</string>
-    <string name="sms_marker_suffix">[QCall simüle edilmiş mesaj]</string>
     <string name="sms_relay_channel_name">QCall varsayılan iken gerçek mesajlar</string>
     <string name="sms_relay_channel_desc">Hiçbir şeyin kaybolmaması için gelen gerçek metinleri iletir.</string>
     <string name="sms_relay_subtext">Gerçek mesaj - QCall varsayılan SMS uygulamasıdır</string>

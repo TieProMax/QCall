@@ -347,6 +347,17 @@
     <string name="sms_new_title">Ny simulert melding</string>
     <string name="sms_field_address">Telefonnummer</string>
     <string name="sms_field_body">Meldingstekst</string>
+    <string name="sms_field_time">Tid</string>
+    <string name="sms_time_now">Nå</string>
+    <string name="sms_action_edit">Redigere</string>
+    <string name="sms_action_delete">Slett</string>
+    <string name="sms_edit_title">Rediger melding</string>
+    <string name="sms_delete_title">Vil du slette denne meldingen?</string>
+    <string name="sms_delete_body">Det vil bli fjernet fra QCall.</string>
+    <string name="sms_delete_body_system">Den vil også bli fjernet fra systemmeldingsappen hvis QCall fortsatt har standard SMS-approlle.</string>
+    <string name="sms_updated">Oppdatert</string>
+    <string name="sms_deleted">Slettet</string>
+    <string name="sms_system_untouched">Ikke endret i systemmeldingsappen, fordi QCall ikke er standard SMS-app nå.</string>
     <string name="sms_direction_incoming">Mottatt</string>
     <string name="sms_direction_outgoing">Sendt</string>
     <string name="sms_action_send">Send</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Tillat QCall som standard SMS-app, og kom så tilbake.</string>
     <string name="sms_role_unsupported">Denne enheten tillater ikke endring av standard SMS-app fra innsiden av en app.</string>
     <string name="sms_detail_subtitle">Simulert samtale</string>
-    <string name="sms_marker_suffix">[QCall simulert melding]</string>
     <string name="sms_relay_channel_name">Ekte meldinger mens QCall er standard</string>
     <string name="sms_relay_channel_desc">Videresender innkommende ekte tekster slik at ingenting går tapt.</string>
     <string name="sms_relay_subtext">Ekte melding - QCall er standard SMS-app</string>

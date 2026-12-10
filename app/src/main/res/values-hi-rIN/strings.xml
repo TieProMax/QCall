@@ -347,6 +347,17 @@
     <string name="sms_new_title">नया अनुरूपित संदेश</string>
     <string name="sms_field_address">फ़ोन नंबर</string>
     <string name="sms_field_body">संदेश पाठ</string>
+    <string name="sms_field_time">समय</string>
+    <string name="sms_time_now">अब</string>
+    <string name="sms_action_edit">संपादन करना</string>
+    <string name="sms_action_delete">मिटाना</string>
+    <string name="sms_edit_title">संदेश संपादित करें</string>
+    <string name="sms_delete_title">यह संदेश हटाएं?</string>
+    <string name="sms_delete_body">इसे QCall से हटा दिया जाएगा.</string>
+    <string name="sms_delete_body_system">यदि QCall अभी भी डिफ़ॉल्ट एसएमएस ऐप भूमिका रखता है तो इसे सिस्टम संदेश ऐप से भी हटा दिया जाएगा।</string>
+    <string name="sms_updated">अद्यतन</string>
+    <string name="sms_deleted">हटाए गए</string>
+    <string name="sms_system_untouched">सिस्टम संदेश ऐप में बदलाव नहीं किया गया है, क्योंकि QCall अब डिफ़ॉल्ट एसएमएस ऐप नहीं है।</string>
     <string name="sms_direction_incoming">प्राप्त</string>
     <string name="sms_direction_outgoing">भेजा</string>
     <string name="sms_action_send">भेजें</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">QCall को डिफ़ॉल्ट एसएमएस ऐप के रूप में अनुमति दें, फिर वापस आएं।</string>
     <string name="sms_role_unsupported">यह डिवाइस किसी ऐप के अंदर से डिफ़ॉल्ट एसएमएस ऐप को बदलने की अनुमति नहीं देता है।</string>
     <string name="sms_detail_subtitle">नकली बातचीत</string>
-    <string name="sms_marker_suffix">[QCall सिम्युलेटेड संदेश]</string>
     <string name="sms_relay_channel_name">वास्तविक संदेश जबकि QCall डिफ़ॉल्ट है</string>
     <string name="sms_relay_channel_desc">आने वाले वास्तविक टेक्स्ट को अग्रेषित करें ताकि कुछ भी खो न जाए।</string>
     <string name="sms_relay_subtext">वास्तविक संदेश - QCall डिफ़ॉल्ट एसएमएस ऐप है</string>

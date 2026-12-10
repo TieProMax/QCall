@@ -347,6 +347,17 @@
     <string name="sms_new_title">Neue simulierte Nachricht</string>
     <string name="sms_field_address">Telefonnummer</string>
     <string name="sms_field_body">Nachrichtentext</string>
+    <string name="sms_field_time">Zeit</string>
+    <string name="sms_time_now">Jetzt</string>
+    <string name="sms_action_edit">Bearbeiten</string>
+    <string name="sms_action_delete">Löschen</string>
+    <string name="sms_edit_title">Nachricht bearbeiten</string>
+    <string name="sms_delete_title">Diese Nachricht löschen?</string>
+    <string name="sms_delete_body">Es wird aus QCall entfernt.</string>
+    <string name="sms_delete_body_system">Es wird auch aus der Systemnachrichten-App entfernt, wenn QCall weiterhin die Standard-SMS-App-Rolle innehat.</string>
+    <string name="sms_updated">Aktualisiert</string>
+    <string name="sms_deleted">Gelöscht</string>
+    <string name="sms_system_untouched">In der Systemnachrichten-App nicht geändert, da QCall jetzt nicht die Standard-SMS-App ist.</string>
     <string name="sms_direction_incoming">Erhalten</string>
     <string name="sms_direction_outgoing">Gesendet</string>
     <string name="sms_action_send">Senden</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Lassen Sie QCall als Standard-SMS-App zu und kehren Sie dann zurück.</string>
     <string name="sms_role_unsupported">Dieses Gerät erlaubt keine Änderung der Standard-SMS-App innerhalb einer App.</string>
     <string name="sms_detail_subtitle">Simuliertes Gespräch</string>
-    <string name="sms_marker_suffix">[QCall simulierte Nachricht]</string>
     <string name="sms_relay_channel_name">Echte Nachrichten, während QCall die Standardeinstellung ist</string>
     <string name="sms_relay_channel_desc">Leitet eingehende echte Texte weiter, sodass nichts verloren geht.</string>
     <string name="sms_relay_subtext">Echte Nachricht – QCall ist die Standard-SMS-App</string>

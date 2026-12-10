@@ -347,6 +347,17 @@
     <string name="sms_new_title">Nou missatge simulat</string>
     <string name="sms_field_address">Número de telèfon</string>
     <string name="sms_field_body">Text del missatge</string>
+    <string name="sms_field_time">Temps</string>
+    <string name="sms_time_now">Ara</string>
+    <string name="sms_action_edit">Edita</string>
+    <string name="sms_action_delete">Suprimeix</string>
+    <string name="sms_edit_title">Edita el missatge</string>
+    <string name="sms_delete_title">Vols suprimir aquest missatge?</string>
+    <string name="sms_delete_body">S\'eliminarà de QCall.</string>
+    <string name="sms_delete_body_system">També s\'eliminarà de l\'aplicació Missatges del sistema si QCall encara manté la funció d\'aplicació SMS predeterminada.</string>
+    <string name="sms_updated">Actualitzat</string>
+    <string name="sms_deleted">S\'ha suprimit</string>
+    <string name="sms_system_untouched">No s\'ha canviat a l\'aplicació Missatges del sistema, perquè ara QCall no és l\'aplicació d\'SMS predeterminada.</string>
     <string name="sms_direction_incoming">Rebut</string>
     <string name="sms_direction_outgoing">Enviat</string>
     <string name="sms_action_send">Envia</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Permet QCall com a aplicació d\'SMS predeterminada i, a continuació, torna.</string>
     <string name="sms_role_unsupported">Aquest dispositiu no permet canviar l\'aplicació d\'SMS predeterminada des d\'una aplicació.</string>
     <string name="sms_detail_subtitle">Conversa simulada</string>
-    <string name="sms_marker_suffix">[Missatge simulat de QCall]</string>
     <string name="sms_relay_channel_name">Missatges reals mentre QCall és per defecte</string>
     <string name="sms_relay_channel_desc">Reenvia els textos reals entrants perquè no es perdi res.</string>
     <string name="sms_relay_subtext">Missatge real: QCall és l\'aplicació d\'SMS predeterminada</string>

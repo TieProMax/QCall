@@ -347,6 +347,17 @@
     <string name="sms_new_title">Nuwe gesimuleerde boodskap</string>
     <string name="sms_field_address">Telefoonnommer</string>
     <string name="sms_field_body">Boodskap teks</string>
+    <string name="sms_field_time">Tyd</string>
+    <string name="sms_time_now">Nou</string>
+    <string name="sms_action_edit">Wysig</string>
+    <string name="sms_action_delete">Vee uit</string>
+    <string name="sms_edit_title">Wysig boodskap</string>
+    <string name="sms_delete_title">Vee hierdie boodskap uit?</string>
+    <string name="sms_delete_body">Dit sal van QCall verwyder word.</string>
+    <string name="sms_delete_body_system">Dit sal ook van die stelselboodskappe-toepassing verwyder word as QCall steeds die verstek-SMS-toepassingrol beklee.</string>
+    <string name="sms_updated">Opgedateer</string>
+    <string name="sms_deleted">Geskrap</string>
+    <string name="sms_system_untouched">Nie verander in die stelselboodskappe-toepassing nie, want QCall is nie nou die verstek-SMS-toepassing nie.</string>
     <string name="sms_direction_incoming">Ontvang</string>
     <string name="sms_direction_outgoing">Gestuur</string>
     <string name="sms_action_send">Stuur</string>
@@ -366,7 +377,6 @@
     <string name="sms_role_request_hint">Laat QCall as die verstek SMS-toepassing toe, en kom dan terug.</string>
     <string name="sms_role_unsupported">Hierdie toestel laat nie toe dat die verstek-SMS-toepassing van binne \'n toepassing verander word nie.</string>
     <string name="sms_detail_subtitle">Gesimuleerde gesprek</string>
-    <string name="sms_marker_suffix">[QCall gesimuleerde boodskap]</string>
     <string name="sms_relay_channel_name">Regte boodskappe terwyl QCall verstek is</string>
     <string name="sms_relay_channel_desc">Stuur inkomende regte tekste aan sodat niks verlore gaan nie.</string>
     <string name="sms_relay_subtext">Regte boodskap - QCall is die verstek SMS-toepassing</string>

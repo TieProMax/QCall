@@ -9,12 +9,15 @@ import android.util.Log
 /**
  * 把虚拟短信镜像进系统短信库。
  *
- * 只做一件事：insert。thread_id / date / type 全部由 SmsProvider 自己补
- * （AOSP L795 会调 Threads.getOrCreateThreadId），所以我们不要自己塞 thread_id，
- * 塞了反而可能把不同号码的消息并进同一个会话。
+ * 只做 insert：thread_id / type 由 SmsProvider 自己补（AOSP L795 会调
+ * Threads.getOrCreateThreadId），所以我们不要自己塞 thread_id，塞了反而可能把不同号码
+ * 的消息并进同一个会话。
  *
- * creator 列写入本包名，是给"事后核对哪些是 QCall 写的"留的依据。系统短信应用
- * 不显示这一列，所以"与真实短信区分"还得靠正文尾注，见 [SmsMarker]。
+ * date 用用户自己选的时间（[VirtualSms.timestamp]）原样写入——用户要求"设几点就几点"。
+ * read 固定写 0（未读），这样系统「信息」里会正常亮未读角标、跳"未读"筛选。
+ *
+ * 正文不再附加任何尾巴（v2.14 及以前会拼一行 [QCall 模拟短信]），用户要求去掉。
+ * 想区分来源就靠 creator 列，系统短信界面本身不展示它。
  */
 object VirtualSmsWriter {
     private const val TAG = "QCallSmsWriter"
@@ -28,17 +31,14 @@ object VirtualSmsWriter {
 
     fun canWrite(context: Context): Boolean = SmsRoleHelper.isDefaultSmsApp(context)
 
-    /** 写入一条；[bodyForSystem] 可以带标记，而本地仍保存原文。成功返回系统返回的 uri。 */
-    fun write(
-        context: Context,
-        message: VirtualSms,
-        bodyForSystem: String = message.body
-    ): Uri? {
+    /** 写入一条，成功返回系统返回的 uri（会被存进本地记录，供之后修改/删除用）。 */
+    fun write(context: Context, message: VirtualSms): Uri? {
         val values = ContentValues().apply {
             put(COL_ADDRESS, message.address)
-            put(COL_BODY, bodyForSystem)
+            put(COL_BODY, message.body)
             put(COL_DATE, message.timestamp)
-            put(COL_READ, 1)
+            // 收件一律未读；发件在系统库里本来就没有"未读"概念，写 1 保持干净
+            put(COL_READ, if (message.incoming) 0 else 1)
             put(COL_CREATOR, context.packageName)
             if (!message.incoming) {
                 put(COL_STATUS, -1)
@@ -57,15 +57,11 @@ object VirtualSmsWriter {
         }
     }
 
-    /** 写入并同步本地状态；返回是否成功。 */
-    fun writeAndMark(
-        context: Context,
-        message: VirtualSms,
-        bodyForSystem: String = message.body
-    ): Boolean {
-        val uri = write(context, message, bodyForSystem)
+    /** 写入并同步本地状态（含系统 uri）；返回是否成功。 */
+    fun writeAndMark(context: Context, message: VirtualSms): Boolean {
+        val uri = write(context, message)
         if (uri != null) {
-            VirtualSmsRepository.markWritten(message)
+            VirtualSmsRepository.markWritten(message, uri.toString())
             return true
         }
         // 写失败就把待写标记清掉，避免每次回前台都重试一遍已经注定失败的消息
@@ -74,55 +70,66 @@ object VirtualSmsWriter {
     }
 
     /**
+     * 改系统库里的那一条（正文 / 时间）。
+     *
+     * 只有当前持有默认短信应用角色时才允许；而且必须靠当初 insert 返回的 uri 精确定位，
+     * 不靠 address+body 去猜——猜错就会改到别人的真实短信。
+     */
+    fun updateInSystem(context: Context, message: VirtualSms): Boolean {
+        val uri = message.systemUri ?: return false
+        if (!canWrite(context)) return false
+        val values = ContentValues().apply {
+            put(COL_BODY, message.body)
+            put(COL_DATE, message.timestamp)
+            if (message.incoming) put(COL_READ, 0)
+        }
+        return try {
+            val rows = context.contentResolver.update(Uri.parse(uri), values, null, null)
+            rows > 0
+        } catch (t: Throwable) {
+            Log.w(TAG, "update $uri failed", t)
+            false
+        }
+    }
+
+    /** 删系统库里的那一条。同样要求持有角色 + 有 uri。 */
+    fun deleteFromSystem(context: Context, message: VirtualSms): Boolean {
+        val uri = message.systemUri ?: return false
+        if (!canWrite(context)) return false
+        return try {
+            context.contentResolver.delete(Uri.parse(uri), null, null) > 0
+        } catch (t: Throwable) {
+            Log.w(TAG, "delete $uri failed", t)
+            false
+        }
+    }
+
+    /**
      * 拿到默认短信应用角色后，把之前排队等待的消息补写进系统库。
      * 返回成功写入的条数，调用方据此提示用户。
      */
     fun flushPending(context: Context): Int {
         if (!canWrite(context)) return 0
-        val marked = SmsSettings.markerEnabled(context)
         var done = 0
         VirtualSmsRepository.pending().forEach { message ->
-            val body = SmsMarker.decorate(context, message.body, marked)
-            if (writeAndMark(context, message, body)) done++
+            if (writeAndMark(context, message)) done++
         }
         return done
     }
 }
 
-/** 虚拟短信相关的用户开关。默认：给正文加标记（安全优先）、默认尝试写入系统库。 */
+/** 虚拟短信相关的用户开关。 */
 object SmsSettings {
     private const val PREFS_NAME = "qcall_sms_settings"
-    private const val KEY_MARKER = "marker_enabled"
     private const val KEY_WRITE_SYSTEM = "write_system_default"
 
     private fun prefs(context: Context) = context.applicationContext
         .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-    fun markerEnabled(context: Context): Boolean =
-        prefs(context).getBoolean(KEY_MARKER, true)
-
-    fun setMarkerEnabled(context: Context, enabled: Boolean) {
-        prefs(context).edit().putBoolean(KEY_MARKER, enabled).apply()
-    }
 
     fun writeToSystemDefault(context: Context): Boolean =
         prefs(context).getBoolean(KEY_WRITE_SYSTEM, true)
 
     fun setWriteToSystemDefault(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_WRITE_SYSTEM, enabled).apply()
-    }
-}
-
-/**
- * 正文标记：让系统短信应用里的收件人一眼看出这不是真实短信。
- *
- * 由用户在设置里决定是否附加，默认附加。写入系统库时用的是带标记的正文，
- * QCall 自己界面里显示的是不带标记的原文。
- */
-object SmsMarker {
-    fun decorate(context: Context, body: String, marked: Boolean): String {
-        if (!marked) return body
-        val suffix = context.getString(com.upnp.fakeCall.R.string.sms_marker_suffix)
-        return body + "\n\n" + suffix
     }
 }
