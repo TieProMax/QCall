@@ -59,6 +59,14 @@ class InAppCallActivity : ComponentActivity() {
                 }
             }
 
+            LaunchedEffect(Unit) {
+                // 兜底：服务若没能把通话状态建起来，别让用户对着一个空界面发呆。
+                kotlinx.coroutines.delay(3_000L)
+                if (!wasActive && !InAppCallSession.current().active) {
+                    finish()
+                }
+            }
+
             // 来电界面固定走深色：各家系统的来电界面都是"壁纸压暗 + 白字"，不跟随浅色模式才像真的。
             FakecallTheme(darkTheme = true, dynamicColor = false) {
                 InAppCallScreen(
