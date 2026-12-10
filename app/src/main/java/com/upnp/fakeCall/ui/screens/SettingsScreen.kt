@@ -305,14 +305,16 @@ fun SettingsScreen(
                 if (submenu == SettingsSubmenu.MAIN) {
                     // 服务已启用 + 权限齐全时允许收起；只要有一项没到位就强制展开，
                     // 不然用户找不到"在系统中启用"这一步，来电根本不会响。
-                    val providerCanCollapse = state.isProviderEnabled && state.hasRequiredPermissions
+                    val inAppMode = callMode == CallUIMode.IN_APP
+                    val providerCanCollapse = (state.isProviderEnabled || inAppMode) && state.hasRequiredPermissions
                     val providerOpen = providerExpanded || !providerCanCollapse
                     item {
-                        val providerStatus = (if (state.isProviderEnabled) {
-                            stringResource(R.string.settings_provider_enabled)
-                        } else {
-                            stringResource(R.string.settings_provider_disabled)
-                        }).trimEnd('。', '.')
+                        val providerStatus = when {
+                            // 应用内界面本来就不注册通话账户，这里不能显示"未启用"，那是误导。
+                            inAppMode -> stringResource(R.string.settings_call_mode_in_app)
+                            state.isProviderEnabled -> stringResource(R.string.settings_provider_enabled)
+                            else -> stringResource(R.string.settings_provider_disabled)
+                        }.trimEnd('。', '.')
                         val providerSummary = if (state.providerName.isNotBlank()) {
                             state.providerName.trim() + " · " + providerStatus
                         } else {
@@ -383,12 +385,19 @@ fun SettingsScreen(
                         PreferenceCard(
                             icon = Icons.Outlined.Settings,
                             title = stringResource(R.string.settings_enable_provider_title),
-                            subtitle = if (state.isProviderEnabled) {
-                                stringResource(R.string.settings_provider_enabled)
-                            } else {
-                                stringResource(R.string.settings_provider_disabled)
+                            subtitle = when {
+                                inAppMode -> stringResource(R.string.settings_provider_not_needed_in_app)
+                                state.isProviderEnabled -> stringResource(R.string.settings_provider_enabled)
+                                else -> stringResource(R.string.settings_provider_disabled)
                             },
-                            onClick = { openCallingAccounts(context, viewModel) }
+                            // 应用内模式下这一项无用，点了直接让他切换来电方式更实在。
+                            onClick = {
+                                if (inAppMode) {
+                                    showCallModeDialog = true
+                                } else {
+                                    openCallingAccounts(context, viewModel)
+                                }
+                            }
                         )
                     }
 
@@ -1176,6 +1185,11 @@ fun SettingsScreen(
                             viewModel.applyCallUiMode(CallUIMode.SYSTEM)
                             callMode = CallUIMode.SYSTEM
                             showCallModeDialog = false
+                            // 系统界面依赖系统通话账户；没启用就直接跳到通话账户页，
+                            // 不然用户切完回到主界面点"立即来电"是没有任何反应的。
+                            if (!state.isProviderEnabled) {
+                                openCallingAccounts(context, viewModel)
+                            }
                         }
                     )
                     CallModeOption(

@@ -14,8 +14,13 @@ enum class CallUIMode(val storageValue: String) {
     IN_APP("in_app");
 
     companion object {
+        /**
+         * 默认走应用内界面：系统界面必须先让系统允许启用通话账户，很多机型（尤其鸿蒙的安卓容器）
+         * 压根放不开，新用户第一步就会卡在"点了没反应"。应用内界面不依赖账户，装完就能用；
+         * 想要系统通话记录的用户在引导页手动切过去，切换时会直接把他带到通话账户设置页。
+         */
         fun fromStorage(value: String?): CallUIMode =
-            entries.firstOrNull { it.storageValue == value } ?: SYSTEM
+            entries.firstOrNull { it.storageValue == value } ?: IN_APP
     }
 }
 

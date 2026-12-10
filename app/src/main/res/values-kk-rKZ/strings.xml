@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">Жалған қоңырау шырылдаған кезде көрсетіледі</string>
     <string name="inapp_call_notification_incoming">Кіріс қоңырау</string>
     <string name="inapp_call_notification_ongoing">Орындалуда</string>
+    <string name="settings_provider_not_needed_in_app">Қажет емес - қолданбадағы толық экран қоңырау экраны қолданылуда</string>
 </resources>

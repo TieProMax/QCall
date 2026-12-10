@@ -84,7 +84,7 @@ enum class AnswerAudioMode {
 data class FakeCallUiState(
     val isOnboardingComplete: Boolean = false,
     // 来电显示方式：应用内模式不需要启用通话账户，界面判断要不要提示"去启用"全看这个。
-    val callUiMode: CallUIMode = CallUIMode.SYSTEM,
+    val callUiMode: CallUIMode = CallUIMode.IN_APP,
     val providerName: String = "",
     val callerName: String = "",
     val callerNumber: String = "",
@@ -342,7 +342,7 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             _uiState.update { it.copy(statusMessage = str(R.string.status_grant_permissions_scheduling)) }
             return null
         }
-        if (!uiState.value.isProviderEnabled) {
+        if (!accountReadyForCurrentMode()) {
             _uiState.update { it.copy(statusMessage = str(R.string.status_enable_calling_accounts)) }
             return null
         }
@@ -421,7 +421,7 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             _uiState.update { it.copy(statusMessage = str(R.string.status_grant_permissions_scheduling)) }
             return
         }
-        if (!uiState.value.isProviderEnabled) {
+        if (!accountReadyForCurrentMode()) {
             _uiState.update { it.copy(statusMessage = str(R.string.status_enable_calling_accounts)) }
             return
         }
@@ -1107,7 +1107,7 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             _uiState.update { it.copy(statusMessage = str(R.string.status_grant_permissions_scheduling)) }
             return
         }
-        if (!state.isProviderEnabled) {
+        if (!accountReadyForCurrentMode()) {
             _uiState.update {
                 it.copy(statusMessage = str(R.string.status_enable_calling_accounts))
             }
@@ -1336,14 +1336,10 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
     }
 
     private fun ensurePhoneAccountRegistered() {
-        telecomHelper.registerOrUpdatePhoneAccount(uiState.value.providerName)
+        val label = uiState.value.providerName.ifBlank { str(R.string.default_provider_name) }
+        telecomHelper.registerOrUpdatePhoneAccount(label)
     }
 
-    /**
-     * 应用回到前台时调用（从系统设置、权限页返回也一样）。
-     * 用户可能刚在系统里启用了通话账户或关了电池优化，界面上的状态必须跟着变，
-     * 不能停在上一次进入页面时的旧值。
-     */
     /**
      * 切换来电显示方式。必须同步更新 UiState：引导页、设置页切完都是回到同一个界面的另一屏，
      * 不会触发 Activity 的 ON_RESUME，光写 prefs 的话主界面还按旧模式判断。
@@ -1351,8 +1347,28 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
     fun applyCallUiMode(mode: CallUIMode) {
         CallUIModeSettings.save(getApplication(), mode)
         _uiState.update { it.copy(callUiMode = mode) }
+        if (mode == CallUIMode.SYSTEM) {
+            // 系统"通话账户"页只列出已注册的账户。没注册过的话，用户被带到那一页会发现
+            // 根本没有 QCall 这一项，也就无从启用——这本身就是"系统界面不生效"的一种。
+            ensurePhoneAccountRegistered()
+            refreshProviderStatus()
+        }
     }
 
+    /**
+     * 当前模式是否已经具备发起来电的条件。
+     * 系统界面要求系统里启用了通话账户；应用内界面不注册账户，账户状态与它无关。
+     * 下面三处调度入口以前一律硬判 isProviderEnabled，等于把应用内模式的用户也卡住了。
+     */
+    private fun accountReadyForCurrentMode(): Boolean =
+        CallUIModeSettings.load(getApplication()) == CallUIMode.IN_APP ||
+            uiState.value.isProviderEnabled
+
+    /**
+     * 应用回到前台时调用（从系统设置、权限页返回也一样）。
+     * 用户可能刚在系统里启用了通话账户或关了电池优化，界面上的状态必须跟着变，
+     * 不能停在上一次进入页面时的旧值。
+     */
     fun refreshSystemState() {
         val mode = CallUIModeSettings.load(getApplication())
         _uiState.update { it.copy(callUiMode = mode) }

@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">מוצג בזמן ששיחה מזויפת מצלצלת</string>
     <string name="inapp_call_notification_incoming">שיחה נכנסת</string>
     <string name="inapp_call_notification_ongoing">בתהליך</string>
+    <string name="settings_provider_not_needed_in_app">אין צורך - מסך השיחה בתוך האפליקציה במסך מלא נמצא בשימוש</string>
 </resources>

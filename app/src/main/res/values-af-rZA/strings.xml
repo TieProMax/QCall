@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">Getoon terwyl \'n vals oproep lui</string>
     <string name="inapp_call_notification_incoming">Inkomende oproep</string>
     <string name="inapp_call_notification_ongoing">Aan die gang</string>
+    <string name="settings_provider_not_needed_in_app">Nie nodig nie - die inprogram-volskerm-oproepskerm is in gebruik</string>
 </resources>

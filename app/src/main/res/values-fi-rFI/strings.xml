@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">Näytetään, kun valepuhelu soi</string>
     <string name="inapp_call_notification_incoming">Saapuva puhelu</string>
     <string name="inapp_call_notification_ongoing">Käynnissä</string>
+    <string name="settings_provider_not_needed_in_app">Ei tarvita – sovelluksen koko näytön puhelunäyttö on käytössä</string>
 </resources>

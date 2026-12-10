@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">تظهر أثناء رنين مكالمة وهمية</string>
     <string name="inapp_call_notification_incoming">مكالمة واردة</string>
     <string name="inapp_call_notification_ongoing">في تَقَدم</string>
+    <string name="settings_provider_not_needed_in_app">ليست هناك حاجة - شاشة الاتصال بملء الشاشة داخل التطبيق قيد الاستخدام</string>
 </resources>

@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">Отображается во время ложного звонка</string>
     <string name="inapp_call_notification_incoming">Входящий звонок</string>
     <string name="inapp_call_notification_ongoing">В ходе выполнения</string>
+    <string name="settings_provider_not_needed_in_app">Не требуется — используется полноэкранный экран вызова в приложении.</string>
 </resources>

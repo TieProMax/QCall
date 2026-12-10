@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">Se muestra mientras suena una llamada falsa</string>
     <string name="inapp_call_notification_incoming">Llamada entrante</string>
     <string name="inapp_call_notification_ongoing">En curso</string>
+    <string name="settings_provider_not_needed_in_app">No es necesario: la pantalla de llamada en pantalla completa de la aplicación está en uso</string>
 </resources>

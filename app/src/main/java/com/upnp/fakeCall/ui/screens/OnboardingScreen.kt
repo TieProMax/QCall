@@ -272,6 +272,11 @@ fun OnboardingScreen(
                                 haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                                 viewModel.applyCallUiMode(CallUIMode.SYSTEM)
                                 callMode = CallUIMode.SYSTEM
+                                // 系统界面必须有系统通话账户，没有账户时"立即来电"会静默失败。
+                                // 所以切过去的同时直接把人带到系统的通话账户页，让他当场启用。
+                                if (!callingAccountReady) {
+                                    runCatching { context.startActivity(viewModel.openCallingAccountsIntent()) }
+                                }
                             }
                         )
                         OnboardingCallModeOption(

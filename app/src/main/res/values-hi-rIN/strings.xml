@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">एक फर्जी कॉल बजते समय दिखाया गया</string>
     <string name="inapp_call_notification_incoming">एक फोन आ रहा है</string>
     <string name="inapp_call_notification_ongoing">प्रगति पर है</string>
+    <string name="settings_provider_not_needed_in_app">आवश्यकता नहीं - इन-ऐप फ़ुल-स्क्रीन कॉल स्क्रीन उपयोग में है</string>
 </resources>

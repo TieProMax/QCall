@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">Shown while a fake call is ringing</string>
     <string name="inapp_call_notification_incoming">Incoming call</string>
     <string name="inapp_call_notification_ongoing">In progress</string>
+    <string name="settings_provider_not_needed_in_app">Not needed - the in-app full-screen call screen is in use</string>
 </resources>

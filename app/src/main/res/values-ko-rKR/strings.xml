@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">가짜 전화가 울리는 동안 표시됨</string>
     <string name="inapp_call_notification_incoming">전화 수신</string>
     <string name="inapp_call_notification_ongoing">진행 중</string>
+    <string name="settings_provider_not_needed_in_app">필요하지 않음 - 인앱 전체 화면 통화 화면이 사용 중입니다.</string>
 </resources>

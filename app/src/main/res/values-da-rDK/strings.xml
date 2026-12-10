@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">Vises, mens et falsk opkald ringer</string>
     <string name="inapp_call_notification_incoming">Indgående opkald</string>
     <string name="inapp_call_notification_ongoing">I gang</string>
+    <string name="settings_provider_not_needed_in_app">Ikke nødvendigt - opkaldsskærmen i appen i fuld skærm er i brug</string>
 </resources>

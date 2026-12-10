@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">नक्कली कल बजिरहेको बेला देखाइन्छ</string>
     <string name="inapp_call_notification_incoming">आगमन कल</string>
     <string name="inapp_call_notification_ongoing">चलिरहेको छ</string>
+    <string name="settings_provider_not_needed_in_app">आवश्यक छैन - इन-एप पूर्ण-स्क्रिन कल स्क्रिन प्रयोगमा छ</string>
 </resources>

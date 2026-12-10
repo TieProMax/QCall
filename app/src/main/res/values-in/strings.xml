@@ -450,4 +450,5 @@
     <string name="inapp_call_channel_description">Ditampilkan saat panggilan palsu berdering</string>
     <string name="inapp_call_notification_incoming">Panggilan masuk</string>
     <string name="inapp_call_notification_ongoing">Sedang berlangsung</string>
+    <string name="settings_provider_not_needed_in_app">Tidak diperlukan - layar panggilan layar penuh dalam aplikasi sedang digunakan</string>
 </resources>

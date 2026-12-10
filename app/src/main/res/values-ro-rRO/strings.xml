@@ -440,4 +440,5 @@
     <string name="inapp_call_channel_description">Afișat în timp ce sună un apel fals</string>
     <string name="inapp_call_notification_incoming">Apel primit</string>
     <string name="inapp_call_notification_ongoing">În curs</string>
+    <string name="settings_provider_not_needed_in_app">Nu este necesar - ecranul de apel pe ecran complet din aplicație este în uz</string>
 </resources>
