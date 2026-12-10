@@ -65,6 +65,9 @@ object SmsNotifier {
         ensureChannel(context)
 
         val openApp = Intent(context, MainActivity::class.java).apply {
+            // 点真实短信的通知，应该直接进短信页；以前只拉起首页，用户看到的还是
+            // 来电界面，得自己再切一次页签。
+            action = MainActivity.ACTION_OPEN_SMS
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
         val openPending = PendingIntent.getActivity(

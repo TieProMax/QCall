@@ -678,12 +678,8 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                 pinnedContacts = updatedPinned,
                 recentContacts = updatedRecent,
                 callerName = if (wasSelected) "" else it.callerName,
-                callerNumber = if (wasSelected) "" else it.callerNumber,
-                statusMessage = if (wasSelected) {
-                    str(R.string.status_select_contact_scheduling)
-                } else {
-                    it.statusMessage
-                }
+                callerNumber = if (wasSelected) "" else it.callerNumber
+                // 没选人时首页已经有一条红色的"请选择联系人"提示，这里不再重复塞 statusMessage
             )
         }
     }

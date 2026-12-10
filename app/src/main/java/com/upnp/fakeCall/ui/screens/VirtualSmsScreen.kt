@@ -74,6 +74,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -300,7 +301,13 @@ fun VirtualSmsScreen(
         }
     }
 
-    /** 修改一条已存在的虚拟短信：本地先改，系统库里能定位到就一起改。 */
+    /**
+     * 修改一条已存在的虚拟短信：本地先改，系统库里能定位到就一起改。
+     *
+     * 收件还是发件在系统库里是由"存在哪张表"决定的（inbox / sent），update 改不了，
+     * 所以一旦方向变了，必须删掉旧行再插一条新的，否则系统「信息」里的方向和 QCall
+     * 里显示的对不上——用户会以为没改成功。
+     */
     fun applyEdit(
         original: VirtualSms,
         body: String,
@@ -314,12 +321,27 @@ fun VirtualSmsScreen(
             incoming = incoming,
             timestamp = timestamp
         )
-        VirtualSmsRepository.upsert(updated)
 
         if (!original.writtenToSystem) {
+            VirtualSmsRepository.upsert(updated)
             Toast.makeText(context, R.string.sms_updated, Toast.LENGTH_SHORT).show()
             return
         }
+
+        if (original.incoming != incoming) {
+            val deleted = VirtualSmsWriter.deleteFromSystem(context, original)
+            val newUri = if (deleted) VirtualSmsWriter.write(context, updated) else null
+            if (newUri != null) {
+                VirtualSmsRepository.markWritten(updated, newUri.toString())
+                Toast.makeText(context, R.string.sms_updated, Toast.LENGTH_SHORT).show()
+            } else {
+                VirtualSmsRepository.upsert(updated)
+                Toast.makeText(context, R.string.sms_system_untouched, Toast.LENGTH_LONG).show()
+            }
+            return
+        }
+
+        VirtualSmsRepository.upsert(updated)
         val synced = VirtualSmsWriter.updateInSystem(context, updated)
         Toast.makeText(
             context,
@@ -332,6 +354,10 @@ fun VirtualSmsScreen(
     fun applyDelete(message: VirtualSms) {
         VirtualSmsRepository.deleteMessage(message.id)
         pendingCount = VirtualSmsRepository.pending().size
+        // 会话被删空了就退回列表，别让用户停在一个标题还在、内容全空的页面上
+        if (VirtualSmsRepository.thread(message.address) == null) {
+            openAddress = null
+        }
         if (!message.writtenToSystem) {
             Toast.makeText(context, R.string.sms_deleted, Toast.LENGTH_SHORT).show()
             return
@@ -836,12 +862,14 @@ private fun ThreadRow(thread: VirtualSmsThread, onClick: () -> Unit, onDelete: (
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    // 整个会话有了一个明确的出口：点这里 → 删除会话。藏进长按用户找不到，
-                    // 所以放在行尾，跟时间并排。
+                    // 同样避开 IconButton 的 48dp 最小触控盒，否则列表行会被撑高、时间被挤
                     Box {
-                        IconButton(
-                            onClick = { menuOpen = true },
-                            modifier = Modifier.size(32.dp)
+                        Box(
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(CircleShape)
+                                .clickable { menuOpen = true },
+                            contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.MoreVert,

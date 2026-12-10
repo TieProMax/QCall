@@ -608,12 +608,17 @@ private fun ContactChip(
         ) {
             Row(
                 modifier = Modifier.align(Alignment.TopEnd),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                // 移除这一格快捷联系人（不动手机通讯录）。放在星标左边，星标位置保持原样。
-                IconButton(
-                    onClick = { onRequestRemove(contact) },
-                    modifier = Modifier.size(22.dp)
+                // 这里用 Box + clickable 而不是 IconButton：M3 的 IconButton 会强制把
+                // 触控盒撑到 48dp，两个并排就是 96dp，比卡片内容区还宽，图标会被挤歪。
+                Box(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .clickable { onRequestRemove(contact) },
+                    contentAlignment = Alignment.Center
                 ) {
                     androidx.compose.material3.Icon(
                         imageVector = Icons.Outlined.Close,
@@ -622,9 +627,12 @@ private fun ContactChip(
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                IconButton(
-                    onClick = { onTogglePinned(contact) },
-                    modifier = Modifier.size(22.dp)
+                Box(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .clickable { onTogglePinned(contact) },
+                    contentAlignment = Alignment.Center
                 ) {
                     androidx.compose.material3.Icon(
                         imageVector = if (isPinned) {
@@ -633,6 +641,7 @@ private fun ContactChip(
                             Icons.Outlined.StarBorder
                         },
                         contentDescription = null,
+                        modifier = Modifier.size(18.dp),
                         tint = if (isPinned) {
                             MaterialTheme.colorScheme.primary
                         } else {
