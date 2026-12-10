@@ -928,7 +928,6 @@ private fun ThreadDetailScreen(
         threads.firstOrNull { it.address == address }?.messages.orEmpty()
     }
     var input by remember { mutableStateOf("") }
-    var writeSystem by remember { mutableStateOf(SmsSettings.writeToSystemDefault(context)) }
     var editing by remember { mutableStateOf<VirtualSms?>(null) }
     var deleting by remember { mutableStateOf<VirtualSms?>(null) }
     val listState = rememberLazyListState()
@@ -1008,21 +1007,6 @@ private fun ThreadDetailScreen(
             ) {
                 Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = stringResource(R.string.sms_toggle_write_system),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Switch(
-                            checked = writeSystem,
-                            onCheckedChange = {
-                                writeSystem = it
-                                SmsSettings.setWriteToSystemDefault(context, it)
-                            }
-                        )
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
                         OutlinedTextField(
                             value = input,
                             onValueChange = { input = it },
@@ -1033,7 +1017,9 @@ private fun ThreadDetailScreen(
                         IconButton(
                             onClick = {
                                 if (input.isNotBlank()) {
-                                    onSend(input, false, writeSystem)
+                                    // 是否写进系统「信息」只看设置里的默认开关（在写短信对话框里改），
+                                    // 这里不再额外摆一个重复的开关。
+                                    onSend(input, false, SmsSettings.writeToSystemDefault(context))
                                     input = ""
                                 }
                             },
@@ -1354,7 +1340,15 @@ private fun ComposerDialog(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Switch(checked = writeSystem, onCheckedChange = { writeSystem = it })
+                        Switch(
+                            checked = writeSystem,
+                            onCheckedChange = {
+                                writeSystem = it
+                                // 这是全应用里唯一能改"默认写入系统"的地方了，必须记住，
+                                // 否则关掉会话页那个开关之后用户就再也改不回来。
+                                SmsSettings.setWriteToSystemDefault(context, it)
+                            }
+                        )
                     }
                 }
                 Row(

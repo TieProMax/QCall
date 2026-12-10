@@ -52,6 +52,8 @@ import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.MusicNote
@@ -148,6 +150,9 @@ fun SettingsScreen(
     var showSimProviderDialog by remember { mutableStateOf(false) }
     var simProviderOptions by remember { mutableStateOf<List<SimProviderOption>>(emptyList()) }
     var activeSubmenu by rememberSaveable { mutableStateOf(SettingsSubmenu.MAIN) }
+    // "通话服务"这一组（服务名/保存注册/SIM 运营商/在系统中启用）多数人一辈子不碰，
+    // 默认折叠；但只要服务没启用，就强制展开，否则用户找不到"在系统中启用"这一步。
+    var providerExpanded by rememberSaveable { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var backGestureProgress by remember { mutableStateOf(0f) }
 
@@ -288,8 +293,28 @@ fun SettingsScreen(
                     )
                 ) {
                 if (submenu == SettingsSubmenu.MAIN) {
+                    // 服务已启用 + 权限齐全时允许收起；只要有一项没到位就强制展开，
+                    // 不然用户找不到"在系统中启用"这一步，来电根本不会响。
+                    val providerCanCollapse = state.isProviderEnabled && state.hasRequiredPermissions
+                    val providerOpen = providerExpanded || !providerCanCollapse
                     item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_provider))
+                        val providerStatus = (if (state.isProviderEnabled) {
+                            stringResource(R.string.settings_provider_enabled)
+                        } else {
+                            stringResource(R.string.settings_provider_disabled)
+                        }).trimEnd('。', '.')
+                        val providerSummary = if (state.providerName.isNotBlank()) {
+                            state.providerName.trim() + " · " + providerStatus
+                        } else {
+                            providerStatus
+                        }
+                        PreferenceCategoryHeaderExpandable(
+                            title = stringResource(R.string.settings_category_provider),
+                            subtitle = providerSummary,
+                            expanded = providerOpen,
+                            canToggle = providerCanCollapse,
+                            onToggle = { providerExpanded = !providerExpanded }
+                        )
                     }
 
                     if (!state.hasRequiredPermissions) {
@@ -305,6 +330,7 @@ fun SettingsScreen(
                         }
                     }
 
+                    if (providerOpen) {
                     item {
                         PreferenceCard(
                             icon = Icons.Outlined.Phone,
@@ -354,6 +380,7 @@ fun SettingsScreen(
                             },
                             onClick = { openCallingAccounts(context, viewModel) }
                         )
+                    }
                     }
 
                     item {
@@ -900,20 +927,20 @@ fun SettingsScreen(
                     }
                 }
 
-                if (submenu == SettingsSubmenu.MAIN) {
-                    item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_app))
-                    }
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Language,
-                            title = stringResource(R.string.settings_language_title),
-                            subtitle = currentLanguageLabel(),
-                            onClick = { showLanguageDialog = true }
-                        )
-                    }
-                }
-
+                if (submenu == SettingsSubmenu.MAIN) {
+                    item {
+                        PreferenceCategoryHeader(stringResource(R.string.settings_category_app))
+                    }
+                    item {
+                        PreferenceCard(
+                            icon = Icons.Outlined.Language,
+                            title = stringResource(R.string.settings_language_title),
+                            subtitle = currentLanguageLabel(),
+                            onClick = { showLanguageDialog = true }
+                        )
+                    }
+                }
+
                 if (submenu == SettingsSubmenu.MAIN) {
                     item {
                         ElevatedCard(
@@ -1113,6 +1140,45 @@ private fun PreferenceCategoryHeader(title: String) {
         style = MaterialTheme.typography.displaySmall,
         color = MaterialTheme.colorScheme.onSurface
     )
+}
+
+/** 可以收起的分组标题：展开时右侧箭头朝上，收起时朝下；状态直接写在副标题上。 */
+@Composable
+private fun PreferenceCategoryHeaderExpandable(
+    title: String,
+    subtitle: String,
+    expanded: Boolean,
+    canToggle: Boolean,
+    onToggle: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (canToggle) Modifier.clickable(onClick = onToggle) else Modifier),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.displaySmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            if (subtitle.isNotBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        if (canToggle) {
+            Icon(
+                imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
 }
 
 @Composable

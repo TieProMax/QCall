@@ -287,15 +287,6 @@ fun DashboardScreen(
                     )
                 ) {
                     item {
-                        ScheduleStateCard(
-                            isTimerRunning = state.isTimerRunning,
-                            scheduleLabel = scheduleDisplay(context, state, is24Hour),
-                            scheduleSubtitle = scheduleSubtitle(state),
-                            runningLabel = runningScheduleLabel(state.timerEndsAtMillis)
-                        )
-                    }
-
-                    item {
                         CallerInputCard(
                             callerInputMode = state.callerInputMode,
                             onCallerInputModeChange = viewModel::onCallerInputModeChange,
@@ -516,71 +507,6 @@ fun DashboardScreen(
 }
 
 @Composable
-private fun ScheduleStateCard(
-    isTimerRunning: Boolean,
-    scheduleLabel: String,
-    scheduleSubtitle: String,
-    runningLabel: String
-) {
-    AnimatedContent(
-        targetState = isTimerRunning,
-        transitionSpec = {
-            fadeIn(animationSpec = expressiveSpring()) togetherWith fadeOut(animationSpec = expressiveSpring())
-        },
-        label = "scheduleState"
-    ) { running ->
-        Surface(
-            shape = ExpressiveCardShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            tonalElevation = 2.dp
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                AnimatedIcon(
-                    imageVector = if (running) Icons.Rounded.PhoneInTalk else Icons.Outlined.AccessTime,
-                    contentDescription = null,
-                    shape = CircleShape,
-                    backgroundColor = if (running) {
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-                    } else {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    },
-                    tint = if (running) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSecondaryContainer
-                    },
-                    isRinging = running,
-                    isActive = running
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = if (running) stringResource(R.string.schedule_state_running) else stringResource(R.string.schedule_state_ready),
-                        style = MaterialTheme.typography.displaySmall,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = if (running) runningLabel else scheduleLabel,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = scheduleSubtitle,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun BottomActionBar(
     enabled: Boolean,
     looksEnabled: Boolean,
@@ -606,10 +532,9 @@ private fun BottomActionBar(
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .padding(bottom = extraBottomPadding)
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Surface(
             modifier = Modifier
-                .weight(2f)
+                .fillMaxWidth()
                 .height(64.dp)
                 .bounceClick(enabled = enabled, onClick = onClick),
             color = containerColor.copy(alpha = if (looksEnabled) 0.96f else 0.6f),
@@ -620,9 +545,9 @@ private fun BottomActionBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 10.dp),
+                    .padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 AnimatedIcon(
                     imageVector = Icons.Rounded.Phone,
@@ -633,36 +558,35 @@ private fun BottomActionBar(
                     isRinging = isRinging,
                     isActive = isRinging
                 )
-                AnimatedContent(
-                    targetState = label,
-                    transitionSpec = {
-                        fadeIn(animationSpec = expressiveSpring()) togetherWith fadeOut(animationSpec = expressiveSpring())
-                    },
-                    label = "actionLabel"
-                ) { text ->
+                Column(modifier = Modifier.weight(1f)) {
+                    AnimatedContent(
+                        targetState = label,
+                        transitionSpec = {
+                            fadeIn(animationSpec = expressiveSpring()) togetherWith fadeOut(animationSpec = expressiveSpring())
+                        },
+                        label = "actionLabel"
+                    ) { text ->
+                        Text(
+                            text = text,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = contentColor,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                        )
+                    }
+                    // 原本这块时间是右侧一个"看着像按钮、点了没反应"的方块，现在并进按钮，
+                    // 响铃时那串倒计时也不会丢。
                     Text(
-                        text = text,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = contentColor,
+                        text = countdownLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = contentColor.copy(alpha = 0.78f),
                         maxLines = 1,
                         softWrap = false,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                 }
             }
-        }
-        Surface(
-            modifier = Modifier.weight(1f).height(64.dp),
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Text(countdownLabel, style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary,
-                    maxLines = 1, softWrap = false,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            }
-        }
         }
     }
 }
@@ -1182,15 +1106,6 @@ private fun formatExactTime(hour: Int, minute: Int, is24Hour: Boolean): String {
         DateTimeFormatter.ofPattern(pattern, locale)
     }
     val time = java.time.LocalTime.of(hour, minute)
-    return time.format(formatter)
-}
-
-private fun runningScheduleLabel(triggerAtMillis: Long): String {
-    if (triggerAtMillis <= 0L) return ""
-    val time = Instant.ofEpochMilli(triggerAtMillis)
-        .atZone(ZoneId.systemDefault())
-    val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
-        .withLocale(Locale.getDefault())
     return time.format(formatter)
 }
 
