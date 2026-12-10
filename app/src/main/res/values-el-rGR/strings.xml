@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">Δέκτης MMS: %1$s</string>
     <string name="sms_diag_respond">Καταχώρηση γρήγορης απάντησης: %1$s</string>
     <string name="sms_diag_role">Υπηρεσία ρόλου: %1$s</string>
+    <string name="cd_remove_contact">Κατάργηση επαφής</string>
+    <string name="contact_remove_title">Κατάργηση αυτής της επαφής;</string>
+    <string name="contact_remove_body">Το %1$s θα αφαιρεθεί μόνο από τη γρήγορη λίστα QCall. Οι επαφές του τηλεφώνου σας παραμένουν ανέγγιχτες.</string>
+    <string name="sms_action_more">Περισσότερες επιλογές</string>
+    <string name="sms_delete_thread_title">Διαγραφή αυτής της συνομιλίας;</string>
+    <string name="sms_delete_thread_body">Όλα τα μηνύματα %1$d σε αυτό θα αφαιρεθούν από το QCall.</string>
+    <string name="sms_delete_thread_body_system">Θα διαγραφούν επίσης από την εφαρμογή Μηνύματα συστήματος.</string>
+    <string name="sms_delete_thread_action">Διαγραφή συνομιλίας</string>
 </resources>

@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">Получатель MMS: %1$s</string>
     <string name="sms_diag_respond">Быстрый ввод ответа: %1$s</string>
     <string name="sms_diag_role">Ролевой сервис: %1$s</string>
+    <string name="cd_remove_contact">Удалить контакт</string>
+    <string name="contact_remove_title">Удалить этот контакт?</string>
+    <string name="contact_remove_body">%1$s будет удален только из быстрого списка QCall. Контакты вашего телефона остаются нетронутыми.</string>
+    <string name="sms_action_more">Больше возможностей</string>
+    <string name="sms_delete_thread_title">Удалить этот разговор?</string>
+    <string name="sms_delete_thread_body">Все сообщения %1$d в нем будут удалены из QCall.</string>
+    <string name="sms_delete_thread_body_system">Они также будут удалены из системного приложения «Сообщения».</string>
+    <string name="sms_delete_thread_action">Удалить разговор</string>
 </resources>

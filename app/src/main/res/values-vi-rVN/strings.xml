@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">Người nhận MMS: %1$s</string>
     <string name="sms_diag_respond">Mục trả lời nhanh: %1$s</string>
     <string name="sms_diag_role">Dịch vụ vai trò: %1$s</string>
+    <string name="cd_remove_contact">Xóa liên hệ</string>
+    <string name="contact_remove_title">Xóa địa chỉ liên hệ này?</string>
+    <string name="contact_remove_body">%1$s sẽ chỉ bị xóa khỏi danh sách nhanh QCall. Danh bạ điện thoại của bạn không bị ảnh hưởng.</string>
+    <string name="sms_action_more">Nhiều lựa chọn hơn</string>
+    <string name="sms_delete_thread_title">Xóa cuộc trò chuyện này?</string>
+    <string name="sms_delete_thread_body">Tất cả (các) tin nhắn %1$d trong đó sẽ bị xóa khỏi QCall.</string>
+    <string name="sms_delete_thread_body_system">Chúng cũng sẽ bị xóa khỏi ứng dụng Tin nhắn hệ thống.</string>
+    <string name="sms_delete_thread_action">Xóa cuộc trò chuyện</string>
 </resources>

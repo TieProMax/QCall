@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">Receptor MMS: %1$s</string>
     <string name="sms_diag_respond">Entrada de resposta ràpida: %1$s</string>
     <string name="sms_diag_role">Servei de rol: %1$s</string>
+    <string name="cd_remove_contact">Elimina el contacte</string>
+    <string name="contact_remove_title">Vols suprimir aquest contacte?</string>
+    <string name="contact_remove_body">%1$s només s\'eliminarà de la llista ràpida de QCall. Els contactes del vostre telèfon no es toquen.</string>
+    <string name="sms_action_more">Més opcions</string>
+    <string name="sms_delete_thread_title">Vols suprimir aquesta conversa?</string>
+    <string name="sms_delete_thread_body">Tots els %1$d missatges que conté s\'eliminaran de QCall.</string>
+    <string name="sms_delete_thread_body_system">També se suprimiran de l\'aplicació Missatges del sistema.</string>
+    <string name="sms_delete_thread_action">Suprimeix la conversa</string>
 </resources>

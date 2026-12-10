@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">ММС пријемник: %1$s</string>
     <string name="sms_diag_respond">Унос брзог одговора: %1$s</string>
     <string name="sms_diag_role">Услуга улоге: %1$s</string>
+    <string name="cd_remove_contact">Уклоните контакт</string>
+    <string name="contact_remove_title">Желите ли да уклоните овај контакт?</string>
+    <string name="contact_remove_body">%1$s ће бити уклоњен само са QCall листе брзог приступа. Контакти на вашем телефону остају нетакнути.</string>
+    <string name="sms_action_more">Више опција</string>
+    <string name="sms_delete_thread_title">Желите ли да избришете ову конверзацију?</string>
+    <string name="sms_delete_thread_body">Све %1$d поруке у њему биће уклоњене из QCall-а.</string>
+    <string name="sms_delete_thread_body_system">Они ће такође бити избрисани из системске апликације Поруке.</string>
+    <string name="sms_delete_thread_action">Избришите конверзацију</string>
 </resources>

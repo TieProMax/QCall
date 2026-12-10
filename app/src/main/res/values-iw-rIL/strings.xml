@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">מקלט MMS: %1$s</string>
     <string name="sms_diag_respond">ערך תשובה מהירה: %1$s</string>
     <string name="sms_diag_role">שירות תפקידים: %1$s</string>
+    <string name="cd_remove_contact">הסר איש קשר</string>
+    <string name="contact_remove_title">להסיר איש קשר זה?</string>
+    <string name="contact_remove_body">%1$s יוסר מרשימת QCall המהירה בלבד. אנשי הקשר בטלפון שלך נשארים ללא נגיעה.</string>
+    <string name="sms_action_more">אפשרויות נוספות</string>
+    <string name="sms_delete_thread_title">למחוק את השיחה הזו?</string>
+    <string name="sms_delete_thread_body">כל ההודעות %1$d בו יוסרו מ-QCall.</string>
+    <string name="sms_delete_thread_body_system">הם גם יימחקו מאפליקציית הודעות המערכת.</string>
+    <string name="sms_delete_thread_action">מחק את השיחה</string>
 </resources>

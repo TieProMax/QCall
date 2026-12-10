@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">MMS-vevő: %1$s</string>
     <string name="sms_diag_respond">Gyors válasz bejegyzés: %1$s</string>
     <string name="sms_diag_role">Szerepkör szolgáltatás: %1$s</string>
+    <string name="cd_remove_contact">Kapcsolat eltávolítása</string>
+    <string name="contact_remove_title">Eltávolítja ezt a névjegyet?</string>
+    <string name="contact_remove_body">A %1$s csak a QCall gyorslistáról lesz távolítva. Telefonos névjegyei érintetlenek maradnak.</string>
+    <string name="sms_action_more">További lehetőségek</string>
+    <string name="sms_delete_thread_title">Törli ezt a beszélgetést?</string>
+    <string name="sms_delete_thread_body">A benne lévő összes %1$d üzenet(ek) eltávolításra kerülnek a QCallból.</string>
+    <string name="sms_delete_thread_body_system">A rendszer az Üzenetek alkalmazásból is törli őket.</string>
+    <string name="sms_delete_thread_action">Beszélgetés törlése</string>
 </resources>

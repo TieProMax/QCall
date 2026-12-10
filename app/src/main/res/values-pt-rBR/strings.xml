@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">Receptor MMS: %1$s</string>
     <string name="sms_diag_respond">Entrada de resposta rápida: %1$s</string>
     <string name="sms_diag_role">Serviço de função: %1$s</string>
+    <string name="cd_remove_contact">Remover contato</string>
+    <string name="contact_remove_title">Remover este contato?</string>
+    <string name="contact_remove_body">%1$s só será removido da lista rápida do QCall. Seus contatos telefônicos permanecem intactos.</string>
+    <string name="sms_action_more">Mais opções</string>
+    <string name="sms_delete_thread_title">Excluir esta conversa?</string>
+    <string name="sms_delete_thread_body">Todas as mensagens %1$d contidas nele serão removidas do QCall.</string>
+    <string name="sms_delete_thread_body_system">Eles também serão excluídos do aplicativo Mensagens do sistema.</string>
+    <string name="sms_delete_thread_action">Excluir conversa</string>
 </resources>

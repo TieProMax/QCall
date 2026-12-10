@@ -423,4 +423,12 @@
     <string name="sms_diag_mms">Penerima MMS: %1$s</string>
     <string name="sms_diag_respond">Entri balasan cepat: %1$s</string>
     <string name="sms_diag_role">Layanan peran: %1$s</string>
+    <string name="cd_remove_contact">Hapus kontak</string>
+    <string name="contact_remove_title">Hapus kontak ini?</string>
+    <string name="contact_remove_body">%1$s hanya akan dihapus dari daftar cepat QCall. Kontak telepon Anda tetap tidak tersentuh.</string>
+    <string name="sms_action_more">Opsi lainnya</string>
+    <string name="sms_delete_thread_title">Hapus percakapan ini?</string>
+    <string name="sms_delete_thread_body">Semua pesan %1$d di dalamnya akan dihapus dari QCall.</string>
+    <string name="sms_delete_thread_body_system">Mereka juga akan dihapus dari aplikasi Pesan sistem.</string>
+    <string name="sms_delete_thread_action">Hapus percakapan</string>
 </resources>

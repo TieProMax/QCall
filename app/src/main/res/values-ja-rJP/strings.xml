@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">MMS 受信者: %1$s</string>
     <string name="sms_diag_respond">クイック返信エントリ: %1$s</string>
     <string name="sms_diag_role">役割サービス: %1$s</string>
+    <string name="cd_remove_contact">連絡先を削除する</string>
+    <string name="contact_remove_title">この連絡先を削除しますか?</string>
+    <string name="contact_remove_body">%1$s は QCall クイック リストからのみ削除されます。携帯電話の連絡先はそのまま残ります。</string>
+    <string name="sms_action_more">その他のオプション</string>
+    <string name="sms_delete_thread_title">この会話を削除しますか?</string>
+    <string name="sms_delete_thread_body">その中のすべての %1$d メッセージは QCall から削除されます。</string>
+    <string name="sms_delete_thread_body_system">システムのメッセージ アプリからも削除されます。</string>
+    <string name="sms_delete_thread_action">会話を削除する</string>
 </resources>

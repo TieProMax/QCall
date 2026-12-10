@@ -54,6 +54,7 @@ import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
@@ -64,6 +65,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -368,10 +370,15 @@ fun CallerInputCard(
     onPickContact: () -> Unit,
     onSelectContact: (CallContact) -> Unit,
     onTogglePinned: (CallContact) -> Unit,
+    onRemoveContact: (CallContact) -> Unit,
     isPrivateNumber: Boolean,
     onPrivateNumberChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // 删除前的二次确认。删的是 QCall 里这一格快捷方式，不是手机通讯录里的人，
+    // 这件事必须在对话框里讲明白，否则用户会以为联系人被真删了。
+    var pendingRemoval by remember { mutableStateOf<CallContact?>(null) }
+
     SectionCard(
         title = stringResource(R.string.caller_details_title),
         modifier = modifier,
@@ -460,9 +467,37 @@ fun CallerInputCard(
                     recentContacts = recentLimited,
                     onSelect = onSelectContact,
                     onTogglePinned = onTogglePinned,
+                    onRequestRemove = { pendingRemoval = it },
                     modifier = Modifier.animateContentSize(animationSpec = expressiveSpring())
                 )
             }
+        }
+
+        pendingRemoval?.let { target ->
+            AlertDialog(
+                onDismissRequest = { pendingRemoval = null },
+                title = { Text(stringResource(R.string.contact_remove_title)) },
+                text = {
+                    Text(
+                        stringResource(R.string.contact_remove_body, target.displayName)
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            onRemoveContact(target)
+                            pendingRemoval = null
+                        }
+                    ) {
+                        Text(stringResource(R.string.action_remove))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { pendingRemoval = null }) {
+                        Text(stringResource(R.string.action_cancel))
+                    }
+                }
+            )
         }
     }
 }
@@ -475,6 +510,7 @@ private fun ContactSelectionGrid(
     recentContacts: List<CallContact>,
     onSelect: (CallContact) -> Unit,
     onTogglePinned: (CallContact) -> Unit,
+    onRequestRemove: (CallContact) -> Unit,
     modifier: Modifier = Modifier
 ) {
     if (selectedContact == null && pinnedContacts.isEmpty() && recentContacts.isEmpty()) {
@@ -510,7 +546,8 @@ private fun ContactSelectionGrid(
                         isPinned = pinnedContacts.any { sameContact(it, contact) },
                         modifier = Modifier.weight(1f),
                         onSelect = onSelect,
-                        onTogglePinned = onTogglePinned
+                        onTogglePinned = onTogglePinned,
+                        onRequestRemove = onRequestRemove
                     )
                 }
                 repeat(columns - rowContacts.size) {
@@ -528,7 +565,8 @@ private fun ContactChip(
     isPinned: Boolean,
     modifier: Modifier = Modifier,
     onSelect: (CallContact) -> Unit,
-    onTogglePinned: (CallContact) -> Unit
+    onTogglePinned: (CallContact) -> Unit,
+    onRequestRemove: (CallContact) -> Unit
 ) {
     val containerColor by animateColorAsState(
         targetValue = if (isSelected) {
@@ -568,25 +606,40 @@ private fun ContactChip(
                 .fillMaxSize()
                 .padding(horizontal = 8.dp, vertical = 8.dp)
         ) {
-            IconButton(
-                onClick = { onTogglePinned(contact) },
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .size(22.dp)
+            Row(
+                modifier = Modifier.align(Alignment.TopEnd),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                androidx.compose.material3.Icon(
-                    imageVector = if (isPinned) {
-                        Icons.Outlined.Star
-                    } else {
-                        Icons.Outlined.StarBorder
-                    },
-                    contentDescription = null,
-                    tint = if (isPinned) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                )
+                // 移除这一格快捷联系人（不动手机通讯录）。放在星标左边，星标位置保持原样。
+                IconButton(
+                    onClick = { onRequestRemove(contact) },
+                    modifier = Modifier.size(22.dp)
+                ) {
+                    androidx.compose.material3.Icon(
+                        imageVector = Icons.Outlined.Close,
+                        contentDescription = stringResource(R.string.cd_remove_contact),
+                        modifier = Modifier.size(16.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                IconButton(
+                    onClick = { onTogglePinned(contact) },
+                    modifier = Modifier.size(22.dp)
+                ) {
+                    androidx.compose.material3.Icon(
+                        imageVector = if (isPinned) {
+                            Icons.Outlined.Star
+                        } else {
+                            Icons.Outlined.StarBorder
+                        },
+                        contentDescription = null,
+                        tint = if (isPinned) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
             }
 
             BoxWithConstraints(

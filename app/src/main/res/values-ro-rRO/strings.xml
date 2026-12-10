@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">Receptor MMS: %1$s</string>
     <string name="sms_diag_respond">Intrare de răspuns rapid: %1$s</string>
     <string name="sms_diag_role">Serviciu rol: %1$s</string>
+    <string name="cd_remove_contact">Eliminați contactul</string>
+    <string name="contact_remove_title">Eliminați această persoană de contact?</string>
+    <string name="contact_remove_body">%1$s va fi eliminat numai din lista rapidă QCall. Contactele de pe telefon rămân neatinse.</string>
+    <string name="sms_action_more">Mai multe opțiuni</string>
+    <string name="sms_delete_thread_title">Ștergeți această conversație?</string>
+    <string name="sms_delete_thread_body">Toate mesajele %1$d din el vor fi eliminate din QCall.</string>
+    <string name="sms_delete_thread_body_system">Ele vor fi, de asemenea, șterse din aplicația Mesaje de sistem.</string>
+    <string name="sms_delete_thread_action">Șterge conversația</string>
 </resources>

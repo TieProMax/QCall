@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">MMS-ontvanger: %1$s</string>
     <string name="sms_diag_respond">Snelle antwoordinvoer: %1$s</string>
     <string name="sms_diag_role">Rolservice: %1$s</string>
+    <string name="cd_remove_contact">Contactpersoon verwijderen</string>
+    <string name="contact_remove_title">Dit contact verwijderen?</string>
+    <string name="contact_remove_body">%1$s wordt alleen verwijderd uit de QCall-snellijst. Uw telefooncontacten blijven onaangeroerd.</string>
+    <string name="sms_action_more">Meer opties</string>
+    <string name="sms_delete_thread_title">Dit gesprek verwijderen?</string>
+    <string name="sms_delete_thread_body">Alle %1$d berichten daarin zullen uit QCall worden verwijderd.</string>
+    <string name="sms_delete_thread_body_system">Ze worden ook verwijderd uit de systeemberichten-app.</string>
+    <string name="sms_delete_thread_action">Gesprek verwijderen</string>
 </resources>

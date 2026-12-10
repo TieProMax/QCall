@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">MMS-vastaanotin: %1$s</string>
     <string name="sms_diag_respond">Pikavastaussyöttö: %1$s</string>
     <string name="sms_diag_role">Roolipalvelu: %1$s</string>
+    <string name="cd_remove_contact">Poista yhteystieto</string>
+    <string name="contact_remove_title">Poistetaanko tämä yhteystieto?</string>
+    <string name="contact_remove_body">%1$s poistetaan vain QCall-pikaluettelosta. Puhelimesi yhteystiedot pysyvät koskemattomina.</string>
+    <string name="sms_action_more">Lisää vaihtoehtoja</string>
+    <string name="sms_delete_thread_title">Poistetaanko tämä keskustelu?</string>
+    <string name="sms_delete_thread_body">Kaikki sen %1$d viestit poistetaan QCallista.</string>
+    <string name="sms_delete_thread_body_system">Ne poistetaan myös järjestelmän Viestit-sovelluksesta.</string>
+    <string name="sms_delete_thread_action">Poista keskustelu</string>
 </resources>

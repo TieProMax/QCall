@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">MMS қабылдағышы: %1$s</string>
     <string name="sms_diag_respond">Жылдам жауап жазбасы: %1$s</string>
     <string name="sms_diag_role">Рөл қызметі: %1$s</string>
+    <string name="cd_remove_contact">Контактіні жою</string>
+    <string name="contact_remove_title">Бұл контакт жойылсын ба?</string>
+    <string name="contact_remove_body">%1$s тек QCall жылдам тізімінен жойылады. Телефон контактілеріңіз қозғалмайды.</string>
+    <string name="sms_action_more">Қосымша опциялар</string>
+    <string name="sms_delete_thread_title">Осы әңгімені жою қажет пе?</string>
+    <string name="sms_delete_thread_body">Ондағы барлық %1$d хабарлама(лар) QCall қызметінен жойылады.</string>
+    <string name="sms_delete_thread_body_system">Олар жүйелік хабарлар қолданбасынан да жойылады.</string>
+    <string name="sms_delete_thread_action">Әңгімені жою</string>
 </resources>

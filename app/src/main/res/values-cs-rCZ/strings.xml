@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">Přijímač MMS: %1$s</string>
     <string name="sms_diag_respond">Rychlé zadání odpovědi: %1$s</string>
     <string name="sms_diag_role">Služba role: %1$s</string>
+    <string name="cd_remove_contact">Odstraňte kontakt</string>
+    <string name="contact_remove_title">Odebrat tento kontakt?</string>
+    <string name="contact_remove_body">%1$s bude odstraněno pouze z rychlého seznamu QCall. Kontakty v telefonu zůstanou nedotčeny.</string>
+    <string name="sms_action_more">Více možností</string>
+    <string name="sms_delete_thread_title">Smazat tuto konverzaci?</string>
+    <string name="sms_delete_thread_body">Všechny %1$d zprávy v něm budou odstraněny z QCall.</string>
+    <string name="sms_delete_thread_body_system">Budou také odstraněny ze systémové aplikace Zprávy.</string>
+    <string name="sms_delete_thread_action">Smazat konverzaci</string>
 </resources>

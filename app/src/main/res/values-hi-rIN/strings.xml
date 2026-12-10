@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">एमएमएस रिसीवर: %1$s</string>
     <string name="sms_diag_respond">त्वरित उत्तर प्रविष्टि: %1$s</string>
     <string name="sms_diag_role">भूमिका सेवा: %1$s</string>
+    <string name="cd_remove_contact">नाम हटाना</string>
+    <string name="contact_remove_title">यह संपर्क हटाएं?</string>
+    <string name="contact_remove_body">%1$s को केवल QCall त्वरित सूची से हटाया जाएगा। आपके फ़ोन संपर्क अछूते रहते हैं.</string>
+    <string name="sms_action_more">अधिक विकल्प</string>
+    <string name="sms_delete_thread_title">यह वार्तालाप हटाएँ?</string>
+    <string name="sms_delete_thread_body">इसमें मौजूद सभी %1$d संदेश QCall से हटा दिए जाएंगे।</string>
+    <string name="sms_delete_thread_body_system">उन्हें सिस्टम संदेश ऐप से भी हटा दिया जाएगा।</string>
+    <string name="sms_delete_thread_action">बातचीत मिटाएं</string>
 </resources>

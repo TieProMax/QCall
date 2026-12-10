@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">MMS alıcısı: %1$s</string>
     <string name="sms_diag_respond">Hızlı yanıt girişi: %1$s</string>
     <string name="sms_diag_role">Rol hizmeti: %1$s</string>
+    <string name="cd_remove_contact">Kişiyi kaldır</string>
+    <string name="contact_remove_title">Bu kişi kaldırılsın mı?</string>
+    <string name="contact_remove_body">%1$s yalnızca QCall hızlı listesinden kaldırılacaktır. Telefon kişilerinize dokunulmaz.</string>
+    <string name="sms_action_more">Daha fazla seçenek</string>
+    <string name="sms_delete_thread_title">Bu görüşme silinsin mi?</string>
+    <string name="sms_delete_thread_body">İçindeki tüm %1$d mesaj(lar) QCall\'dan kaldırılacaktır.</string>
+    <string name="sms_delete_thread_body_system">Ayrıca sistemin Mesajlar uygulamasından da silinecekler.</string>
+    <string name="sms_delete_thread_action">Görüşmeyi sil</string>
 </resources>

@@ -320,6 +320,7 @@ fun DashboardScreen(
                             },
                             onSelectContact = viewModel::selectContact,
                             onTogglePinned = viewModel::togglePinnedContact,
+                            onRemoveContact = viewModel::removeContact,
                             isPrivateNumber = state.isPrivateNumber,
                             onPrivateNumberChange = viewModel::onPrivateNumberChange
                         )

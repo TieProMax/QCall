@@ -425,4 +425,12 @@
     <string name="sms_diag_mms">彩信接收器：%1$s</string>
     <string name="sms_diag_respond">快速回复入口: %1$s</string>
     <string name="sms_diag_role">角色服务：%1$s</string>
+    <string name="cd_remove_contact">移除联系人</string>
+    <string name="contact_remove_title">移除这个联系人？</string>
+    <string name="contact_remove_body">%1$s 只会从 QCall 的快捷列表里移除，手机通讯录里的人不受影响。</string>
+    <string name="sms_action_more">更多操作</string>
+    <string name="sms_delete_thread_title">删除这个会话？</string>
+    <string name="sms_delete_thread_body">里面的 %1$d 条模拟短信会一起从 QCall 删除。</string>
+    <string name="sms_delete_thread_body_system">如果 QCall 现在是默认短信应用，系统「信息」里对应的几条也会一起删掉。</string>
+    <string name="sms_delete_thread_action">删除会话</string>
 </resources>

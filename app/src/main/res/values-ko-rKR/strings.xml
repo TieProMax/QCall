@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">MMS 수신기: %1$s</string>
     <string name="sms_diag_respond">빠른 답장 입력: %1$s</string>
     <string name="sms_diag_role">역할 서비스: %1$s</string>
+    <string name="cd_remove_contact">연락처 삭제</string>
+    <string name="contact_remove_title">이 연락처를 삭제하시겠습니까?</string>
+    <string name="contact_remove_body">%1$s은 QCall 빠른 목록에서만 제거됩니다. 휴대폰 연락처는 그대로 유지됩니다.</string>
+    <string name="sms_action_more">추가 옵션</string>
+    <string name="sms_delete_thread_title">이 대화를 삭제하시겠습니까?</string>
+    <string name="sms_delete_thread_body">그 안의 모든 %1$d 메시지가 QCall에서 제거됩니다.</string>
+    <string name="sms_delete_thread_body_system">시스템 메시지 앱에서도 삭제됩니다.</string>
+    <string name="sms_delete_thread_action">대화 삭제</string>
 </resources>

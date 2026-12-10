@@ -413,4 +413,12 @@
     <string name="sms_diag_mms">MMS प्राप्तकर्ता: %1$s</string>
     <string name="sms_diag_respond">द्रुत जवाफ प्रविष्टि: %1$s</string>
     <string name="sms_diag_role">भूमिका सेवा: %1$s</string>
+    <string name="cd_remove_contact">सम्पर्क हटाउनुहोस्</string>
+    <string name="contact_remove_title">यो सम्पर्क हटाउने हो?</string>
+    <string name="contact_remove_body">%1$s QCall द्रुत सूचीबाट मात्र हटाइनेछ। तपाईंको फोन सम्पर्कहरू अछुतो रहन्छन्।</string>
+    <string name="sms_action_more">थप विकल्पहरू</string>
+    <string name="sms_delete_thread_title">यो कुराकानी मेट्ने हो?</string>
+    <string name="sms_delete_thread_body">यसमा रहेका सबै %1$d सन्देश(हरू) QCall बाट हटाइनेछ।</string>
+    <string name="sms_delete_thread_body_system">तिनीहरू प्रणाली सन्देश एपबाट पनि मेटिने छन्।</string>
+    <string name="sms_delete_thread_action">कुराकानी मेटाउनुहोस्</string>
 </resources>

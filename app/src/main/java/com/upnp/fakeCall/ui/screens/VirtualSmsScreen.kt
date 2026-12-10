@@ -41,7 +41,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Contacts
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -121,6 +123,8 @@ fun VirtualSmsScreen(
     var composerOpen by remember { mutableStateOf(initialAddress.isNotBlank() || initialBody.isNotBlank()) }
     var composerAddress by remember { mutableStateOf(initialAddress) }
     var composerBody by remember { mutableStateOf(initialBody) }
+    /** 待确认删除的整个会话；null 表示没有对话框。 */
+    var deletingThread by remember { mutableStateOf<VirtualSmsThread?>(null) }
 
     val notificationLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -340,6 +344,30 @@ fun VirtualSmsScreen(
         ).show()
     }
 
+    /**
+     * 删除整个会话：QCall 里这个号码的所有消息一起清掉，写进过系统的也逐条删。
+     *
+     * 逐条删而不是按地址批量删，是因为系统短信库里同一个号码可能有用户的真实短信——
+     * 按 address 删会把真的也带走。这里只删"当初 insert 返回过 uri"的那些行。
+     */
+    fun applyDeleteThread(thread: VirtualSmsThread) {
+        val systemRows = thread.messages.filter { it.writtenToSystem && it.systemUri != null }
+        VirtualSmsRepository.deleteThread(thread.address)
+        pendingCount = VirtualSmsRepository.pending().size
+        if (openAddress == thread.address) openAddress = null
+
+        if (systemRows.isEmpty()) {
+            Toast.makeText(context, R.string.sms_deleted, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val removed = systemRows.count { VirtualSmsWriter.deleteFromSystem(context, it) }
+        Toast.makeText(
+            context,
+            if (removed == systemRows.size) R.string.sms_deleted else R.string.sms_system_untouched,
+            Toast.LENGTH_LONG
+        ).show()
+    }
+
     val selected = openAddress
     if (selected != null) {
         val selectedThread = threads.firstOrNull { it.address == selected }
@@ -428,7 +456,11 @@ fun VirtualSmsScreen(
                     item { EmptyState() }
                 } else {
                     items(threads, key = { it.address }) { thread ->
-                        ThreadRow(thread = thread, onClick = { openAddress = thread.address })
+                        ThreadRow(
+                            thread = thread,
+                            onClick = { openAddress = thread.address },
+                            onDelete = { deletingThread = thread }
+                        )
                     }
                 }
             }
@@ -460,6 +492,45 @@ fun VirtualSmsScreen(
             onConfirm = { address, body, incoming, writeSystem, contactName, timestamp ->
                 composerOpen = false
                 commit(address, body, incoming, writeSystem, contactName, timestamp)
+            }
+        )
+    }
+
+    deletingThread?.let { target ->
+        AlertDialog(
+            onDismissRequest = { deletingThread = null },
+            title = { Text(stringResource(R.string.sms_delete_thread_title)) },
+            text = {
+                Text(
+                    buildString {
+                        append(
+                            context.getString(
+                                R.string.sms_delete_thread_body,
+                                target.messages.size
+                            )
+                        )
+                        if (target.messages.any { it.writtenToSystem }) {
+                            append("\n\n")
+                            append(stringResource(R.string.sms_delete_thread_body_system))
+                        }
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val thread = target
+                        deletingThread = null
+                        applyDeleteThread(thread)
+                    }
+                ) {
+                    Text(stringResource(R.string.sms_delete_thread_action))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { deletingThread = null }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
             }
         )
     }
@@ -691,8 +762,9 @@ private fun EmptyState() {
 }
 
 @Composable
-private fun ThreadRow(thread: VirtualSmsThread, onClick: () -> Unit) {
+private fun ThreadRow(thread: VirtualSmsThread, onClick: () -> Unit, onDelete: () -> Unit) {
     val last = thread.last
+    var menuOpen by remember { mutableStateOf(false) }
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -701,7 +773,7 @@ private fun ThreadRow(thread: VirtualSmsThread, onClick: () -> Unit) {
             .clickable(onClick = onClick)
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(start = 14.dp, top = 14.dp, bottom = 14.dp, end = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Surface(
@@ -764,6 +836,39 @@ private fun ThreadRow(thread: VirtualSmsThread, onClick: () -> Unit) {
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    // 整个会话有了一个明确的出口：点这里 → 删除会话。藏进长按用户找不到，
+                    // 所以放在行尾，跟时间并排。
+                    Box {
+                        IconButton(
+                            onClick = { menuOpen = true },
+                            modifier = Modifier.size(32.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.MoreVert,
+                                contentDescription = stringResource(R.string.sms_action_more),
+                                modifier = Modifier.size(18.dp),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        DropdownMenu(
+                            expanded = menuOpen,
+                            onDismissRequest = { menuOpen = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.sms_delete_thread_action)) },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Delete,
+                                        contentDescription = null
+                                    )
+                                },
+                                onClick = {
+                                    menuOpen = false
+                                    onDelete()
+                                }
+                            )
+                        }
+                    }
                 }
                 Text(
                     text = last.body,

@@ -653,6 +653,41 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         _uiState.update { it.copy(pinnedContacts = updatedPinned, recentContacts = updatedRecent) }
     }
 
+    /**
+     * 把联系人从 QCall 的快捷列表里彻底移除（置顶 + 最近都清掉）。
+     *
+     * 只动 QCall 自己存的这几个联系人快照，手机通讯录一个字节都不碰——用户删的是
+     * "这一格快捷方式"，不是"这个人"。如果删的正好是当前选中的那个人，来电人信息
+     * 也跟着清空，避免出现"卡片没了但还拿他排来电"的鬼状态。
+     */
+    fun removeContact(contact: CallContact) {
+        val state = uiState.value
+        val updatedPinned = state.pinnedContacts.filterNot { sameContact(it, contact) }
+        val updatedRecent = state.recentContacts.filterNot { sameContact(it, contact) }
+        val wasSelected = state.selectedContact?.let { sameContact(it, contact) } == true
+        val newSelected = if (wasSelected) null else state.selectedContact
+
+        persistContactState(
+            selectedContact = newSelected,
+            pinned = updatedPinned,
+            recent = updatedRecent
+        )
+        _uiState.update {
+            it.copy(
+                selectedContact = newSelected,
+                pinnedContacts = updatedPinned,
+                recentContacts = updatedRecent,
+                callerName = if (wasSelected) "" else it.callerName,
+                callerNumber = if (wasSelected) "" else it.callerNumber,
+                statusMessage = if (wasSelected) {
+                    str(R.string.status_select_contact_scheduling)
+                } else {
+                    it.statusMessage
+                }
+            )
+        }
+    }
+
     fun onDelaySelected(delaySeconds: Int) {
         _uiState.update {
             it.copy(
