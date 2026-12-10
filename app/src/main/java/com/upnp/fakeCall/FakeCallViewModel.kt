@@ -1344,6 +1344,15 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
      * 用户可能刚在系统里启用了通话账户或关了电池优化，界面上的状态必须跟着变，
      * 不能停在上一次进入页面时的旧值。
      */
+    /**
+     * 切换来电显示方式。必须同步更新 UiState：引导页、设置页切完都是回到同一个界面的另一屏，
+     * 不会触发 Activity 的 ON_RESUME，光写 prefs 的话主界面还按旧模式判断。
+     */
+    fun applyCallUiMode(mode: CallUIMode) {
+        CallUIModeSettings.save(getApplication(), mode)
+        _uiState.update { it.copy(callUiMode = mode) }
+    }
+
     fun refreshSystemState() {
         val mode = CallUIModeSettings.load(getApplication())
         _uiState.update { it.copy(callUiMode = mode) }

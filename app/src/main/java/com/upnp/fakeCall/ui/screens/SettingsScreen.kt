@@ -1173,7 +1173,7 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_call_mode_system),
                         description = stringResource(R.string.settings_call_mode_system_desc),
                         onClick = {
-                            CallUIModeSettings.save(context, CallUIMode.SYSTEM)
+                            viewModel.applyCallUiMode(CallUIMode.SYSTEM)
                             callMode = CallUIMode.SYSTEM
                             showCallModeDialog = false
                         }
@@ -1183,7 +1183,7 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_call_mode_in_app),
                         description = stringResource(R.string.settings_call_mode_in_app_desc),
                         onClick = {
-                            CallUIModeSettings.save(context, CallUIMode.IN_APP)
+                            viewModel.applyCallUiMode(CallUIMode.IN_APP)
                             callMode = CallUIMode.IN_APP
                             showCallModeDialog = false
                         }

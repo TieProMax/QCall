@@ -270,7 +270,7 @@ fun OnboardingScreen(
                             description = stringResource(R.string.settings_call_mode_system_desc),
                             onClick = {
                                 haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                                CallUIModeSettings.save(context, CallUIMode.SYSTEM)
+                                viewModel.applyCallUiMode(CallUIMode.SYSTEM)
                                 callMode = CallUIMode.SYSTEM
                             }
                         )
@@ -280,7 +280,7 @@ fun OnboardingScreen(
                             description = stringResource(R.string.settings_call_mode_in_app_desc),
                             onClick = {
                                 haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                                CallUIModeSettings.save(context, CallUIMode.IN_APP)
+                                viewModel.applyCallUiMode(CallUIMode.IN_APP)
                                 callMode = CallUIMode.IN_APP
                             }
                         )
