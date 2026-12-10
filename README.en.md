@@ -13,7 +13,7 @@
 
 QCall lets you schedule simulated incoming calls, customize caller details and play prerecorded audio when you answer. It uses Android's Telecom Framework to display calls through the system Phone app rather than drawing a mock call screen. No real telephone call is placed.
 
-Since v2.20 there are **two ways to present a call**, selectable under Settings → Provider → Call screen:
+Since v2.20 there are **two ways to present a call**. Pick one in the first-run guide, and change it later under Settings → Provider → Call screen:
 
 - **System phone app** (default): registers a Telecom calling account, so answering, declining and the call log behave exactly like a real call.
 - **In-app full screen**: QCall draws its own full-screen call screen (blurred wallpaper, dimmed, large white text) without registering a calling account, so it also works on devices that refuse to enable one. Sizes, font scale and dark mode adapt to the current phone.
@@ -66,6 +66,7 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
 - **UI simplification** (v2.19): removed the status card that duplicated the time card, merged the countdown into the primary button, dropped the duplicated write-to-system switch, and collapsed the calling-service group in Settings (auto-expanded while the provider is disabled or permissions are missing).
 - **In-app full-screen call** (v2.20): new `InAppCallService` and `InAppCallActivity` handle ringing, vibration, ring timeout, answer audio and a full-screen notification without a Telecom account. Every trigger now goes through `CallTriggerRouter`, which picks the path from the saved preference. The screen copies no vendor UI; it follows the rules they all share (blurred wallpaper, dimmed, white text, large round buttons) with proportional layout, safe-area insets, system font scale and dark mode.
 - **Call screen buttons and lock-screen fixes** (v2.21): the three in-call buttons now share the row by weight and their diameter is capped by the available slot, so the hang-up button is larger instead of being squeezed into a sliver; answering always stops the ringtone and releases every ringtone instance, so a duplicate start can no longer restart ringing; the call screen no longer dismisses the keyguard on its own and only unlocks after the user answers.
+- **Call mode on the setup screen** (v2.22): the first-run guide now asks for the call display mode. Choosing the in-app screen drops the calling-account requirement and hides the related ADB help; the primary action on the dashboard is no longer disabled when the account is off; battery-optimization and exact-alarm status are re-read every time the app returns to the foreground, so the warning disappears once the system setting is changed.
 
 **Note on the in-app mode:** Android 14 and later block full-screen notifications for ordinary apps by default. After switching modes, Settings shows an "Allow full-screen notifications" entry; without it the call arrives as a heads-up banner instead of covering the lock screen. This mode also leaves no entry in the system call log.
 

@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,10 +37,13 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.rounded.RadioButtonChecked
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,7 +58,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.upnp.fakeCall.CallUIMode
+import com.upnp.fakeCall.CallUIModeSettings
 import com.upnp.fakeCall.FakeCallViewModel
 import com.upnp.fakeCall.BatterySetupNavigator
 import com.upnp.fakeCall.RomFamily
@@ -81,9 +90,34 @@ fun OnboardingScreen(
     val permissionsReady = state.hasRequiredPermissions
     val callingAccountReady = state.isProviderEnabled
     val exactAlarmsReady = viewModel.canScheduleExactAlarms()
-    val batteryOptimizationReady = BatterySetupNavigator.isBatteryOptimizationDisabled(context)
     val romFamily = BatterySetupNavigator.detectRomFamily()
-    val canFinish = permissionsReady && callingAccountReady
+
+    // 这两项只能在系统设置里改，用户点进设置关完再回来，界面必须重新读一遍；
+    // 以前是每次组合只算一次，所以"关掉电池优化"回来三角还挂着。
+    var batteryOptimizationReady by remember {
+        mutableStateOf(BatterySetupNavigator.isBatteryOptimizationDisabled(context))
+    }
+    var exactAlarmsGranted by remember { mutableStateOf(exactAlarmsReady) }
+    var callMode by remember { mutableStateOf(CallUIModeSettings.load(context)) }
+    var fullScreenIntentAllowed by remember { mutableStateOf(CallUIModeSettings.canUseFullScreenIntent(context)) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                batteryOptimizationReady = BatterySetupNavigator.isBatteryOptimizationDisabled(context)
+                exactAlarmsGranted = viewModel.canScheduleExactAlarms()
+                callMode = CallUIModeSettings.load(context)
+                fullScreenIntentAllowed = CallUIModeSettings.canUseFullScreenIntent(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val inAppMode = callMode == CallUIMode.IN_APP
+    // 系统界面模式要求启用通话账户；应用内界面不注册账户，所以不要求那一步。
+    val canFinish = permissionsReady && (inAppMode || callingAccountReady)
     var showSimProviderDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var simProviderOptions by remember { mutableStateOf<List<SimProviderOption>>(emptyList()) }
@@ -145,67 +179,151 @@ fun OnboardingScreen(
                 }
             }
 
-            item {
-                Surface(
-                    onClick = { showLanguageDialog = true },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = ExpressiveCardShape,
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        AnimatedIcon(
-                            imageVector = Icons.Outlined.Language,
-                            contentDescription = null,
-                            shape = androidx.compose.foundation.shape.CircleShape,
-                            backgroundColor = MaterialTheme.colorScheme.primaryContainer,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.onboarding_language_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = currentLanguageLabel(),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        androidx.compose.material3.Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-
+            item {
+                Surface(
+                    onClick = { showLanguageDialog = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = ExpressiveCardShape,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        AnimatedIcon(
+                            imageVector = Icons.Outlined.Language,
+                            contentDescription = null,
+                            shape = androidx.compose.foundation.shape.CircleShape,
+                            backgroundColor = MaterialTheme.colorScheme.primaryContainer,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.onboarding_language_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = currentLanguageLabel(),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        androidx.compose.material3.Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
             item {
                 FeatureCard()
             }
 
+            // 先选"来电怎么弹"，再要求对应的那一步。选了应用内界面就不该再逼用户去启用通话账户——
+            // 系统不给启用账户（例如鸿蒙的安卓容器）的机器上，那条路本来就走不通。
             item {
-                PermissionCard(
-                    title = stringResource(R.string.permission_phone_title),
-                    subtitle = stringResource(R.string.permission_phone_subtitle),
-                    icon = Icons.Outlined.Phone,
-                    isReady = callingAccountReady,
-                    actionLabel = stringResource(R.string.permission_phone_action),
-                    onAction = {
-                        haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
-                            showAndroid6Dialog(context)
-                        } else {
-                            val intent = viewModel.openCallingAccountsIntent()
-                            runCatching { context.startActivity(intent) }
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    shape = ExpressiveCardShape,
+                    tonalElevation = 2.dp
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            AnimatedIcon(
+                                imageVector = Icons.Outlined.Phone,
+                                contentDescription = null,
+                                shape = androidx.compose.foundation.shape.CircleShape,
+                                backgroundColor = MaterialTheme.colorScheme.surfaceContainer,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.settings_call_mode_title),
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(
+                                    text = if (inAppMode) {
+                                        stringResource(R.string.settings_call_mode_in_app)
+                                    } else {
+                                        stringResource(R.string.settings_call_mode_system)
+                                    },
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
+                        OnboardingCallModeOption(
+                            selected = !inAppMode,
+                            title = stringResource(R.string.settings_call_mode_system),
+                            description = stringResource(R.string.settings_call_mode_system_desc),
+                            onClick = {
+                                haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                CallUIModeSettings.save(context, CallUIMode.SYSTEM)
+                                callMode = CallUIMode.SYSTEM
+                            }
+                        )
+                        OnboardingCallModeOption(
+                            selected = inAppMode,
+                            title = stringResource(R.string.settings_call_mode_in_app),
+                            description = stringResource(R.string.settings_call_mode_in_app_desc),
+                            onClick = {
+                                haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                CallUIModeSettings.save(context, CallUIMode.IN_APP)
+                                callMode = CallUIMode.IN_APP
+                            }
+                        )
                     }
-                )
+                }
+            }
+
+            // 应用内模式：安卓 14 起要单独允许"全屏通知"，否则锁屏只出横幅。
+            if (inAppMode && !fullScreenIntentAllowed) {
+                item {
+                    PermissionCard(
+                        title = stringResource(R.string.settings_call_mode_fullscreen_title),
+                        subtitle = stringResource(R.string.settings_call_mode_fullscreen_subtitle),
+                        icon = Icons.Outlined.Settings,
+                        isReady = false,
+                        actionLabel = stringResource(R.string.settings_call_mode_fullscreen_title),
+                        onAction = {
+                            haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                            openFullScreenIntentSettings(context)
+                        }
+                    )
+                }
+            }
+
+            if (!inAppMode) {
+                item {
+                    PermissionCard(
+                        title = stringResource(R.string.permission_phone_title),
+                        subtitle = stringResource(R.string.permission_phone_subtitle),
+                        icon = Icons.Outlined.Phone,
+                        isReady = callingAccountReady,
+                        actionLabel = stringResource(R.string.permission_phone_action),
+                        onAction = {
+                            haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+                                showAndroid6Dialog(context)
+                            } else {
+                                val intent = viewModel.openCallingAccountsIntent()
+                                runCatching { context.startActivity(intent) }
+                            }
+                        }
+                    )
+                }
             }
 
             item {
@@ -213,7 +331,7 @@ fun OnboardingScreen(
                     title = stringResource(R.string.permission_alarms_title),
                     subtitle = stringResource(R.string.permission_alarms_subtitle),
                     icon = Icons.Outlined.AccessTime,
-                    isReady = exactAlarmsReady,
+                    isReady = exactAlarmsGranted,
                     actionLabel = stringResource(R.string.permission_alarms_action),
                     onAction = {
                         haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
@@ -238,124 +356,127 @@ fun OnboardingScreen(
                 )
             }
 
-            item {
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    shape = ExpressiveCardShape,
-                    tonalElevation = 2.dp
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+            // ADB 帮助只对"系统通话账户"这条路有意义，应用内模式用不上，直接不显示，免得误导。
+            if (!inAppMode) {
+                item {
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = ExpressiveCardShape,
+                        tonalElevation = 2.dp
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(18.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            AnimatedIcon(
-                                imageVector = Icons.Outlined.AccountCircle,
-                                contentDescription = null,
-                                shape = androidx.compose.foundation.shape.CircleShape,
-                                backgroundColor = MaterialTheme.colorScheme.secondaryContainer,
-                                tint = MaterialTheme.colorScheme.onSecondaryContainer
-                            )
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.onboarding_calling_accounts_help_title),
-                                    style = MaterialTheme.typography.titleMedium
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                AnimatedIcon(
+                                    imageVector = Icons.Outlined.AccountCircle,
+                                    contentDescription = null,
+                                    shape = androidx.compose.foundation.shape.CircleShape,
+                                    backgroundColor = MaterialTheme.colorScheme.secondaryContainer,
+                                    tint = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(R.string.onboarding_calling_accounts_help_title),
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.onboarding_calling_accounts_help_subtitle),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                            Surface(
+                                color = MaterialTheme.colorScheme.surfaceContainer,
+                                shape = ExpressiveCardShape,
+                                tonalElevation = 1.dp
+                            ) {
                                 Text(
-                                    text = stringResource(R.string.onboarding_calling_accounts_help_subtitle),
+                                    text = callingAccountsAdbCommand,
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    fontFamily = FontFamily.Monospace,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(14.dp)
                                 )
                             }
-                        }
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainer,
-                            shape = ExpressiveCardShape,
-                            tonalElevation = 1.dp
-                        ) {
-                            Text(
-                                text = callingAccountsAdbCommand,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(14.dp)
+                            ExpressiveButton(
+                                label = shareLabel,
+                                onClick = {
+                                    haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                    shareCommand(context, callingAccountsAdbCommand, shareChooserTitle)
+                                },
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
-                        ExpressiveButton(
-                            label = shareLabel,
-                            onClick = {
-                                haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                                shareCommand(context, callingAccountsAdbCommand, shareChooserTitle)
-                            },
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
                     }
                 }
-            }
 
-            item {
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    shape = ExpressiveCardShape,
-                    tonalElevation = 2.dp
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                item {
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = ExpressiveCardShape,
+                        tonalElevation = 2.dp
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(18.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            AnimatedIcon(
-                                imageVector = Icons.Outlined.Settings,
-                                contentDescription = null,
-                                shape = androidx.compose.foundation.shape.CircleShape,
-                                backgroundColor = MaterialTheme.colorScheme.secondaryContainer,
-                                tint = MaterialTheme.colorScheme.onSecondaryContainer
-                            )
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.onboarding_adb_enable_title),
-                                    style = MaterialTheme.typography.titleMedium
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                AnimatedIcon(
+                                    imageVector = Icons.Outlined.Settings,
+                                    contentDescription = null,
+                                    shape = androidx.compose.foundation.shape.CircleShape,
+                                    backgroundColor = MaterialTheme.colorScheme.secondaryContainer,
+                                    tint = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(R.string.onboarding_adb_enable_title),
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.onboarding_adb_enable_subtitle),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                            Surface(
+                                color = MaterialTheme.colorScheme.surfaceContainer,
+                                shape = ExpressiveCardShape,
+                                tonalElevation = 1.dp
+                            ) {
                                 Text(
-                                    text = stringResource(R.string.onboarding_adb_enable_subtitle),
+                                    text = enableAccountAdbCommand,
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    fontFamily = FontFamily.Monospace,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(14.dp)
                                 )
                             }
-                        }
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainer,
-                            shape = ExpressiveCardShape,
-                            tonalElevation = 1.dp
-                        ) {
-                            Text(
-                                text = enableAccountAdbCommand,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(14.dp)
+                            ExpressiveButton(
+                                label = shareLabel,
+                                onClick = {
+                                    haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                    shareCommand(context, enableAccountAdbCommand, shareChooserTitle)
+                                },
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
-                        ExpressiveButton(
-                            label = shareLabel,
-                            onClick = {
-                                haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                                shareCommand(context, enableAccountAdbCommand, shareChooserTitle)
-                            },
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
                     }
                 }
             }
@@ -693,6 +814,74 @@ private fun resolveCallingAccountsAdbCommand(
         context.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
     }.getOrNull()
     return if (resolved != null) telecomUiCommand else legacyCommand
+}
+
+@Composable
+private fun OnboardingCallModeOption(
+    selected: Boolean,
+    title: String,
+    description: String,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+            .background(
+                if (selected) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainer
+                }
+            )
+            .clickable(onClick = onClick)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        androidx.compose.material3.Icon(
+            imageVector = if (selected) {
+                Icons.Rounded.RadioButtonChecked
+            } else {
+                Icons.Rounded.RadioButtonUnchecked
+            },
+            contentDescription = null,
+            tint = if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            }
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = description,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+private fun openFullScreenIntentSettings(context: Context) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        val direct = Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT).apply {
+            data = android.net.Uri.parse("package:${context.packageName}")
+        }
+        if (runCatching { context.startActivity(direct) }.isSuccess) return
+    }
+    runCatching {
+        context.startActivity(
+            Intent(
+                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.parse("package:${context.packageName}")
+            )
+        )
+    }
 }
 
 private fun shareCommand(context: Context, command: String, chooserTitle: String) {

@@ -86,6 +86,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.upnp.fakeCall.AnswerAudioMode
 import com.upnp.fakeCall.CustomPreset
 import com.upnp.fakeCall.CallerInputMode
+import com.upnp.fakeCall.CallUIMode
 import com.upnp.fakeCall.FakeCallUiState
 import com.upnp.fakeCall.FakeCallViewModel
 import com.upnp.fakeCall.R
@@ -144,7 +145,10 @@ fun DashboardScreen(
         label = "backgroundScale"
     )
 
-    val canTrigger = state.hasRequiredPermissions && state.isProviderEnabled
+    // 应用内界面不注册通话账户，所以"账户未启用"不该挡着用户打电话。
+    val inAppCallMode = state.callUiMode == CallUIMode.IN_APP
+    val accountReady = inAppCallMode || state.isProviderEnabled
+    val canTrigger = state.hasRequiredPermissions && accountReady
     val hasCallerNumber = state.isPrivateNumber || when (state.callerInputMode) {
         CallerInputMode.CONTACT -> state.selectedContact?.phoneNumber?.trim().isNullOrEmpty().not()
         CallerInputMode.MANUAL -> state.callerNumber.trim().isNotBlank()
@@ -240,7 +244,7 @@ fun DashboardScreen(
                     Column {
                         BottomActionBar(
                             enabled = canRunPrimaryAction ||
-                                    (Build.VERSION.SDK_INT < Build.VERSION_CODES.N && !state.isProviderEnabled),
+                                    (Build.VERSION.SDK_INT < Build.VERSION_CODES.N && !accountReady),
                             looksEnabled = canRunPrimaryAction,
                             label = actionLabel,
                             countdownLabel = if (state.isTimerRunning) {
@@ -264,7 +268,7 @@ fun DashboardScreen(
                                 if (canRunPrimaryAction) {
                                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                     viewModel.onTriggerOrCancelClicked()
-                                } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N && !state.isProviderEnabled) {
+                                } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N && !accountReady) {
                                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                     showAndroid6Dialog(context)
                                 }
@@ -460,7 +464,7 @@ fun DashboardScreen(
                     }
 
                     item {
-                        if (!state.hasRequiredPermissions || !state.isProviderEnabled) {
+                        if (!state.hasRequiredPermissions || !accountReady) {
                             Surface(
                                 tonalElevation = 1.dp,
                                 shape = RoundedCornerShape(32.dp),

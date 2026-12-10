@@ -83,6 +83,8 @@ enum class AnswerAudioMode {
 
 data class FakeCallUiState(
     val isOnboardingComplete: Boolean = false,
+    // 来电显示方式：应用内模式不需要启用通话账户，界面判断要不要提示"去启用"全看这个。
+    val callUiMode: CallUIMode = CallUIMode.SYSTEM,
     val providerName: String = "",
     val callerName: String = "",
     val callerNumber: String = "",
@@ -190,6 +192,7 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
     val ringTimeoutOptionsSeconds: List<Int> = listOf(0, 15, 30, 45, 60, 90, 120, 180)
 
     init {
+        _uiState.update { it.copy(callUiMode = CallUIModeSettings.load(application)) }
         viewModelScope.launch {
             while (isActive) {
                 syncRunningTimerState()
@@ -1334,6 +1337,17 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
 
     private fun ensurePhoneAccountRegistered() {
         telecomHelper.registerOrUpdatePhoneAccount(uiState.value.providerName)
+    }
+
+    /**
+     * 应用回到前台时调用（从系统设置、权限页返回也一样）。
+     * 用户可能刚在系统里启用了通话账户或关了电池优化，界面上的状态必须跟着变，
+     * 不能停在上一次进入页面时的旧值。
+     */
+    fun refreshSystemState() {
+        val mode = CallUIModeSettings.load(getApplication())
+        _uiState.update { it.copy(callUiMode = mode) }
+        refreshProviderStatus()
     }
 
     private fun refreshProviderStatus() {
