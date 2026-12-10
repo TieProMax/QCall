@@ -350,4 +350,53 @@
     <string name="onboarding_language_title">Choose your language</string>
     <string name="onboarding_language_subtitle">You can change this later in Settings.</string>
     <string name="settings_category_app">App</string>
+
+    <!-- Virtual SMS -->
+    <string name="sms_title">Fake messages</string>
+    <string name="sms_empty_title">No fake messages yet</string>
+    <string name="sms_empty_body">Tap + to write one. It stays inside QCall and can be mirrored into your system Messages app.</string>
+    <string name="sms_action_new">New fake message</string>
+    <string name="sms_new_title">New fake message</string>
+    <string name="sms_field_address">Number</string>
+    <string name="sms_field_body">Message</string>
+    <string name="sms_direction_incoming">Received</string>
+    <string name="sms_direction_outgoing">Sent</string>
+    <string name="sms_action_send">Send</string>
+    <string name="sms_action_save">Save</string>
+    <string name="sms_toggle_write_system">Also write into system Messages</string>
+    <string name="sms_toggle_write_system_hint">Needs QCall to be the default SMS app for a moment.</string>
+    <string name="sms_banner_active_title">QCall is the default SMS app</string>
+    <string name="sms_banner_active_body">Real texts still arrive, but as QCall notifications. Switch back when you are done so your usual Messages app takes over again.</string>
+    <string name="sms_banner_restore">Switch back</string>
+    <string name="sms_banner_pending">%1$d message(s) waiting to be written. Open QCall again after granting access.</string>
+    <string name="sms_synced_badge">In Messages</string>
+    <string name="sms_pending_badge">Waiting</string>
+    <string name="sms_saved_local_only">Saved in QCall only</string>
+    <string name="sms_written_ok">Written into system Messages</string>
+    <string name="sms_write_failed">Could not write into system Messages</string>
+    <string name="sms_written_count">%1$d message(s) written</string>
+    <string name="sms_role_request_hint">Allow QCall as the default SMS app, then come back.</string>
+    <string name="sms_role_unsupported">This device does not allow changing the default SMS app from inside an app.</string>
+    <string name="sms_detail_subtitle">Fake conversation</string>
+    <string name="sms_marker_suffix">[QCall fake message]</string>
+    <string name="sms_relay_channel_name">Real messages while QCall is default</string>
+    <string name="sms_relay_channel_desc">Forwards incoming real texts so nothing gets lost.</string>
+    <string name="sms_relay_subtext">Real message - QCall is the default SMS app</string>
+    <string name="sms_relay_action_restore">Switch back</string>
+    <string name="sms_unknown_sender">Unknown sender</string>
+    <string name="sms_mms_relay_hint">A multimedia message arrived. Switch back to your Messages app to open it.</string>
+    <string name="sms_compose_blocked_title">QCall does not send real texts</string>
+    <string name="sms_compose_blocked_body">This screen appears only because QCall is your default SMS app. Nothing was sent. You can turn this address into a fake message inside QCall, or switch back to your usual Messages app.</string>
+    <string name="sms_compose_action_create">Create a fake message</string>
+    <string name="sms_compose_action_restore">Switch back to Messages</string>
+    <string name="sms_compose_action_close">Close</string>
+    <string name="nav_mode_sms">Messages</string>
+
+    <string name="sms_notif_warning_title">Notifications are off</string>
+    <string name="sms_notif_warning_body">While QCall is the default SMS app, real texts only reach you through notifications. With notifications blocked you would miss them silently.</string>
+    <string name="sms_notif_warning_action">Open notification settings</string>
+
+    <string name="sms_banner_pending_retry">Try again</string>
+    <string name="sms_restore_prompt_title">Written into Messages</string>
+    <string name="sms_restore_prompt_body">Switch back to your usual Messages app now? It will take over real texts again.</string>
 </resources>

@@ -348,4 +348,53 @@
     <string name="onboarding_language_title">选择你的语言</string>
     <string name="onboarding_language_subtitle">之后可以在设置里随时更改。</string>
     <string name="settings_category_app">应用</string>
+
+    <!-- 虚拟短信 -->
+    <string name="sms_title">模拟短信</string>
+    <string name="sms_empty_title">还没有模拟短信</string>
+    <string name="sms_empty_body">点右下角 + 写一条。它只存在 QCall 里，也可以同时镜像到系统「信息」。</string>
+    <string name="sms_action_new">新建模拟短信</string>
+    <string name="sms_new_title">新建模拟短信</string>
+    <string name="sms_field_address">号码</string>
+    <string name="sms_field_body">短信内容</string>
+    <string name="sms_direction_incoming">收到</string>
+    <string name="sms_direction_outgoing">发出</string>
+    <string name="sms_action_send">发送</string>
+    <string name="sms_action_save">保存</string>
+    <string name="sms_toggle_write_system">同时写入系统「信息」</string>
+    <string name="sms_toggle_write_system_hint">需要 QCall 临时成为默认短信应用。</string>
+    <string name="sms_banner_active_title">QCall 现在是默认短信应用</string>
+    <string name="sms_banner_active_body">真实短信仍会到达，但会变成 QCall 的通知。用完之后请改回，让你的「信息」重新接管。</string>
+    <string name="sms_banner_restore">改回原应用</string>
+    <string name="sms_banner_pending">%1$d 条正在等待写入。授权后重新打开 QCall 会自动补写。</string>
+    <string name="sms_synced_badge">已在信息中</string>
+    <string name="sms_pending_badge">等待写入</string>
+    <string name="sms_saved_local_only">已保存在 QCall</string>
+    <string name="sms_written_ok">已写入系统「信息」</string>
+    <string name="sms_write_failed">写入系统「信息」失败</string>
+    <string name="sms_written_count">已补写 %1$d 条</string>
+    <string name="sms_role_request_hint">请在系统弹窗里允许 QCall 成为默认短信应用，然后返回。</string>
+    <string name="sms_role_unsupported">这台设备不支持在应用内切换默认短信应用。</string>
+    <string name="sms_detail_subtitle">模拟会话</string>
+    <string name="sms_marker_suffix">［QCall 模拟短信］</string>
+    <string name="sms_relay_channel_name">QCall 接管期间的真实短信</string>
+    <string name="sms_relay_channel_desc">转发真实短信通知，避免漏收。</string>
+    <string name="sms_relay_subtext">真实短信 · QCall 正接管短信</string>
+    <string name="sms_relay_action_restore">改回</string>
+    <string name="sms_unknown_sender">未知号码</string>
+    <string name="sms_mms_relay_hint">收到一条彩信。请改回原「信息」应用查看。</string>
+    <string name="sms_compose_blocked_title">QCall 不会发送真实短信</string>
+    <string name="sms_compose_blocked_body">你看到这个页面，是因为 QCall 当前是默认短信应用。这里什么都不会发出去。你可以把它变成 QCall 里的一条模拟短信，或者改回原来的「信息」应用。</string>
+    <string name="sms_compose_action_create">创建一条模拟短信</string>
+    <string name="sms_compose_action_restore">改回「信息」</string>
+    <string name="sms_compose_action_close">关闭</string>
+    <string name="nav_mode_sms">短信</string>
+
+    <string name="sms_notif_warning_title">通知权限未开启</string>
+    <string name="sms_notif_warning_body">QCall 接管短信期间，真实短信只会通过通知提醒你。通知被关掉，这些短信就会被静默错过。</string>
+    <string name="sms_notif_warning_action">打开通知设置</string>
+
+    <string name="sms_banner_pending_retry">重试</string>
+    <string name="sms_restore_prompt_title">已写入系统「信息」</string>
+    <string name="sms_restore_prompt_body">现在改回原来的「信息」吗？改回后它会重新接管真实短信。</string>
 </resources>

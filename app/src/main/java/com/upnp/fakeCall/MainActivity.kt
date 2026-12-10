@@ -25,9 +25,15 @@ class MainActivity : ComponentActivity() {
         )
         maybeShowAndroid6Dialog()
         val startInSettings = shouldOpenSettings(intent)
+        val startInSms = intent?.action == ACTION_OPEN_SMS
+        val smsAddress = intent?.getStringExtra(EXTRA_SMS_ADDRESS).orEmpty()
         setContent {
             FakecallTheme {
-                FakeCallApp(startInSettings = startInSettings)
+                FakeCallApp(
+                    startInSettings = startInSettings,
+                    startInSms = startInSms,
+                    initialSmsAddress = smsAddress
+                )
             }
         }
     }
@@ -45,6 +51,8 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val ACTION_OPEN_SETTINGS = "com.upnp.fakeCall.action.OPEN_SETTINGS"
+        const val ACTION_OPEN_SMS = "com.upnp.fakeCall.action.OPEN_SMS"
+        const val EXTRA_SMS_ADDRESS = "extra_sms_address"
         private const val ACTION_QS_TILE_PREFERENCES = "android.service.quicksettings.action.QS_TILE_PREFERENCES"
     }
 }

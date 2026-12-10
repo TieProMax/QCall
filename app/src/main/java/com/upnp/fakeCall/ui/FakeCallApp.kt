@@ -49,6 +49,7 @@ import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Phone
+import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.FilledTonalButton
@@ -81,10 +82,12 @@ import com.upnp.fakeCall.ui.screens.AlarmOverviewScreen
 import com.upnp.fakeCall.ui.screens.DashboardScreen
 import com.upnp.fakeCall.ui.screens.OnboardingScreen
 import com.upnp.fakeCall.ui.screens.SettingsScreen
+import com.upnp.fakeCall.ui.screens.VirtualSmsScreen
 
 private const val ROUTE_ONBOARDING = "onboarding"
 private const val ROUTE_DASHBOARD = "dashboard"
 private const val ROUTE_ALARM = "alarm"
+private const val ROUTE_SMS = "sms"
 private const val ROUTE_ALARM_CREATE = "alarm_create"
 private const val ROUTE_ALARM_EDIT = "alarm_edit/{alarmId}"
 private const val ROUTE_SETTINGS = "settings"
@@ -96,6 +99,7 @@ private fun modeRouteIndex(route: String?): Int? {
     return when (route) {
         ROUTE_DASHBOARD -> 0
         ROUTE_ALARM -> 1
+        ROUTE_SMS -> 2
         else -> null
     }
 }
@@ -123,7 +127,9 @@ private val RequiredPermissions: Array<String> = buildList {
 @Composable
 fun FakeCallApp(
     viewModel: FakeCallViewModel = viewModel(),
-    startInSettings: Boolean = false
+    startInSettings: Boolean = false,
+    startInSms: Boolean = false,
+    initialSmsAddress: String = ""
 ) {
     val navController = rememberNavController()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -163,6 +169,7 @@ fun FakeCallApp(
                 navController = navController,
                 startDestination = when {
                     startInSettings && state.isOnboardingComplete -> ROUTE_SETTINGS
+                    startInSms && state.isOnboardingComplete -> ROUTE_SMS
                     state.isOnboardingComplete -> ROUTE_DASHBOARD
                     else -> ROUTE_ONBOARDING
                 },
@@ -273,6 +280,17 @@ fun FakeCallApp(
                     )
                 }
 
+                composable(route = ROUTE_SMS) {
+                    VirtualSmsScreen(
+                        onBack = {
+                            if (!navController.popBackStack()) {
+                                navController.navigate(ROUTE_DASHBOARD) { launchSingleTop = true }
+                            }
+                        },
+                        initialAddress = initialSmsAddress
+                    )
+                }
+
                 composable(route = ROUTE_ALARM_CREATE) {
                     AlarmCreateScreen(
                         viewModel = viewModel,
@@ -322,7 +340,9 @@ fun FakeCallApp(
                 }
             }
 
-            val showModeBar = currentRoute == ROUTE_DASHBOARD || currentRoute == ROUTE_ALARM
+            val showModeBar = currentRoute == ROUTE_DASHBOARD ||
+                currentRoute == ROUTE_ALARM ||
+                currentRoute == ROUTE_SMS
             AnimatedVisibility(
                 visible = showModeBar,
                 enter = fadeIn(animationSpec = tween(160, easing = FastOutSlowInEasing)),
@@ -330,7 +350,11 @@ fun FakeCallApp(
                 modifier = Modifier.align(Alignment.BottomCenter)
             ) {
                 HomeModeNavigationBar(
-                    selectedRoute = if (currentRoute == ROUTE_ALARM) ROUTE_ALARM else ROUTE_DASHBOARD,
+                    selectedRoute = when (currentRoute) {
+                        ROUTE_ALARM -> ROUTE_ALARM
+                        ROUTE_SMS -> ROUTE_SMS
+                        else -> ROUTE_DASHBOARD
+                    },
                     // 这里刻意不用 saveState/restoreState。原来的写法在「来电 <-> 闹钟」
                     // 两个顶层页面之间切换时，会把待恢复的 back stack 和刚保存的状态混在
                     // 一起，首次点击经常被恢复逻辑覆盖回原页面，表现为必须点两次才切过去。
@@ -347,6 +371,14 @@ fun FakeCallApp(
                     onSelectAlarm = {
                         if (currentRoute != ROUTE_ALARM) {
                             navController.navigate(ROUTE_ALARM) {
+                                popUpTo(ROUTE_DASHBOARD)
+                                launchSingleTop = true
+                            }
+                        }
+                    },
+                    onSelectSms = {
+                        if (currentRoute != ROUTE_SMS) {
+                            navController.navigate(ROUTE_SMS) {
                                 popUpTo(ROUTE_DASHBOARD)
                                 launchSingleTop = true
                             }
@@ -442,9 +474,14 @@ private fun UpdateBanner(
 private fun HomeModeNavigationBar(
     selectedRoute: String,
     onSelectDashboard: () -> Unit,
-    onSelectAlarm: () -> Unit
+    onSelectAlarm: () -> Unit,
+    onSelectSms: () -> Unit
 ) {
-    val selectedIndex = if (selectedRoute == ROUTE_ALARM) 1 else 0
+    val selectedIndex = when (selectedRoute) {
+        ROUTE_ALARM -> 1
+        ROUTE_SMS -> 2
+        else -> 0
+    }
 
     Box(
         modifier = Modifier
@@ -454,7 +491,7 @@ private fun HomeModeNavigationBar(
         contentAlignment = Alignment.Center
     ) {
         Surface(
-            modifier = Modifier.widthIn(min = 236.dp, max = 312.dp),
+            modifier = Modifier.widthIn(min = 264.dp, max = 360.dp),
             shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             tonalElevation = 2.dp
@@ -464,7 +501,8 @@ private fun HomeModeNavigationBar(
                     .fillMaxWidth()
                     .padding(horizontal = 6.dp, vertical = 6.dp)
             ) {
-                val selectorOffsetTarget = if (selectedIndex == 0) 0.dp else maxWidth / 2
+                val selectorWidth = maxWidth / 3
+                val selectorOffsetTarget = selectorWidth * selectedIndex
                 val selectorOffset by animateDpAsState(
                     targetValue = selectorOffsetTarget,
                     animationSpec = spring(
@@ -473,7 +511,6 @@ private fun HomeModeNavigationBar(
                     ),
                     label = "modeSelectorOffset"
                 )
-                val selectorWidth = maxWidth / 2
 
                 Surface(
                     modifier = Modifier
@@ -498,6 +535,13 @@ private fun HomeModeNavigationBar(
                         icon = Icons.Outlined.Alarm,
                         selected = selectedIndex == 1,
                         onClick = onSelectAlarm
+                    )
+                    ModeSwitchItem(
+                        modifier = Modifier.weight(1f),
+                        label = stringResource(R.string.nav_mode_sms),
+                        icon = Icons.Outlined.Sms,
+                        selected = selectedIndex == 2,
+                        onClick = onSelectSms
                     )
                 }
             }
@@ -531,7 +575,7 @@ private fun ModeSwitchItem(
             .height(46.dp)
             .clip(RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
