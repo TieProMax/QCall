@@ -33,7 +33,9 @@ import java.util.Locale
 class InAppCallService : Service(), InAppCallSession.CommandHandler {
 
     private val handler = Handler(Looper.getMainLooper())
-    private var ringPlayer: MediaPlayer? = null
+    // 用集合存所有响铃播放器：重复触发时旧实例如果只被覆盖、没被释放，就会一直响到底，
+    // 而且再也停不掉（找不到引用）。
+    private val ringPlayers = mutableListOf<MediaPlayer>()
     private var voicePlayer: MediaPlayer? = null
     private var ttsEngine: TextToSpeech? = null
     private var repeatingTts: String? = null
@@ -69,6 +71,14 @@ class InAppCallService : Service(), InAppCallSession.CommandHandler {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_START -> {
+                // 同一通来电被重复投递（锁屏全屏通知重入、通知被点、闹钟连点等）时，
+                // 只把界面顶到最前，绝不能重启铃声或把接通状态打回来电态——
+                // 以前这里会重建状态并再开一个铃声，表现出来就是"接了以后铃声一直在响"。
+                if (InAppCallSession.current().active) {
+                    Log.i(TAG, "Duplicate start ignored; bringing the call screen forward")
+                    openCallScreen()
+                    return START_NOT_STICKY
+                }
                 callerName = intent.getStringExtra(EXTRA_CALLER_NAME).orEmpty()
                 callerNumber = intent.getStringExtra(EXTRA_CALLER_NUMBER).orEmpty()
                 anonymous = intent.getBooleanExtra(EXTRA_ANONYMOUS, false)
@@ -124,9 +134,13 @@ class InAppCallService : Service(), InAppCallSession.CommandHandler {
 
     override fun onAnswer() {
         val state = InAppCallSession.current()
-        if (!state.active || state.answered) return
-        handler.removeCallbacks(timeoutRunnable)
+        if (!state.active) return
+        // 接听的第一优先级永远是"把铃声停掉"。锁屏全屏通知、通知栏快捷按钮、界面点击
+        // 都会走到这里；任何一条漏停，用户听到的就是"接了还在响"。
+        // 所以先无条件停铃，再判断要不要进入通话态。
         stopRinging()
+        if (state.answered) return
+        handler.removeCallbacks(timeoutRunnable)
         InAppCallSession.publish {
             it.copy(
                 answered = true,
@@ -168,6 +182,8 @@ class InAppCallService : Service(), InAppCallSession.CommandHandler {
     // ---- 响铃与震动 ----
 
     private fun startRinging() {
+        // 开铃之前先把上一轮残留的播放器清干净，避免两个铃声叠在一起响。
+        stopRinging()
         val audioManager = getSystemService(AudioManager::class.java)
         val ringerMode = runCatching { audioManager.ringerMode }.getOrDefault(AudioManager.RINGER_MODE_NORMAL)
         if (ringerMode == AudioManager.RINGER_MODE_SILENT) {
@@ -195,7 +211,7 @@ class InAppCallService : Service(), InAppCallSession.CommandHandler {
                 prepare()
                 start()
             }
-            ringPlayer = player
+            ringPlayers.add(player)
         }.onFailure { Log.w(TAG, "Unable to play the system ringtone", it) }
     }
 
@@ -221,11 +237,11 @@ class InAppCallService : Service(), InAppCallSession.CommandHandler {
     }
 
     private fun stopRinging() {
-        ringPlayer?.let { player ->
+        ringPlayers.forEach { player ->
             runCatching { if (player.isPlaying) player.stop() }
             runCatching { player.release() }
         }
-        ringPlayer = null
+        ringPlayers.clear()
         val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             runCatching { getSystemService(VibratorManager::class.java)?.defaultVibrator }.getOrNull()
         } else {
@@ -337,11 +353,7 @@ class InAppCallService : Service(), InAppCallSession.CommandHandler {
     }
 
     private fun releasePlayers() {
-        ringPlayer?.let { player ->
-            runCatching { if (player.isPlaying) player.stop() }
-            runCatching { player.release() }
-        }
-        ringPlayer = null
+        stopRinging()
         voicePlayer?.let { player ->
             runCatching { if (player.isPlaying) player.stop() }
             runCatching { player.release() }

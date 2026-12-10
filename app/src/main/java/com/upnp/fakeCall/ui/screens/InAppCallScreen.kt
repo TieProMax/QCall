@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -86,6 +85,7 @@ fun InAppCallScreen(
         val avatarSize = (width * 0.30f).coerceIn(88.dp, 132.dp)
         val actionSize = (width * 0.215f).coerceIn(62.dp, 86.dp)
         val actionGap = (width * 0.26f).coerceIn(72.dp, 168.dp)
+        val horizontalPadding = 24.dp
         // 系统字号被调到超大的时候压一压，否则名字会顶掉按钮；正常字号完全跟随系统。
         val fontScale = LocalDensity.current.fontScale.coerceIn(1f, 1.35f)
         val nameSize = (36f / fontScale).sp
@@ -117,7 +117,7 @@ fun InAppCallScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(horizontal = 24.dp, vertical = 20.dp),
+                .padding(horizontal = horizontalPadding, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // 顶部：状态。留出足够空间，缩小屏也不会把头像挤到工具栏下面。
@@ -182,16 +182,29 @@ fun InAppCallScreen(
             Spacer(modifier = Modifier.weight(1.25f))
 
             // 底部：来电时两颗大按钮，通话中三颗（静音/免提/挂断）。
+            //
+            // 三颗按钮必须用 weight 平分槽位、直径再按槽位压缩：以前每颗写死 1.5 倍直径的宽度，
+            // 三颗加起来超过屏幕可用宽度，Compose 不会等比缩小，只会把最后那颗（挂断）
+            // 压成一条竖线——这就是"挂断按钮太小"的真正原因。
             if (state.answered) {
+                val gap = 6.dp
+                val slotWidth = ((width - horizontalPadding * 2 - gap * 2) / 3).coerceAtLeast(0.dp)
+                // 挂断是这一屏最该好按的按钮，给它更大的直径；另两颗按屏宽比例走。
+                val hangUpSize = minOf(actionSize * 1.18f, slotWidth * 0.98f)
+                val secondarySize = minOf(actionSize, slotWidth * 0.84f)
+                val bandHeight = hangUpSize
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = (height * 0.04f).coerceIn(16.dp, 56.dp)),
-                    horizontalArrangement = Arrangement.spacedBy(actionSize * 0.45f, Alignment.CenterHorizontally),
+                    horizontalArrangement = Arrangement.spacedBy(gap),
                     verticalAlignment = Alignment.Top
                 ) {
                     CallActionButton(
-                        size = actionSize,
+                        modifier = Modifier.weight(1f),
+                        size = secondarySize,
+                        bandHeight = bandHeight,
                         container = if (state.muted) Color.White else CallScreenSurface,
                         icon = if (state.muted) Icons.Rounded.MicOff else Icons.Rounded.Mic,
                         iconTint = if (state.muted) Color(0xFF101214) else Color.White,
@@ -199,7 +212,9 @@ fun InAppCallScreen(
                         onClick = onToggleMute
                     )
                     CallActionButton(
-                        size = actionSize,
+                        modifier = Modifier.weight(1f),
+                        size = secondarySize,
+                        bandHeight = bandHeight,
                         container = if (state.speakerOn) Color.White else CallScreenSurface,
                         icon = if (state.speakerOn) Icons.Rounded.VolumeUp else Icons.Rounded.VolumeOff,
                         iconTint = if (state.speakerOn) Color(0xFF101214) else Color.White,
@@ -207,7 +222,9 @@ fun InAppCallScreen(
                         onClick = onToggleSpeaker
                     )
                     CallActionButton(
-                        size = actionSize,
+                        modifier = Modifier.weight(1f),
+                        size = hangUpSize,
+                        bandHeight = bandHeight,
                         container = DeclineRed,
                         icon = Icons.Rounded.CallEnd,
                         iconTint = Color.White,
@@ -224,7 +241,9 @@ fun InAppCallScreen(
                     verticalAlignment = Alignment.Top
                 ) {
                     CallActionButton(
+                        modifier = Modifier.weight(1f),
                         size = actionSize,
+                        bandHeight = actionSize,
                         container = DeclineRed,
                         icon = Icons.Rounded.CallEnd,
                         iconTint = Color.White,
@@ -232,7 +251,9 @@ fun InAppCallScreen(
                         onClick = onHangUp
                     )
                     CallActionButton(
+                        modifier = Modifier.weight(1f),
                         size = actionSize,
+                        bandHeight = actionSize,
                         container = AnswerGreen,
                         icon = Icons.Rounded.Call,
                         iconTint = Color.White,
@@ -285,45 +306,61 @@ private fun CallerAvatar(
 
 @Composable
 private fun CallActionButton(
+    modifier: Modifier = Modifier,
     size: Dp,
+    bandHeight: Dp,
     container: Color,
     icon: ImageVector,
     iconTint: Color,
     label: String,
     onClick: () -> Unit
 ) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.width(size * 1.5f)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(size)
-                .clip(CircleShape)
-                .background(container)
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = onClick
-                )
-                .semantics { contentDescription = label },
-            contentAlignment = Alignment.Center
+    // 直径永远不超过分给自己的槽位宽度，屏幕再窄也只会一起变小，不会把按钮压成一条线。
+    BoxWithConstraints(modifier = modifier) {
+        val diameter = minOf(size, maxWidth)
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(size * 0.42f)
+            // 用一个等高的"带子"包住圆按钮：三颗直径不同时，下面的文字标签也能对齐一行。
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(bandHeight),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(diameter)
+                        .clip(CircleShape)
+                        .background(container)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = onClick
+                        )
+                        .semantics { contentDescription = label },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = iconTint,
+                        modifier = Modifier.size(diameter * 0.42f)
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = label,
+                color = Color.White.copy(alpha = 0.86f),
+                fontSize = 13.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
             )
         }
-        Spacer(modifier = Modifier.height(10.dp))
-        Text(
-            text = label,
-            color = Color.White.copy(alpha = 0.86f),
-            fontSize = 13.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }
 

@@ -72,7 +72,12 @@ class InAppCallActivity : ComponentActivity() {
                 InAppCallScreen(
                     state = state,
                     wallpaper = wallpaper,
-                    onAnswer = { InAppCallSession.answer() },
+                    onAnswer = {
+                        // 先让界面立刻响应，再去解锁；解锁会导致 Activity 重建，
+                        // 放到后面做不会挡住"接通 + 静音"这两个用户能立刻感知的动作。
+                        InAppCallSession.answer()
+                        requestDismissKeyguard()
+                    },
                     onHangUp = { InAppCallSession.hangUp() },
                     onToggleMute = { InAppCallSession.toggleMute() },
                     onToggleSpeaker = { InAppCallSession.toggleSpeaker() }
@@ -104,7 +109,6 @@ class InAppCallActivity : ComponentActivity() {
             isAppearanceLightNavigationBars = false
         }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        window.addFlags(WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
@@ -115,10 +119,14 @@ class InAppCallActivity : ComponentActivity() {
                     WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
             )
         }
+        // 注意：这里刻意不在打开界面时请求解锁。真机来电是"浮在锁屏之上"，等用户按下接听
+        // 才解锁进入通话；一进来就自动解锁会让锁屏流程变得莫名其妙。
+    }
+
+    private fun requestDismissKeyguard() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             runCatching {
-                val keyguardManager = getSystemService(KeyguardManager::class.java)
-                keyguardManager?.requestDismissKeyguard(this, null)
+                getSystemService(KeyguardManager::class.java)?.requestDismissKeyguard(this, null)
             }
         }
     }
