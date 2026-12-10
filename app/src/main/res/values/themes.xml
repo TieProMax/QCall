@@ -5,4 +5,10 @@
     <style name="Theme.Phony.ShortcutTrigger" parent="android:Theme.Translucent.NoTitleBar">
         <item name="android:windowAnimationStyle">@null</item>
     </style>
+
+    <!-- 应用内来电界面：深色底、无标题栏、无切换动画，避免弹出瞬间闪一下白屏。 -->
+    <style name="Theme.Phony.CallScreen" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

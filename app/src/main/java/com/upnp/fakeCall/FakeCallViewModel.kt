@@ -1147,13 +1147,12 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         }
 
         if (triggerAtMillis <= now + 1_000L) {
-            val telecomHelper = TelecomHelper(getApplication())
-            telecomHelper.registerOrUpdatePhoneAccount(state.providerName)
-            val triggered = if (telecomHelper.isAccountEnabled()) {
-                telecomHelper.triggerIncomingCall(resolvedName, number)
-            } else {
-                false
-            }
+            val triggered = CallTriggerRouter.trigger(
+                context = getApplication(),
+                callerName = resolvedName,
+                callerNumber = number,
+                providerName = state.providerName
+            )
 
             prefs.edit().remove(KEY_TIMER_ENDS_AT).apply()
             prefs.edit().putInt(KEY_ACTIVE_PRESET_SLOT, -1).apply()
@@ -1276,15 +1275,12 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                     KEY_PROVIDER_NAME,
                     app.getString(R.string.default_provider_name)
                 ).orEmpty()
-                val telecomHelper = TelecomHelper(app)
-                telecomHelper.registerOrUpdatePhoneAccount(
-                    provider.ifBlank { app.getString(R.string.default_provider_name) }
+                val triggered = CallTriggerRouter.trigger(
+                    context = app,
+                    callerName = name,
+                    callerNumber = number,
+                    providerName = provider.ifBlank { app.getString(R.string.default_provider_name) }
                 )
-                val triggered = if (telecomHelper.isAccountEnabled()) {
-                    telecomHelper.triggerIncomingCall(name, number)
-                } else {
-                    false
-                }
                 status = str(
                     if (triggered) R.string.status_triggering_now else R.string.status_trigger_failed
                 )

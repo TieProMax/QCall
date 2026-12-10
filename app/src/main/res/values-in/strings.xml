@@ -431,4 +431,23 @@
     <string name="sms_delete_thread_body">Semua pesan %1$d di dalamnya akan dihapus dari QCall.</string>
     <string name="sms_delete_thread_body_system">Mereka juga akan dihapus dari aplikasi Pesan sistem.</string>
     <string name="sms_delete_thread_action">Hapus percakapan</string>
+    <string name="settings_call_mode_title">Layar panggilan</string>
+    <string name="settings_call_mode_system">Aplikasi telepon sistem</string>
+    <string name="settings_call_mode_in_app">Layar penuh dalam aplikasi</string>
+    <string name="settings_call_mode_dialog_title">Bagaimana seharusnya panggilan palsu itu muncul?</string>
+    <string name="settings_call_mode_system_desc">Menggunakan akun panggilan sistem, jadi menjawab, menolak, dan log panggilan berperilaku seperti panggilan sungguhan.</string>
+    <string name="settings_call_mode_in_app_desc">QCall menggambar layar panggilan layar penuhnya sendiri, sehingga tetap berfungsi ketika sistem tidak mengizinkan QCall mengaktifkan akun panggilan.</string>
+    <string name="settings_call_mode_fullscreen_title">Izinkan notifikasi layar penuh</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Diperlukan untuk menampilkan layar panggilan di atas layar kunci</string>
+    <string name="inapp_call_incoming">Panggilan masuk</string>
+    <string name="inapp_call_ongoing">Sedang berlangsung</string>
+    <string name="inapp_call_answer">Menjawab</string>
+    <string name="inapp_call_decline">Menolak</string>
+    <string name="inapp_call_hang_up">Menggantung</string>
+    <string name="inapp_call_mute">Bisu</string>
+    <string name="inapp_call_speaker">Pembicara</string>
+    <string name="inapp_call_channel_name">Layar panggilan dalam aplikasi</string>
+    <string name="inapp_call_channel_description">Ditampilkan saat panggilan palsu berdering</string>
+    <string name="inapp_call_notification_incoming">Panggilan masuk</string>
+    <string name="inapp_call_notification_ongoing">Sedang berlangsung</string>
 </resources>

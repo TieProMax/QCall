@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Ондағы барлық %1$d хабарлама(лар) QCall қызметінен жойылады.</string>
     <string name="sms_delete_thread_body_system">Олар жүйелік хабарлар қолданбасынан да жойылады.</string>
     <string name="sms_delete_thread_action">Әңгімені жою</string>
+    <string name="settings_call_mode_title">Қоңырау экраны</string>
+    <string name="settings_call_mode_system">Жүйелік телефон қолданбасы</string>
+    <string name="settings_call_mode_in_app">Қолданбадағы толық экран</string>
+    <string name="settings_call_mode_dialog_title">Жалған қоңырау қалай пайда болуы керек?</string>
+    <string name="settings_call_mode_system_desc">Жүйелік қоңырау тіркелгісін пайдаланады, сондықтан жауап беру, қабылдамау және қоңыраулар журналы нақты қоңырау сияқты әрекет етеді.</string>
+    <string name="settings_call_mode_in_app_desc">QCall өзінің толық экранды қоңырау экранын салады, сондықтан ол жүйе QCall қоңырау тіркелгісін қосуға мүмкіндік бермейтін жерде жұмыс істейді.</string>
+    <string name="settings_call_mode_fullscreen_title">Толық экран хабарландыруларына рұқсат беріңіз</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Қоңырау экранын құлыптау экранында көрсету үшін қажет</string>
+    <string name="inapp_call_incoming">Кіріс қоңырау</string>
+    <string name="inapp_call_ongoing">Орындалуда</string>
+    <string name="inapp_call_answer">Жауап</string>
+    <string name="inapp_call_decline">Бас тарту</string>
+    <string name="inapp_call_hang_up">Тұтқаны қойыңыз</string>
+    <string name="inapp_call_mute">Дыбысты өшіру</string>
+    <string name="inapp_call_speaker">Спикер</string>
+    <string name="inapp_call_channel_name">Қолданба ішіндегі қоңырау экраны</string>
+    <string name="inapp_call_channel_description">Жалған қоңырау шырылдаған кезде көрсетіледі</string>
+    <string name="inapp_call_notification_incoming">Кіріс қоңырау</string>
+    <string name="inapp_call_notification_ongoing">Орындалуда</string>
 </resources>

@@ -55,14 +55,18 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Fullscreen
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Phone
+import androidx.compose.material.icons.outlined.PhoneInTalk
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.automirrored.outlined.VolumeOff
+import androidx.compose.material.icons.rounded.RadioButtonChecked
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.CardDefaults
@@ -94,6 +98,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -105,6 +110,8 @@ import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.upnp.fakeCall.AnswerAudioMode
 import com.upnp.fakeCall.BuildConfig
+import com.upnp.fakeCall.CallUIMode
+import com.upnp.fakeCall.CallUIModeSettings
 import com.upnp.fakeCall.FakeCallViewModel
 import com.upnp.fakeCall.IvrKeyPressBroadcastSettings
 import com.upnp.fakeCall.QuickTriggerManager
@@ -153,6 +160,9 @@ fun SettingsScreen(
     // "通话服务"这一组（服务名/保存注册/SIM 运营商/在系统中启用）多数人一辈子不碰，
     // 默认折叠；但只要服务没启用，就强制展开，否则用户找不到"在系统中启用"这一步。
     var providerExpanded by rememberSaveable { mutableStateOf(false) }
+    // 来电方式存在偏好里，不走 uiState：切换后立刻生效，不需要点保存。
+    var callMode by remember { mutableStateOf(CallUIModeSettings.load(context)) }
+    var showCallModeDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var backGestureProgress by remember { mutableStateOf(0f) }
 
@@ -380,6 +390,32 @@ fun SettingsScreen(
                             },
                             onClick = { openCallingAccounts(context, viewModel) }
                         )
+                    }
+
+                    item {
+                        PreferenceCard(
+                            icon = Icons.Outlined.PhoneInTalk,
+                            title = stringResource(R.string.settings_call_mode_title),
+                            subtitle = if (callMode == CallUIMode.IN_APP) {
+                                stringResource(R.string.settings_call_mode_in_app)
+                            } else {
+                                stringResource(R.string.settings_call_mode_system)
+                            },
+                            onClick = { showCallModeDialog = true }
+                        )
+                    }
+
+                    if (callMode == CallUIMode.IN_APP && !CallUIModeSettings.canUseFullScreenIntent(context)) {
+                        item {
+                            PreferenceCard(
+                                icon = Icons.Outlined.Fullscreen,
+                                title = stringResource(R.string.settings_call_mode_fullscreen_title),
+                                subtitle = stringResource(R.string.settings_call_mode_fullscreen_subtitle),
+                                onClick = { openFullScreenIntentSettings(context) },
+                                containerColor = MaterialTheme.colorScheme.errorContainer,
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer
+                            )
+                        }
                     }
                     }
 
@@ -1123,6 +1159,121 @@ fun SettingsScreen(
             },
             onKeepCurrent = { showSimProviderDialog = false },
             onDismiss = { showSimProviderDialog = false }
+        )
+    }
+
+    if (showCallModeDialog) {
+        AlertDialog(
+            onDismissRequest = { showCallModeDialog = false },
+            title = { Text(stringResource(R.string.settings_call_mode_dialog_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    CallModeOption(
+                        selected = callMode == CallUIMode.SYSTEM,
+                        title = stringResource(R.string.settings_call_mode_system),
+                        description = stringResource(R.string.settings_call_mode_system_desc),
+                        onClick = {
+                            CallUIModeSettings.save(context, CallUIMode.SYSTEM)
+                            callMode = CallUIMode.SYSTEM
+                            showCallModeDialog = false
+                        }
+                    )
+                    CallModeOption(
+                        selected = callMode == CallUIMode.IN_APP,
+                        title = stringResource(R.string.settings_call_mode_in_app),
+                        description = stringResource(R.string.settings_call_mode_in_app_desc),
+                        onClick = {
+                            CallUIModeSettings.save(context, CallUIMode.IN_APP)
+                            callMode = CallUIMode.IN_APP
+                            showCallModeDialog = false
+                        }
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { showCallModeDialog = false },
+                    modifier = Modifier.bounceClick()
+                ) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+}
+
+@Composable
+private fun CallModeOption(
+    selected: Boolean,
+    title: String,
+    description: String,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(
+                if (selected) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                }
+            )
+            .clickable(onClick = onClick)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Icon(
+            imageVector = if (selected) Icons.Rounded.RadioButtonChecked else Icons.Rounded.RadioButtonUnchecked,
+            contentDescription = null,
+            tint = if (selected) {
+                MaterialTheme.colorScheme.onSecondaryContainer
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            }
+        )
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (selected) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                }
+            )
+            Text(
+                text = description,
+                style = MaterialTheme.typography.labelMedium,
+                color = if (selected) {
+                    MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                }
+            )
+        }
+    }
+}
+
+/** 跳到「允许全屏通知」的系统开关；部分机型没有这个页面，就退回应用详情页。 */
+private fun openFullScreenIntentSettings(context: android.content.Context) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        val directIntent = android.content.Intent(
+            android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT
+        ).apply {
+            data = android.net.Uri.parse("package:${context.packageName}")
+        }
+        val opened = runCatching { context.startActivity(directIntent) }.isSuccess
+        if (opened) return
+    }
+    runCatching {
+        context.startActivity(
+            android.content.Intent(
+                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.parse("package:${context.packageName}")
+            )
         )
     }
 }

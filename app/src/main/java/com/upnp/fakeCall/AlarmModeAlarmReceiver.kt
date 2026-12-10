@@ -68,15 +68,13 @@ class AlarmModeAlarmReceiver : BroadcastReceiver() {
                     providerName = providerName
                 )
 
-                val telecomHelper = TelecomHelper(context)
-                telecomHelper.registerOrUpdatePhoneAccount(providerName.ifBlank { context.getString(R.string.default_provider_name) })
-                if (telecomHelper.isAccountEnabled()) {
-                    telecomHelper.triggerIncomingCall(
-                        callerName = callerName,
-                        callerNumber = callerNumber,
-                        source = IncomingCallSource.ALARM
-                    )
-                }
+                CallTriggerRouter.trigger(
+                    context = context,
+                    callerName = callerName,
+                    callerNumber = callerNumber,
+                    providerName = providerName.ifBlank { context.getString(R.string.default_provider_name) },
+                    source = IncomingCallSource.ALARM
+                )
 
                 val repeatDays = (intent.getIntArrayExtra(EXTRA_REPEAT_DAYS) ?: intArrayOf())
                     .toSet()

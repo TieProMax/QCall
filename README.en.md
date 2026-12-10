@@ -13,11 +13,17 @@
 
 QCall lets you schedule simulated incoming calls, customize caller details and play prerecorded audio when you answer. It uses Android's Telecom Framework to display calls through the system Phone app rather than drawing a mock call screen. No real telephone call is placed.
 
+Since v2.20 there are **two ways to present a call**, selectable under Settings → Provider → Call screen:
+
+- **System phone app** (default): registers a Telecom calling account, so answering, declining and the call log behave exactly like a real call.
+- **In-app full screen**: QCall draws its own full-screen call screen (blurred wallpaper, dimmed, large white text) without registering a calling account, so it also works on devices that refuse to enable one. Sizes, font scale and dark mode adapt to the current phone.
+
 Since v2.11 it also includes a **virtual SMS** module: compose simulated messages with a chosen direction and timestamp, and write them into the system Messages database. Once QCall is set as the default SMS app, it also relays real incoming texts (notification plus normal delivery to the inbox).
 
 ## Features
 
 - **Scheduled calls:** trigger immediately or schedule a call for a chosen time.
+- **In-app full-screen call** (v2.20): no calling account needed. Blurred wallpaper background, follows system dark mode, font scale and screen ratio, so no per-brand code is required. Background and lock-screen delivery uses a full-screen notification.
 - **Custom caller details:** choose a display name, number or private-number presentation; saved contacts can be removed from the quick list.
 - **Audio playback:** play a selected audio file after answering.
 - **Interactive voice menus (IVR):** assign audio to keypad digits, including nested menus.
@@ -25,7 +31,7 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 - **Quick triggers:** launch saved presets via shortcuts, quick settings tiles or accessibility controls.
 - **Virtual SMS:** create simulated conversations with a selectable received/sent direction and a custom timestamp (that exact time is written to the system database); written messages stay unread; edit or delete single messages, or delete a whole conversation.
 - **Contact picker:** pick a number from the system contacts; only the name and number are read, nothing is modified.
-- **35 languages:** the interface follows the system language; all 409 strings are translated.
+- **35 languages:** the interface follows the system language; all 428 strings are translated.
 - **Automation:** supports Tasker, MacroDroid and ADB broadcast integration.
 
 ## Screenshots
@@ -49,7 +55,7 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
 
 ## QCall changes
 
-- Full localization of all 409 strings, expanded to 35 interface languages.
+- Full localization of all 428 strings, expanded to 35 interface languages.
 - Fixes for short-delay calls (2–50 seconds) not ringing, using an in-app timer.
 - Recovery of missed scheduled calls within five minutes when reopening the app, with a notification.
 - Fixes for startup crashes caused by damaged IVR configurations.
@@ -58,6 +64,9 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
 - **Virtual SMS module** (v2.11): simulated conversations, custom timestamps, writing into the system Messages database as unread, per-message edit/delete and whole-conversation delete.
 - **Default SMS app eligibility fixed** (v2.14): AOSP requires four components for the SMS role; the build was missing the `RESPOND_VIA_MESSAGE` service, so QCall never appeared under Default apps → SMS and the role request dialog was dismissed immediately. With it declared, one tap on the system dialog grants the role.
 - **UI simplification** (v2.19): removed the status card that duplicated the time card, merged the countdown into the primary button, dropped the duplicated write-to-system switch, and collapsed the calling-service group in Settings (auto-expanded while the provider is disabled or permissions are missing).
+- **In-app full-screen call** (v2.20): new `InAppCallService` and `InAppCallActivity` handle ringing, vibration, ring timeout, answer audio and a full-screen notification without a Telecom account. Every trigger now goes through `CallTriggerRouter`, which picks the path from the saved preference. The screen copies no vendor UI; it follows the rules they all share (blurred wallpaper, dimmed, white text, large round buttons) with proportional layout, safe-area insets, system font scale and dark mode.
+
+**Note on the in-app mode:** Android 14 and later block full-screen notifications for ordinary apps by default. After switching modes, Settings shows an "Allow full-screen notifications" entry; without it the call arrives as a heads-up banner instead of covering the lock screen. This mode also leaves no entry in the system call log.
 
 ## Responsible use
 

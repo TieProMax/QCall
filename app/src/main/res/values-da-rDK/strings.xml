@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Alle %1$d besked(er) i den vil blive fjernet fra QCall.</string>
     <string name="sms_delete_thread_body_system">De vil også blive slettet fra systemets beskedapp.</string>
     <string name="sms_delete_thread_action">Slet samtale</string>
+    <string name="settings_call_mode_title">Opkaldsskærm</string>
+    <string name="settings_call_mode_system">System telefon app</string>
+    <string name="settings_call_mode_in_app">Fuldskærm i appen</string>
+    <string name="settings_call_mode_dialog_title">Hvordan skal det falske opkald fremstå?</string>
+    <string name="settings_call_mode_system_desc">Bruger systemets opkaldskonto, så besvarelse, afvisning og opkaldsloggen opfører sig som et rigtigt opkald.</string>
+    <string name="settings_call_mode_in_app_desc">QCall tegner sin egen opkaldsskærm i fuld skærm, så den fungerer stadig, hvor systemet ikke vil lade QCall aktivere en opkaldskonto.</string>
+    <string name="settings_call_mode_fullscreen_title">Tillad fuldskærmsmeddelelser</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Nødvendig for at vise opkaldsskærmen over låseskærmen</string>
+    <string name="inapp_call_incoming">Indgående opkald</string>
+    <string name="inapp_call_ongoing">I gang</string>
+    <string name="inapp_call_answer">Svar</string>
+    <string name="inapp_call_decline">Nedgang</string>
+    <string name="inapp_call_hang_up">Læg på</string>
+    <string name="inapp_call_mute">Stum</string>
+    <string name="inapp_call_speaker">Højttaler</string>
+    <string name="inapp_call_channel_name">Opkaldsskærm i appen</string>
+    <string name="inapp_call_channel_description">Vises, mens et falsk opkald ringer</string>
+    <string name="inapp_call_notification_incoming">Indgående opkald</string>
+    <string name="inapp_call_notification_ongoing">I gang</string>
 </resources>

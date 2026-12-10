@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">כל ההודעות %1$d בו יוסרו מ-QCall.</string>
     <string name="sms_delete_thread_body_system">הם גם יימחקו מאפליקציית הודעות המערכת.</string>
     <string name="sms_delete_thread_action">מחק את השיחה</string>
+    <string name="settings_call_mode_title">מסך שיחה</string>
+    <string name="settings_call_mode_system">אפליקציית טלפון מערכת</string>
+    <string name="settings_call_mode_in_app">מסך מלא בתוך האפליקציה</string>
+    <string name="settings_call_mode_dialog_title">כיצד אמורה להופיע השיחה המזויפת?</string>
+    <string name="settings_call_mode_system_desc">משתמש בחשבון שיחות המערכת, כך שמענה, דחיה ויומן השיחות מתנהגים כמו שיחה אמיתית.</string>
+    <string name="settings_call_mode_in_app_desc">QCall מצייר מסך שיחה משלה במסך מלא, כך שהוא עדיין עובד במקום שבו המערכת לא תאפשר ל-QCall להפעיל חשבון שיחה.</string>
+    <string name="settings_call_mode_fullscreen_title">אפשר התראות במסך מלא</string>
+    <string name="settings_call_mode_fullscreen_subtitle">צריך להציג את מסך השיחה מעל מסך הנעילה</string>
+    <string name="inapp_call_incoming">שיחה נכנסת</string>
+    <string name="inapp_call_ongoing">בתהליך</string>
+    <string name="inapp_call_answer">תְשׁוּבָה</string>
+    <string name="inapp_call_decline">יְרִידָה</string>
+    <string name="inapp_call_hang_up">לִתְלוֹת</string>
+    <string name="inapp_call_mute">לְהַשְׁתִיק</string>
+    <string name="inapp_call_speaker">רַמקוֹל</string>
+    <string name="inapp_call_channel_name">מסך שיחה בתוך האפליקציה</string>
+    <string name="inapp_call_channel_description">מוצג בזמן ששיחה מזויפת מצלצלת</string>
+    <string name="inapp_call_notification_incoming">שיחה נכנסת</string>
+    <string name="inapp_call_notification_ongoing">בתהליך</string>
 </resources>

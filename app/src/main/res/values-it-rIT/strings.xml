@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Tutti i messaggi %1$d in esso contenuti verranno rimossi da QCall.</string>
     <string name="sms_delete_thread_body_system">Verranno eliminati anche dall\'app Messaggi di sistema.</string>
     <string name="sms_delete_thread_action">Elimina conversazione</string>
+    <string name="settings_call_mode_title">Schermata di chiamata</string>
+    <string name="settings_call_mode_system">Applicazione telefono di sistema</string>
+    <string name="settings_call_mode_in_app">Schermo intero nell\'app</string>
+    <string name="settings_call_mode_dialog_title">Come dovrebbe apparire la chiamata falsa?</string>
+    <string name="settings_call_mode_system_desc">Utilizza l\'account di chiamata di sistema, quindi la risposta, il rifiuto e il registro delle chiamate si comportano come una vera chiamata.</string>
+    <string name="settings_call_mode_in_app_desc">QCall disegna la propria schermata di chiamata a schermo intero, quindi funziona anche laddove il sistema non consente a QCall di abilitare un account di chiamata.</string>
+    <string name="settings_call_mode_fullscreen_title">Consenti notifiche a schermo intero</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Necessario per mostrare la schermata di chiamata sulla schermata di blocco</string>
+    <string name="inapp_call_incoming">Chiamata in arrivo</string>
+    <string name="inapp_call_ongoing">In corso</string>
+    <string name="inapp_call_answer">Risposta</string>
+    <string name="inapp_call_decline">Declino</string>
+    <string name="inapp_call_hang_up">Appendere</string>
+    <string name="inapp_call_mute">Muto</string>
+    <string name="inapp_call_speaker">Altoparlante</string>
+    <string name="inapp_call_channel_name">Schermata di chiamata in-app</string>
+    <string name="inapp_call_channel_description">Visualizzato mentre sta squillando una chiamata falsa</string>
+    <string name="inapp_call_notification_incoming">Chiamata in arrivo</string>
+    <string name="inapp_call_notification_ongoing">In corso</string>
 </resources>

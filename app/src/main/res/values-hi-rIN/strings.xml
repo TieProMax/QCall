@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">इसमें मौजूद सभी %1$d संदेश QCall से हटा दिए जाएंगे।</string>
     <string name="sms_delete_thread_body_system">उन्हें सिस्टम संदेश ऐप से भी हटा दिया जाएगा।</string>
     <string name="sms_delete_thread_action">बातचीत मिटाएं</string>
+    <string name="settings_call_mode_title">कॉल स्क्रीन</string>
+    <string name="settings_call_mode_system">सिस्टम फ़ोन ऐप</string>
+    <string name="settings_call_mode_in_app">इन-ऐप पूर्ण स्क्रीन</string>
+    <string name="settings_call_mode_dialog_title">फर्जी कॉल कैसी दिखनी चाहिए?</string>
+    <string name="settings_call_mode_system_desc">सिस्टम कॉल खाते का उपयोग करता है, इसलिए उत्तर देना, अस्वीकार करना और कॉल लॉग वास्तविक कॉल की तरह व्यवहार करते हैं।</string>
+    <string name="settings_call_mode_in_app_desc">QCall अपनी स्वयं की पूर्ण-स्क्रीन कॉल स्क्रीन बनाता है, इसलिए यह अभी भी काम करता है जहां सिस्टम QCall को कॉल खाते को सक्षम नहीं करने देगा।</string>
+    <string name="settings_call_mode_fullscreen_title">फ़ुल-स्क्रीन नोटिफिकेशन की अनुमति दें</string>
+    <string name="settings_call_mode_fullscreen_subtitle">लॉक स्क्रीन पर कॉल स्क्रीन दिखाने की आवश्यकता है</string>
+    <string name="inapp_call_incoming">एक फोन आ रहा है</string>
+    <string name="inapp_call_ongoing">प्रगति पर है</string>
+    <string name="inapp_call_answer">उत्तर</string>
+    <string name="inapp_call_decline">गिरावट</string>
+    <string name="inapp_call_hang_up">लटकाओ</string>
+    <string name="inapp_call_mute">आवाज़ बंद करना</string>
+    <string name="inapp_call_speaker">वक्ता</string>
+    <string name="inapp_call_channel_name">इन-ऐप कॉल स्क्रीन</string>
+    <string name="inapp_call_channel_description">एक फर्जी कॉल बजते समय दिखाया गया</string>
+    <string name="inapp_call_notification_incoming">एक फोन आ रहा है</string>
+    <string name="inapp_call_notification_ongoing">प्रगति पर है</string>
 </resources>

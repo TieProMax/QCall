@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Tots els %1$d missatges que conté s\'eliminaran de QCall.</string>
     <string name="sms_delete_thread_body_system">També se suprimiran de l\'aplicació Missatges del sistema.</string>
     <string name="sms_delete_thread_action">Suprimeix la conversa</string>
+    <string name="settings_call_mode_title">Pantalla de trucada</string>
+    <string name="settings_call_mode_system">Aplicació de telèfon del sistema</string>
+    <string name="settings_call_mode_in_app">Pantalla completa a l\'aplicació</string>
+    <string name="settings_call_mode_dialog_title">Com hauria d\'aparèixer la trucada falsa?</string>
+    <string name="settings_call_mode_system_desc">Utilitza el compte de trucades del sistema, de manera que respondre, rebutjar i el registre de trucades es comporten com una trucada real.</string>
+    <string name="settings_call_mode_in_app_desc">QCall dibuixa la seva pròpia pantalla de trucada a pantalla completa, de manera que encara funciona on el sistema no permeti que QCall habiliti un compte de trucada.</string>
+    <string name="settings_call_mode_fullscreen_title">Permet notificacions a pantalla completa</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Cal mostrar la pantalla de trucada sobre la pantalla de bloqueig</string>
+    <string name="inapp_call_incoming">Trucada entrant</string>
+    <string name="inapp_call_ongoing">En curs</string>
+    <string name="inapp_call_answer">Respon</string>
+    <string name="inapp_call_decline">Declinar</string>
+    <string name="inapp_call_hang_up">Penja</string>
+    <string name="inapp_call_mute">Silenciar</string>
+    <string name="inapp_call_speaker">Altaveu</string>
+    <string name="inapp_call_channel_name">Pantalla de trucades a l\'aplicació</string>
+    <string name="inapp_call_channel_description">Es mostra mentre sona una trucada falsa</string>
+    <string name="inapp_call_notification_incoming">Trucada entrant</string>
+    <string name="inapp_call_notification_ongoing">En curs</string>
 </resources>

@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Toate mesajele %1$d din el vor fi eliminate din QCall.</string>
     <string name="sms_delete_thread_body_system">Ele vor fi, de asemenea, șterse din aplicația Mesaje de sistem.</string>
     <string name="sms_delete_thread_action">Șterge conversația</string>
+    <string name="settings_call_mode_title">Ecran de apel</string>
+    <string name="settings_call_mode_system">Aplicația de sistem pentru telefon</string>
+    <string name="settings_call_mode_in_app">Ecran complet în aplicație</string>
+    <string name="settings_call_mode_dialog_title">Cum ar trebui să apară apelul fals?</string>
+    <string name="settings_call_mode_system_desc">Utilizează contul de apel de sistem, astfel încât răspunsul, refuzul și jurnalul de apeluri se comportă ca un apel real.</string>
+    <string name="settings_call_mode_in_app_desc">QCall își desenează propriul ecran de apel pe ecran complet, așa că funcționează în continuare acolo unde sistemul nu va permite QCall să activeze un cont de apel.</string>
+    <string name="settings_call_mode_fullscreen_title">Permite notificări pe ecran complet</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Este necesar să afișați ecranul de apel peste ecranul de blocare</string>
+    <string name="inapp_call_incoming">Apel primit</string>
+    <string name="inapp_call_ongoing">În curs</string>
+    <string name="inapp_call_answer">Răspuns</string>
+    <string name="inapp_call_decline">Declin</string>
+    <string name="inapp_call_hang_up">Închide</string>
+    <string name="inapp_call_mute">Mut</string>
+    <string name="inapp_call_speaker">Difuzor</string>
+    <string name="inapp_call_channel_name">Ecran de apel în aplicație</string>
+    <string name="inapp_call_channel_description">Afișat în timp ce sună un apel fals</string>
+    <string name="inapp_call_notification_incoming">Apel primit</string>
+    <string name="inapp_call_notification_ongoing">În curs</string>
 </resources>

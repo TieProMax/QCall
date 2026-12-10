@@ -433,4 +433,23 @@
     <string name="sms_delete_thread_body">里面的 %1$d 条模拟短信会一起从 QCall 删除。</string>
     <string name="sms_delete_thread_body_system">如果 QCall 现在是默认短信应用，系统「信息」里对应的几条也会一起删掉。</string>
     <string name="sms_delete_thread_action">删除会话</string>
+    <string name="settings_call_mode_title">来电显示方式</string>
+    <string name="settings_call_mode_system">系统通话界面</string>
+    <string name="settings_call_mode_in_app">应用内全屏界面</string>
+    <string name="settings_call_mode_dialog_title">来电要用哪种方式显示？</string>
+    <string name="settings_call_mode_system_desc">走系统通话账户，接听、拒接和通话记录都和真来电一致。</string>
+    <string name="settings_call_mode_in_app_desc">QCall 自己画一个全屏来电界面，系统不让启用通话账户时也能用。</string>
+    <string name="settings_call_mode_fullscreen_title">允许全屏通知</string>
+    <string name="settings_call_mode_fullscreen_subtitle">锁屏上弹出全屏来电界面需要这个权限</string>
+    <string name="inapp_call_incoming">来电</string>
+    <string name="inapp_call_ongoing">通话中</string>
+    <string name="inapp_call_answer">接听</string>
+    <string name="inapp_call_decline">拒接</string>
+    <string name="inapp_call_hang_up">挂断</string>
+    <string name="inapp_call_mute">静音</string>
+    <string name="inapp_call_speaker">免提</string>
+    <string name="inapp_call_channel_name">应用内来电界面</string>
+    <string name="inapp_call_channel_description">模拟来电响铃时显示</string>
+    <string name="inapp_call_notification_incoming">来电</string>
+    <string name="inapp_call_notification_ongoing">通话中</string>
 </resources>

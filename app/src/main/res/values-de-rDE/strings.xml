@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Alle darin enthaltenen %1$d-Nachrichten werden aus QCall entfernt.</string>
     <string name="sms_delete_thread_body_system">Sie werden auch aus der Systemnachrichten-App gelöscht.</string>
     <string name="sms_delete_thread_action">Konversation löschen</string>
+    <string name="settings_call_mode_title">Anrufbildschirm</string>
+    <string name="settings_call_mode_system">Systemtelefon-App</string>
+    <string name="settings_call_mode_in_app">In-App-Vollbild</string>
+    <string name="settings_call_mode_dialog_title">Wie soll der Fake-Call aussehen?</string>
+    <string name="settings_call_mode_system_desc">Verwendet das Systemanrufkonto, sodass sich das Annehmen, Ablehnen und das Anrufprotokoll wie ein echter Anruf verhalten.</string>
+    <string name="settings_call_mode_in_app_desc">QCall zeichnet einen eigenen Vollbild-Anrufbildschirm, sodass es auch dann funktioniert, wenn das System QCall die Aktivierung eines Anrufkontos nicht zulässt.</string>
+    <string name="settings_call_mode_fullscreen_title">Vollbildbenachrichtigungen zulassen</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Wird benötigt, um den Anrufbildschirm über dem Sperrbildschirm anzuzeigen</string>
+    <string name="inapp_call_incoming">Eingehender Anruf</string>
+    <string name="inapp_call_ongoing">Im Gange</string>
+    <string name="inapp_call_answer">Antwort</string>
+    <string name="inapp_call_decline">Abfall</string>
+    <string name="inapp_call_hang_up">Auflegen</string>
+    <string name="inapp_call_mute">Stumm</string>
+    <string name="inapp_call_speaker">Lautsprecher</string>
+    <string name="inapp_call_channel_name">In-App-Anrufbildschirm</string>
+    <string name="inapp_call_channel_description">Wird angezeigt, während ein Täuschungsanruf klingelt</string>
+    <string name="inapp_call_notification_incoming">Eingehender Anruf</string>
+    <string name="inapp_call_notification_ongoing">Im Gange</string>
 </resources>

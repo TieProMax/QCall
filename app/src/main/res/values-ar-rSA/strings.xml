@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">ستتم إزالة جميع الرسائل (الرسائل) %1$d الموجودة بها من QCall.</string>
     <string name="sms_delete_thread_body_system">سيتم حذفها أيضًا من تطبيق رسائل النظام.</string>
     <string name="sms_delete_thread_action">حذف المحادثة</string>
+    <string name="settings_call_mode_title">شاشة المكالمات</string>
+    <string name="settings_call_mode_system">تطبيق هاتف النظام</string>
+    <string name="settings_call_mode_in_app">شاشة كاملة داخل التطبيق</string>
+    <string name="settings_call_mode_dialog_title">كيف يجب أن تظهر المكالمة المزيفة؟</string>
+    <string name="settings_call_mode_system_desc">يستخدم حساب اتصال النظام، لذا فإن الرد والرفض وسجل المكالمات يتصرف كمكالمة حقيقية.</string>
+    <string name="settings_call_mode_in_app_desc">يرسم QCall شاشة الاتصال الخاصة به بملء الشاشة، لذلك فهو لا يزال يعمل عندما لا يسمح النظام لـ QCall بتمكين حساب الاتصال.</string>
+    <string name="settings_call_mode_fullscreen_title">السماح بإشعارات ملء الشاشة</string>
+    <string name="settings_call_mode_fullscreen_subtitle">مطلوب لإظهار شاشة الاتصال على شاشة القفل</string>
+    <string name="inapp_call_incoming">مكالمة واردة</string>
+    <string name="inapp_call_ongoing">في تَقَدم</string>
+    <string name="inapp_call_answer">إجابة</string>
+    <string name="inapp_call_decline">انخفاض</string>
+    <string name="inapp_call_hang_up">يشنق</string>
+    <string name="inapp_call_mute">صامت</string>
+    <string name="inapp_call_speaker">المتحدث</string>
+    <string name="inapp_call_channel_name">شاشة الاتصال داخل التطبيق</string>
+    <string name="inapp_call_channel_description">تظهر أثناء رنين مكالمة وهمية</string>
+    <string name="inapp_call_notification_incoming">مكالمة واردة</string>
+    <string name="inapp_call_notification_ongoing">في تَقَدم</string>
 </resources>

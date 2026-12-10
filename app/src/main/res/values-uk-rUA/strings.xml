@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Усі повідомлення %1$d у ньому буде видалено з QCall.</string>
     <string name="sms_delete_thread_body_system">Їх також буде видалено з системної програми Повідомлення.</string>
     <string name="sms_delete_thread_action">Видалити бесіду</string>
+    <string name="settings_call_mode_title">Екран виклику</string>
+    <string name="settings_call_mode_system">Системний додаток для телефону</string>
+    <string name="settings_call_mode_in_app">У додатку на весь екран</string>
+    <string name="settings_call_mode_dialog_title">Як має виглядати фальшивий виклик?</string>
+    <string name="settings_call_mode_system_desc">Використовує обліковий запис системного дзвінка, тому відповідь, відмова та журнал викликів поводяться як справжній дзвінок.</string>
+    <string name="settings_call_mode_in_app_desc">QCall малює власний повноекранний екран виклику, тож він все ще працює там, де система не дозволяє QCall увімкнути обліковий запис виклику.</string>
+    <string name="settings_call_mode_fullscreen_title">Дозволити сповіщення на весь екран</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Потрібен, щоб показувати екран виклику поверх екрана блокування</string>
+    <string name="inapp_call_incoming">Вхідний дзвінок</string>
+    <string name="inapp_call_ongoing">В роботі</string>
+    <string name="inapp_call_answer">Відповідь</string>
+    <string name="inapp_call_decline">відхилити</string>
+    <string name="inapp_call_hang_up">Поклади трубку</string>
+    <string name="inapp_call_mute">Вимкнути звук</string>
+    <string name="inapp_call_speaker">Спікер</string>
+    <string name="inapp_call_channel_name">Екран виклику в додатку</string>
+    <string name="inapp_call_channel_description">Відображається, коли дзвонить фальшивий виклик</string>
+    <string name="inapp_call_notification_incoming">Вхідний дзвінок</string>
+    <string name="inapp_call_notification_ongoing">В роботі</string>
 </resources>

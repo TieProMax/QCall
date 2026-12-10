@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Všechny %1$d zprávy v něm budou odstraněny z QCall.</string>
     <string name="sms_delete_thread_body_system">Budou také odstraněny ze systémové aplikace Zprávy.</string>
     <string name="sms_delete_thread_action">Smazat konverzaci</string>
+    <string name="settings_call_mode_title">Obrazovka volání</string>
+    <string name="settings_call_mode_system">Systémová telefonní aplikace</string>
+    <string name="settings_call_mode_in_app">Celá obrazovka v aplikaci</string>
+    <string name="settings_call_mode_dialog_title">Jak by se měl falešný hovor objevit?</string>
+    <string name="settings_call_mode_system_desc">Používá účet systémových hovorů, takže odpovídání, odmítnutí a protokol hovorů se chovají jako skutečný hovor.</string>
+    <string name="settings_call_mode_in_app_desc">QCall kreslí svou vlastní obrazovku volání na celou obrazovku, takže stále funguje tam, kde systém nedovolí, aby QCall aktivoval účet pro volání.</string>
+    <string name="settings_call_mode_fullscreen_title">Povolit oznámení na celou obrazovku</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Potřebné k zobrazení obrazovky hovoru přes zamykací obrazovku</string>
+    <string name="inapp_call_incoming">Příchozí hovor</string>
+    <string name="inapp_call_ongoing">Probíhá</string>
+    <string name="inapp_call_answer">Odpověď</string>
+    <string name="inapp_call_decline">Pokles</string>
+    <string name="inapp_call_hang_up">Zavěsit</string>
+    <string name="inapp_call_mute">Ztlumit</string>
+    <string name="inapp_call_speaker">Reproduktor</string>
+    <string name="inapp_call_channel_name">Obrazovka volání v aplikaci</string>
+    <string name="inapp_call_channel_description">Zobrazuje se, když zvoní falešný hovor</string>
+    <string name="inapp_call_notification_incoming">Příchozí hovor</string>
+    <string name="inapp_call_notification_ongoing">Probíhá</string>
 </resources>

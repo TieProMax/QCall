@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Όλα τα μηνύματα %1$d σε αυτό θα αφαιρεθούν από το QCall.</string>
     <string name="sms_delete_thread_body_system">Θα διαγραφούν επίσης από την εφαρμογή Μηνύματα συστήματος.</string>
     <string name="sms_delete_thread_action">Διαγραφή συνομιλίας</string>
+    <string name="settings_call_mode_title">Οθόνη κλήσης</string>
+    <string name="settings_call_mode_system">Εφαρμογή τηλεφώνου συστήματος</string>
+    <string name="settings_call_mode_in_app">Πλήρης οθόνη εντός εφαρμογής</string>
+    <string name="settings_call_mode_dialog_title">Πώς πρέπει να εμφανίζεται η ψεύτικη κλήση;</string>
+    <string name="settings_call_mode_system_desc">Χρησιμοποιεί τον λογαριασμό κλήσεων συστήματος, επομένως η απάντηση, η απόρριψη και το αρχείο καταγραφής κλήσεων συμπεριφέρονται σαν πραγματική κλήση.</string>
+    <string name="settings_call_mode_in_app_desc">Το QCall σχεδιάζει τη δική του οθόνη κλήσεων πλήρους οθόνης, επομένως εξακολουθεί να λειτουργεί εκεί όπου το σύστημα δεν επιτρέπει στο QCall να ενεργοποιήσει έναν λογαριασμό κλήσης.</string>
+    <string name="settings_call_mode_fullscreen_title">Να επιτρέπονται ειδοποιήσεις πλήρους οθόνης</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Απαιτείται για την εμφάνιση της οθόνης κλήσης στην οθόνη κλειδώματος</string>
+    <string name="inapp_call_incoming">Εισερχόμενη κλήση</string>
+    <string name="inapp_call_ongoing">Σε εξέλιξη</string>
+    <string name="inapp_call_answer">Απάντηση</string>
+    <string name="inapp_call_decline">Πτώση</string>
+    <string name="inapp_call_hang_up">Κλείνω το τηλέφωνο</string>
+    <string name="inapp_call_mute">Βουβός</string>
+    <string name="inapp_call_speaker">Ομιλητής</string>
+    <string name="inapp_call_channel_name">Οθόνη κλήσεων εντός εφαρμογής</string>
+    <string name="inapp_call_channel_description">Εμφανίζεται ενώ χτυπάει μια ψεύτικη κλήση</string>
+    <string name="inapp_call_notification_incoming">Εισερχόμενη κλήση</string>
+    <string name="inapp_call_notification_ongoing">Σε εξέλιξη</string>
 </resources>

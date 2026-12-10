@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">İçindeki tüm %1$d mesaj(lar) QCall\'dan kaldırılacaktır.</string>
     <string name="sms_delete_thread_body_system">Ayrıca sistemin Mesajlar uygulamasından da silinecekler.</string>
     <string name="sms_delete_thread_action">Görüşmeyi sil</string>
+    <string name="settings_call_mode_title">Arama ekranı</string>
+    <string name="settings_call_mode_system">Sistem telefonu uygulaması</string>
+    <string name="settings_call_mode_in_app">Uygulama içi tam ekran</string>
+    <string name="settings_call_mode_dialog_title">Sahte arama nasıl görünmeli?</string>
+    <string name="settings_call_mode_system_desc">Sistem çağrı hesabını kullandığından yanıtlama, reddetme ve çağrı kaydı gerçek bir çağrı gibi davranır.</string>
+    <string name="settings_call_mode_in_app_desc">QCall kendi tam ekran çağrı ekranını çizer, bu nedenle sistemin QCall\'ın bir çağrı hesabını etkinleştirmesine izin vermediği durumlarda da çalışır.</string>
+    <string name="settings_call_mode_fullscreen_title">Tam ekran bildirimlerine izin ver</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Kilit ekranı üzerinde çağrı ekranının gösterilmesi gerekiyor</string>
+    <string name="inapp_call_incoming">Gelen çağrı</string>
+    <string name="inapp_call_ongoing">Devam etmekte</string>
+    <string name="inapp_call_answer">Cevap</string>
+    <string name="inapp_call_decline">Reddetmek</string>
+    <string name="inapp_call_hang_up">Telefonu kapatmak</string>
+    <string name="inapp_call_mute">Sesini kapatmak</string>
+    <string name="inapp_call_speaker">Hoparlör</string>
+    <string name="inapp_call_channel_name">Uygulama içi arama ekranı</string>
+    <string name="inapp_call_channel_description">Sahte bir arama çalarken gösterilir</string>
+    <string name="inapp_call_notification_incoming">Gelen çağrı</string>
+    <string name="inapp_call_notification_ongoing">Devam etmekte</string>
 </resources>

@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Все сообщения %1$d в нем будут удалены из QCall.</string>
     <string name="sms_delete_thread_body_system">Они также будут удалены из системного приложения «Сообщения».</string>
     <string name="sms_delete_thread_action">Удалить разговор</string>
+    <string name="settings_call_mode_title">Экран вызова</string>
+    <string name="settings_call_mode_system">Системное приложение для телефона</string>
+    <string name="settings_call_mode_in_app">Полноэкранный режим в приложении</string>
+    <string name="settings_call_mode_dialog_title">Как должен выглядеть ложный звонок?</string>
+    <string name="settings_call_mode_system_desc">Использует учетную запись системного вызова, поэтому ответ, отклонение и журнал вызовов ведут себя как реальный вызов.</string>
+    <string name="settings_call_mode_in_app_desc">QCall рисует собственный полноэкранный экран вызова, поэтому он по-прежнему работает там, где система не позволяет QCall включить учетную запись вызова.</string>
+    <string name="settings_call_mode_fullscreen_title">Разрешить полноэкранные уведомления</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Нужно, чтобы экран вызова показывался поверх экрана блокировки</string>
+    <string name="inapp_call_incoming">Входящий звонок</string>
+    <string name="inapp_call_ongoing">В ходе выполнения</string>
+    <string name="inapp_call_answer">Отвечать</string>
+    <string name="inapp_call_decline">Отклонить</string>
+    <string name="inapp_call_hang_up">Вешать трубку</string>
+    <string name="inapp_call_mute">Немой</string>
+    <string name="inapp_call_speaker">Спикер</string>
+    <string name="inapp_call_channel_name">Экран вызова в приложении</string>
+    <string name="inapp_call_channel_description">Отображается во время ложного звонка</string>
+    <string name="inapp_call_notification_incoming">Входящий звонок</string>
+    <string name="inapp_call_notification_ongoing">В ходе выполнения</string>
 </resources>

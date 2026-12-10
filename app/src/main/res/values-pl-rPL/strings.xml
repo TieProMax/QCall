@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Wszystkie zawarte w nim wiadomości %1$d zostaną usunięte z QCall.</string>
     <string name="sms_delete_thread_body_system">Zostaną również usunięte z systemowej aplikacji Wiadomości.</string>
     <string name="sms_delete_thread_action">Usuń rozmowę</string>
+    <string name="settings_call_mode_title">Ekran połączenia</string>
+    <string name="settings_call_mode_system">Aplikacja na telefon systemowy</string>
+    <string name="settings_call_mode_in_app">Pełny ekran w aplikacji</string>
+    <string name="settings_call_mode_dialog_title">Jak powinno wyglądać fałszywe połączenie?</string>
+    <string name="settings_call_mode_system_desc">Korzysta z konta połączeń systemowych, więc odbieranie, odrzucanie i rejestr połączeń zachowują się jak prawdziwe połączenie.</string>
+    <string name="settings_call_mode_in_app_desc">QCall rysuje własny pełnoekranowy ekran połączeń, więc nadal działa tam, gdzie system nie pozwala QCall na włączenie konta połączeń.</string>
+    <string name="settings_call_mode_fullscreen_title">Zezwalaj na powiadomienia pełnoekranowe</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Wymagane, aby wyświetlić ekran połączenia na ekranie blokady</string>
+    <string name="inapp_call_incoming">Połączenie przychodzące</string>
+    <string name="inapp_call_ongoing">W toku</string>
+    <string name="inapp_call_answer">Odpowiedź</string>
+    <string name="inapp_call_decline">Spadek</string>
+    <string name="inapp_call_hang_up">Odłożyć słuchawkę</string>
+    <string name="inapp_call_mute">Niemy</string>
+    <string name="inapp_call_speaker">Głośnik</string>
+    <string name="inapp_call_channel_name">Ekran połączenia w aplikacji</string>
+    <string name="inapp_call_channel_description">Wyświetlany, gdy dzwoni fałszywe połączenie</string>
+    <string name="inapp_call_notification_incoming">Połączenie przychodzące</string>
+    <string name="inapp_call_notification_ongoing">W toku</string>
 </resources>

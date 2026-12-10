@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Kaikki sen %1$d viestit poistetaan QCallista.</string>
     <string name="sms_delete_thread_body_system">Ne poistetaan myös järjestelmän Viestit-sovelluksesta.</string>
     <string name="sms_delete_thread_action">Poista keskustelu</string>
+    <string name="settings_call_mode_title">Puhelunäyttö</string>
+    <string name="settings_call_mode_system">Järjestelmän puhelinsovellus</string>
+    <string name="settings_call_mode_in_app">Sovelluksen sisäinen koko näyttö</string>
+    <string name="settings_call_mode_dialog_title">Miltä valepuhelun pitäisi näyttää?</string>
+    <string name="settings_call_mode_system_desc">Käyttää järjestelmän puhelutiliä, joten vastaaminen, kieltäytyminen ja puheluloki toimivat kuin oikea puhelu.</string>
+    <string name="settings_call_mode_in_app_desc">QCall piirtää oman koko näytön puhelunäyttönsä, joten se toimii edelleen silloin, kun järjestelmä ei anna QCallin ottaa käyttöön puhelutiliä.</string>
+    <string name="settings_call_mode_fullscreen_title">Salli koko näytön ilmoitukset</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Tarvitaan puhelunäytön näyttämiseen lukitusnäytön päällä</string>
+    <string name="inapp_call_incoming">Saapuva puhelu</string>
+    <string name="inapp_call_ongoing">Käynnissä</string>
+    <string name="inapp_call_answer">Vastaus</string>
+    <string name="inapp_call_decline">Hylkää</string>
+    <string name="inapp_call_hang_up">Katkaise puhelu</string>
+    <string name="inapp_call_mute">Mykistä</string>
+    <string name="inapp_call_speaker">Kaiutin</string>
+    <string name="inapp_call_channel_name">Sovelluksen sisäinen puhelunäyttö</string>
+    <string name="inapp_call_channel_description">Näytetään, kun valepuhelu soi</string>
+    <string name="inapp_call_notification_incoming">Saapuva puhelu</string>
+    <string name="inapp_call_notification_ongoing">Käynnissä</string>
 </resources>

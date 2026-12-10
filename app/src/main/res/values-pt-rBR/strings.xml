@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Todas as mensagens %1$d contidas nele serão removidas do QCall.</string>
     <string name="sms_delete_thread_body_system">Eles também serão excluídos do aplicativo Mensagens do sistema.</string>
     <string name="sms_delete_thread_action">Excluir conversa</string>
+    <string name="settings_call_mode_title">Tela de chamada</string>
+    <string name="settings_call_mode_system">Aplicativo de telefone do sistema</string>
+    <string name="settings_call_mode_in_app">Tela cheia no aplicativo</string>
+    <string name="settings_call_mode_dialog_title">Como a chamada falsa deve aparecer?</string>
+    <string name="settings_call_mode_system_desc">Usa a conta de chamadas do sistema, portanto, atender, recusar e o registro de chamadas se comportam como uma chamada real.</string>
+    <string name="settings_call_mode_in_app_desc">O QCall desenha sua própria tela de chamada em tela cheia, portanto ainda funciona onde o sistema não permite que o QCall habilite uma conta de chamada.</string>
+    <string name="settings_call_mode_fullscreen_title">Permitir notificações em tela cheia</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Necessário para mostrar a tela de chamada na tela de bloqueio</string>
+    <string name="inapp_call_incoming">Chamada recebida</string>
+    <string name="inapp_call_ongoing">Em andamento</string>
+    <string name="inapp_call_answer">Responder</string>
+    <string name="inapp_call_decline">Declínio</string>
+    <string name="inapp_call_hang_up">Desligar</string>
+    <string name="inapp_call_mute">Mudo</string>
+    <string name="inapp_call_speaker">Palestrante</string>
+    <string name="inapp_call_channel_name">Tela de chamada no aplicativo</string>
+    <string name="inapp_call_channel_description">Exibido enquanto uma chamada falsa está tocando</string>
+    <string name="inapp_call_notification_incoming">Chamada recebida</string>
+    <string name="inapp_call_notification_ongoing">Em andamento</string>
 </resources>

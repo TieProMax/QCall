@@ -465,13 +465,12 @@ object QuickTriggerManager {
         FakeCallAlarmScheduler.cancel(context)
         FakeCallSchedulerService.cancel(context)
         configureRuntimeAudioOverride(context, runtimeAudioUri, runtimeAudioName)
-        val telecomHelper = TelecomHelper(context)
-        telecomHelper.registerOrUpdatePhoneAccount(request.providerName)
-        val triggered = if (telecomHelper.isAccountEnabled()) {
-            telecomHelper.triggerIncomingCall(request.callerName, request.callerNumber)
-        } else {
-            false
-        }
+        val triggered = CallTriggerRouter.trigger(
+            context = context,
+            callerName = request.callerName,
+            callerNumber = request.callerNumber,
+            providerName = request.providerName
+        )
 
         if (triggered) {
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

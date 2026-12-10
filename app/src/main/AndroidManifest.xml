@@ -13,6 +13,13 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- 应用内来电界面要在锁屏上直接顶上来，靠的是全屏通知。
+         Android 14 起这个权限默认不给，需要用户手动允许（设置里有入口）。 -->
+    <uses-permission
+        android:name="android.permission.USE_FULL_SCREEN_INTENT"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
@@ -248,6 +255,24 @@
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@style/Theme.Phony.ShortcutTrigger" />
+
+        <!-- 应用内来电：不注册通话账户，自己弹全屏界面。铃声、震动、超时都归这个服务管。 -->
+        <service
+            android:name=".InAppCallService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <activity
+            android:name=".InAppCallActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:screenOrientation="portrait"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Phony.CallScreen"
+            android:turnScreenOn="true" />
 
         <activity
             android:name=".MainActivity"

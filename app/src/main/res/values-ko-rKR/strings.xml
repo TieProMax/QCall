@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">그 안의 모든 %1$d 메시지가 QCall에서 제거됩니다.</string>
     <string name="sms_delete_thread_body_system">시스템 메시지 앱에서도 삭제됩니다.</string>
     <string name="sms_delete_thread_action">대화 삭제</string>
+    <string name="settings_call_mode_title">통화 화면</string>
+    <string name="settings_call_mode_system">시스템 전화 앱</string>
+    <string name="settings_call_mode_in_app">인앱 전체 화면</string>
+    <string name="settings_call_mode_dialog_title">가짜 전화는 어떻게 나타나나요?</string>
+    <string name="settings_call_mode_system_desc">시스템 통화 계정을 사용하므로 응답, 거부 및 통화 기록이 실제 통화처럼 작동합니다.</string>
+    <string name="settings_call_mode_in_app_desc">QCall은 자체 전체 화면 통화 화면을 그리므로 시스템에서 QCall이 통화 계정을 활성화하지 못하는 경우에도 작동합니다.</string>
+    <string name="settings_call_mode_fullscreen_title">전체 화면 알림 허용</string>
+    <string name="settings_call_mode_fullscreen_subtitle">잠금 화면 위에 통화 화면을 표시하는 데 필요합니다.</string>
+    <string name="inapp_call_incoming">전화 수신</string>
+    <string name="inapp_call_ongoing">진행 중</string>
+    <string name="inapp_call_answer">답변</string>
+    <string name="inapp_call_decline">감소</string>
+    <string name="inapp_call_hang_up">끊으세요</string>
+    <string name="inapp_call_mute">무음</string>
+    <string name="inapp_call_speaker">스피커</string>
+    <string name="inapp_call_channel_name">인앱 통화 화면</string>
+    <string name="inapp_call_channel_description">가짜 전화가 울리는 동안 표시됨</string>
+    <string name="inapp_call_notification_incoming">전화 수신</string>
+    <string name="inapp_call_notification_ongoing">진행 중</string>
 </resources>

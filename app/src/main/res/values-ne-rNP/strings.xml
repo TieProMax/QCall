@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">यसमा रहेका सबै %1$d सन्देश(हरू) QCall बाट हटाइनेछ।</string>
     <string name="sms_delete_thread_body_system">तिनीहरू प्रणाली सन्देश एपबाट पनि मेटिने छन्।</string>
     <string name="sms_delete_thread_action">कुराकानी मेटाउनुहोस्</string>
+    <string name="settings_call_mode_title">कल स्क्रिन</string>
+    <string name="settings_call_mode_system">प्रणाली फोन अनुप्रयोग</string>
+    <string name="settings_call_mode_in_app">इन-एप फुल स्क्रिन</string>
+    <string name="settings_call_mode_dialog_title">नक्कली कल कसरी देखा पर्छ?</string>
+    <string name="settings_call_mode_system_desc">प्रणाली कल खाता प्रयोग गर्दछ, त्यसैले जवाफ, अस्वीकार र कल लग एक वास्तविक कल जस्तै व्यवहार।</string>
+    <string name="settings_call_mode_in_app_desc">QCall ले आफ्नै पूर्ण-स्क्रिन कल स्क्रिन कोर्छ, त्यसैले यसले अझै पनि काम गर्दछ जहाँ प्रणालीले QCall लाई कल खाता सक्षम गर्न दिँदैन।</string>
+    <string name="settings_call_mode_fullscreen_title">पूर्ण-स्क्रिन सूचनाहरूलाई अनुमति दिनुहोस्</string>
+    <string name="settings_call_mode_fullscreen_subtitle">लक स्क्रिनमा कल स्क्रिन देखाउन आवश्यक छ</string>
+    <string name="inapp_call_incoming">आगमन कल</string>
+    <string name="inapp_call_ongoing">चलिरहेको छ</string>
+    <string name="inapp_call_answer">जवाफ</string>
+    <string name="inapp_call_decline">अस्वीकार गर्नुहोस्</string>
+    <string name="inapp_call_hang_up">बन्द गर्नुहोस्</string>
+    <string name="inapp_call_mute">मौन</string>
+    <string name="inapp_call_speaker">वक्ता</string>
+    <string name="inapp_call_channel_name">इन-एप कल स्क्रिन</string>
+    <string name="inapp_call_channel_description">नक्कली कल बजिरहेको बेला देखाइन्छ</string>
+    <string name="inapp_call_notification_incoming">आगमन कल</string>
+    <string name="inapp_call_notification_ongoing">चलिरहेको छ</string>
 </resources>

@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Tất cả (các) tin nhắn %1$d trong đó sẽ bị xóa khỏi QCall.</string>
     <string name="sms_delete_thread_body_system">Chúng cũng sẽ bị xóa khỏi ứng dụng Tin nhắn hệ thống.</string>
     <string name="sms_delete_thread_action">Xóa cuộc trò chuyện</string>
+    <string name="settings_call_mode_title">Màn hình cuộc gọi</string>
+    <string name="settings_call_mode_system">Ứng dụng điện thoại hệ thống</string>
+    <string name="settings_call_mode_in_app">Toàn màn hình trong ứng dụng</string>
+    <string name="settings_call_mode_dialog_title">Cuộc gọi giả sẽ xuất hiện như thế nào?</string>
+    <string name="settings_call_mode_system_desc">Sử dụng tài khoản cuộc gọi hệ thống nên việc trả lời, từ chối và nhật ký cuộc gọi hoạt động giống như một cuộc gọi thực.</string>
+    <string name="settings_call_mode_in_app_desc">QCall tự vẽ màn hình cuộc gọi toàn màn hình nên vẫn hoạt động khi hệ thống không cho QCall kích hoạt tài khoản cuộc gọi.</string>
+    <string name="settings_call_mode_fullscreen_title">Cho phép thông báo toàn màn hình</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Cần hiện màn hình cuộc gọi lên màn hình khóa</string>
+    <string name="inapp_call_incoming">Cuộc gọi đến</string>
+    <string name="inapp_call_ongoing">Đang tiến hành</string>
+    <string name="inapp_call_answer">Trả lời</string>
+    <string name="inapp_call_decline">Sự suy sụp</string>
+    <string name="inapp_call_hang_up">Cúp máy</string>
+    <string name="inapp_call_mute">Tắt tiếng</string>
+    <string name="inapp_call_speaker">Loa</string>
+    <string name="inapp_call_channel_name">Màn hình cuộc gọi trong ứng dụng</string>
+    <string name="inapp_call_channel_description">Hiển thị khi cuộc gọi giả đang đổ chuông</string>
+    <string name="inapp_call_notification_incoming">Cuộc gọi đến</string>
+    <string name="inapp_call_notification_ongoing">Đang tiến hành</string>
 </resources>

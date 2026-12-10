@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">All %1$d message(s) in it will be removed from QCall.</string>
     <string name="sms_delete_thread_body_system">They will also be deleted from the system Messages app.</string>
     <string name="sms_delete_thread_action">Delete conversation</string>
+    <string name="settings_call_mode_title">Call screen</string>
+    <string name="settings_call_mode_system">System phone app</string>
+    <string name="settings_call_mode_in_app">In-app full screen</string>
+    <string name="settings_call_mode_dialog_title">How should the fake call appear?</string>
+    <string name="settings_call_mode_system_desc">Uses the system call account, so answering, declining and the call log behave like a real call.</string>
+    <string name="settings_call_mode_in_app_desc">QCall draws its own full-screen call screen, so it still works where the system will not let QCall enable a call account.</string>
+    <string name="settings_call_mode_fullscreen_title">Allow full-screen notifications</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Needed to show the call screen over the lock screen</string>
+    <string name="inapp_call_incoming">Incoming call</string>
+    <string name="inapp_call_ongoing">In progress</string>
+    <string name="inapp_call_answer">Answer</string>
+    <string name="inapp_call_decline">Decline</string>
+    <string name="inapp_call_hang_up">Hang up</string>
+    <string name="inapp_call_mute">Mute</string>
+    <string name="inapp_call_speaker">Speaker</string>
+    <string name="inapp_call_channel_name">In-app call screen</string>
+    <string name="inapp_call_channel_description">Shown while a fake call is ringing</string>
+    <string name="inapp_call_notification_incoming">Incoming call</string>
+    <string name="inapp_call_notification_ongoing">In progress</string>
 </resources>

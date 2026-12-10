@@ -82,25 +82,26 @@ class FakeCallSchedulerService : Service() {
                     ).apply { acquire((delaySeconds + 10).coerceAtLeast(10) * 1_000L) }
 
                     try {
-                        val telecomHelper = TelecomHelper(applicationContext)
-                        telecomHelper.registerOrUpdatePhoneAccount(
-                            providerName.ifBlank { getString(R.string.default_provider_name) }
-                        )
                         delay(delaySeconds * 1_000L)
-                        if (telecomHelper.isAccountEnabled()) {
+                        // 一次性的运行时语音设置必须在触发前写好：应用内模式由服务消费，
+                        // 系统模式由连接层消费，两边读的是同一批 key。
+                        QuickTriggerManager.configureRuntimeAudioOverride(
+                            applicationContext,
+                            runtimeAudioUri.ifBlank { null },
+                            runtimeAudioName.takeIf { runtimeAudioUri.isNotBlank() }
+                        )
+                        val triggered = CallTriggerRouter.trigger(
+                            context = applicationContext,
+                            callerName = callerName,
+                            callerNumber = callerNumber,
+                            providerName = providerName.ifBlank { getString(R.string.default_provider_name) }
+                        )
+                        if (!triggered) {
                             QuickTriggerManager.configureRuntimeAudioOverride(
                                 applicationContext,
-                                runtimeAudioUri.ifBlank { null },
-                                runtimeAudioName.takeIf { runtimeAudioUri.isNotBlank() }
+                                null,
+                                null
                             )
-                            val triggered = telecomHelper.triggerIncomingCall(callerName, callerNumber)
-                            if (!triggered) {
-                                QuickTriggerManager.configureRuntimeAudioOverride(
-                                    applicationContext,
-                                    null,
-                                    null
-                                )
-                            }
                         }
                     } finally {
                         applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

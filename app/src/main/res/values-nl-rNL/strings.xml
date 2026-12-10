@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Alle %1$d berichten daarin zullen uit QCall worden verwijderd.</string>
     <string name="sms_delete_thread_body_system">Ze worden ook verwijderd uit de systeemberichten-app.</string>
     <string name="sms_delete_thread_action">Gesprek verwijderen</string>
+    <string name="settings_call_mode_title">Oproepscherm</string>
+    <string name="settings_call_mode_system">Systeemtelefoon-app</string>
+    <string name="settings_call_mode_in_app">Volledig scherm in de app</string>
+    <string name="settings_call_mode_dialog_title">Hoe moet de nepoproep verschijnen?</string>
+    <string name="settings_call_mode_system_desc">Maakt gebruik van het systeemoproepaccount, dus het beantwoorden, weigeren en het oproeplogboek gedragen zich als een echte oproep.</string>
+    <string name="settings_call_mode_in_app_desc">QCall tekent zijn eigen oproepscherm op volledig scherm, dus het werkt nog steeds als het systeem QCall geen oproepaccount laat inschakelen.</string>
+    <string name="settings_call_mode_fullscreen_title">Sta meldingen op volledig scherm toe</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Nodig om het oproepscherm via het vergrendelscherm weer te geven</string>
+    <string name="inapp_call_incoming">Inkomend gesprek</string>
+    <string name="inapp_call_ongoing">In uitvoering</string>
+    <string name="inapp_call_answer">Antwoord</string>
+    <string name="inapp_call_decline">Afwijzen</string>
+    <string name="inapp_call_hang_up">Hang op</string>
+    <string name="inapp_call_mute">Stom</string>
+    <string name="inapp_call_speaker">Spreker</string>
+    <string name="inapp_call_channel_name">In-app oproepscherm</string>
+    <string name="inapp_call_channel_description">Wordt weergegeven terwijl er een nepoproep overgaat</string>
+    <string name="inapp_call_notification_incoming">Inkomend gesprek</string>
+    <string name="inapp_call_notification_ongoing">In uitvoering</string>
 </resources>

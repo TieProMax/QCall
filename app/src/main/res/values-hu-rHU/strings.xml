@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">A benne lévő összes %1$d üzenet(ek) eltávolításra kerülnek a QCallból.</string>
     <string name="sms_delete_thread_body_system">A rendszer az Üzenetek alkalmazásból is törli őket.</string>
     <string name="sms_delete_thread_action">Beszélgetés törlése</string>
+    <string name="settings_call_mode_title">Hívás képernyő</string>
+    <string name="settings_call_mode_system">Rendszertelefon alkalmazás</string>
+    <string name="settings_call_mode_in_app">Alkalmazáson belüli teljes képernyő</string>
+    <string name="settings_call_mode_dialog_title">Hogyan jelenjen meg a hamis hívás?</string>
+    <string name="settings_call_mode_system_desc">A rendszerhívásfiókot használja, így a fogadás, a visszautasítás és a hívásnapló valódi hívásként viselkedik.</string>
+    <string name="settings_call_mode_in_app_desc">A QCall saját, teljes képernyős hívásképernyőt készít, így továbbra is működik ott, ahol a rendszer nem engedi, hogy a QCall engedélyezze a hívásfiókot.</string>
+    <string name="settings_call_mode_fullscreen_title">Teljes képernyős értesítések engedélyezése</string>
+    <string name="settings_call_mode_fullscreen_subtitle">A hívási képernyő megjelenítéséhez szükséges a lezárási képernyőn</string>
+    <string name="inapp_call_incoming">Bejövő hívás</string>
+    <string name="inapp_call_ongoing">Folyamatban van</string>
+    <string name="inapp_call_answer">Válasz</string>
+    <string name="inapp_call_decline">Hanyatlás</string>
+    <string name="inapp_call_hang_up">Tedd le</string>
+    <string name="inapp_call_mute">Néma</string>
+    <string name="inapp_call_speaker">Hangszóró</string>
+    <string name="inapp_call_channel_name">Alkalmazáson belüli hívás képernyő</string>
+    <string name="inapp_call_channel_description">Hamis hívás csengése közben látható</string>
+    <string name="inapp_call_notification_incoming">Bejövő hívás</string>
+    <string name="inapp_call_notification_ongoing">Folyamatban van</string>
 </resources>

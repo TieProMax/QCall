@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Alle %1$d boodskap(pe) daarin sal van QCall verwyder word.</string>
     <string name="sms_delete_thread_body_system">Hulle sal ook uit die stelselboodskappe-toepassing uitgevee word.</string>
     <string name="sms_delete_thread_action">Vee gesprek uit</string>
+    <string name="settings_call_mode_title">Oproep skerm</string>
+    <string name="settings_call_mode_system">Stelselfoontoepassing</string>
+    <string name="settings_call_mode_in_app">Inprogram volskerm</string>
+    <string name="settings_call_mode_dialog_title">Hoe moet die vals oproep verskyn?</string>
+    <string name="settings_call_mode_system_desc">Gebruik die stelseloproeprekening, so antwoord, weiering en die oproeplog gedra soos \'n regte oproep.</string>
+    <string name="settings_call_mode_in_app_desc">QCall teken sy eie volskerm-oproepskerm, so dit werk steeds waar die stelsel nie sal toelaat dat QCall \'n oproeprekening aktiveer nie.</string>
+    <string name="settings_call_mode_fullscreen_title">Laat volskermkennisgewings toe</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Nodig om die oproepskerm oor die sluitskerm te wys</string>
+    <string name="inapp_call_incoming">Inkomende oproep</string>
+    <string name="inapp_call_ongoing">Aan die gang</string>
+    <string name="inapp_call_answer">Antwoord</string>
+    <string name="inapp_call_decline">Weier</string>
+    <string name="inapp_call_hang_up">Hang af</string>
+    <string name="inapp_call_mute">Demp</string>
+    <string name="inapp_call_speaker">Spreker</string>
+    <string name="inapp_call_channel_name">Inprogram-oproepskerm</string>
+    <string name="inapp_call_channel_description">Getoon terwyl \'n vals oproep lui</string>
+    <string name="inapp_call_notification_incoming">Inkomende oproep</string>
+    <string name="inapp_call_notification_ongoing">Aan die gang</string>
 </resources>

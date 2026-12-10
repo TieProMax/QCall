@@ -421,4 +421,23 @@
     <string name="sms_delete_thread_body">Све %1$d поруке у њему биће уклоњене из QCall-а.</string>
     <string name="sms_delete_thread_body_system">Они ће такође бити избрисани из системске апликације Поруке.</string>
     <string name="sms_delete_thread_action">Избришите конверзацију</string>
+    <string name="settings_call_mode_title">Екран позива</string>
+    <string name="settings_call_mode_system">Апликација за системски телефон</string>
+    <string name="settings_call_mode_in_app">У апликацији преко целог екрана</string>
+    <string name="settings_call_mode_dialog_title">Како би се лажни позив требао појавити?</string>
+    <string name="settings_call_mode_system_desc">Користи налог системског позива, тако да се јављање, одбијање и евиденција позива понашају као прави позив.</string>
+    <string name="settings_call_mode_in_app_desc">КЦалл црта свој сопствени екран позива преко целог екрана, тако да и даље ради тамо где систем неће дозволити КЦалл-у да омогући налог за позив.</string>
+    <string name="settings_call_mode_fullscreen_title">Дозволите обавештења преко целог екрана</string>
+    <string name="settings_call_mode_fullscreen_subtitle">Потребно је да се екран позива прикаже преко закључаног екрана</string>
+    <string name="inapp_call_incoming">Долазни позив</string>
+    <string name="inapp_call_ongoing">У току</string>
+    <string name="inapp_call_answer">Одговори</string>
+    <string name="inapp_call_decline">Одбиј</string>
+    <string name="inapp_call_hang_up">Прекини</string>
+    <string name="inapp_call_mute">Муте</string>
+    <string name="inapp_call_speaker">Спеакер</string>
+    <string name="inapp_call_channel_name">Екран позива у апликацији</string>
+    <string name="inapp_call_channel_description">Приказује се док звони лажни позив</string>
+    <string name="inapp_call_notification_incoming">Долазни позив</string>
+    <string name="inapp_call_notification_ongoing">У току</string>
 </resources>

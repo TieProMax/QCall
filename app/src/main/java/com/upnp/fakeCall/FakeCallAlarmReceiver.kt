@@ -50,11 +50,13 @@ class FakeCallAlarmReceiver : BroadcastReceiver() {
                 val callerNumber = intent?.getStringExtra(EXTRA_CALLER_NUMBER).orEmpty()
                 val providerName = intent?.getStringExtra(EXTRA_PROVIDER_NAME).orEmpty()
 
-                val telecomHelper = TelecomHelper(context)
-                telecomHelper.registerOrUpdatePhoneAccount(providerName.ifBlank { context.getString(R.string.default_provider_name) })
-                if (telecomHelper.isAccountEnabled()) {
-                    telecomHelper.triggerIncomingCall(callerName, callerNumber)
-                }
+                // 按用户选的"来电方式"分流：系统通话账户 or 应用内全屏界面。
+                CallTriggerRouter.trigger(
+                    context = context,
+                    callerName = callerName,
+                    callerNumber = callerNumber,
+                    providerName = providerName.ifBlank { context.getString(R.string.default_provider_name) }
+                )
             } finally {
                 if (wakeLock.isHeld) {
                     runCatching { wakeLock.release() }
