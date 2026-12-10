@@ -30,6 +30,17 @@
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
 
+    <!-- Android 11 起的包可见性限制：不声明就查不到"谁能处理改默认短信应用"，
+         resolveActivity 会误判为无入口，于是把用户直接丢到设置页。 -->
+    <queries>
+        <intent>
+            <action android:name="android.provider.Telephony.ACTION_CHANGE_DEFAULT" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.MANAGE_DEFAULT_APPS_SETTINGS" />
+        </intent>
+    </queries>
+
     <application
         android:name=".FakeCallApplication"
         android:allowBackup="true"
@@ -180,6 +191,20 @@
                 <data android:mimeType="application/vnd.wap.mms-message" />
             </intent-filter>
         </receiver>
+
+        <!-- 官方要求的"应用内切换默认短信应用"入口。系统在计算候选时也会查这个
+             action，缺了它 QCall 就不会出现在"默认应用 → 短信"的候选列表里。 -->
+        <activity
+            android:name=".sms.SmsDefaultAppActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.Phony.ShortcutTrigger">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.ACTION_CHANGE_DEFAULT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <!-- 供系统识别为"可处理发短信请求"的应用，是成为默认短信应用候选的必要条件 -->
         <activity

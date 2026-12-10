@@ -1,12 +1,16 @@
 package com.upnp.fakeCall.sms
 
+import android.Manifest
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
+import androidx.core.content.ContextCompat
 
 /**
  * 默认短信应用角色的申请 / 查询 / 归还。
@@ -24,8 +28,24 @@ object SmsRoleHelper {
 
     private const val SECURE_DEFAULT_SMS = "sms_default_application"
 
-    private const val ACTION_CHANGE_DEFAULT = "android.intent.action.CHANGE_DEFAULT"
+    // Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT 的真实取值。
+    // v2.11 / v2.12 误写成 "android.intent.action.CHANGE_DEFAULT"，系统里没有任何
+    // 组件声明这个 action，startActivity 抛 ActivityNotFoundException 被 catch 之后
+    // 表现就是"点了没反应、也不弹窗"。
+    private const val ACTION_CHANGE_DEFAULT = "android.provider.Telephony.ACTION_CHANGE_DEFAULT"
     private const val EXTRA_PACKAGE_NAME = "package"
+
+    private const val ACTION_SMS_DELIVER = "android.provider.Telephony.SMS_DELIVER"
+    private const val ACTION_WAP_PUSH_DELIVER = "android.provider.Telephony.WAP_PUSH_DELIVER"
+
+    /** 成为默认短信应用必须持有的五个运行时权限（官方文档列举的就是这五个）。 */
+    val RequiredPermissions = arrayOf(
+        Manifest.permission.SEND_SMS,
+        Manifest.permission.RECEIVE_SMS,
+        Manifest.permission.READ_SMS,
+        Manifest.permission.RECEIVE_MMS,
+        Manifest.permission.RECEIVE_WAP_PUSH
+    )
 
     fun isDefaultSmsApp(context: Context): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -82,6 +102,89 @@ object SmsRoleHelper {
             }
         }
         return Intent(ACTION_CHANGE_DEFAULT).putExtra(EXTRA_PACKAGE_NAME, context.packageName)
+    }
+
+    /**
+     * 申请默认短信角色的全部候选路径，按本机实际能解析到的结果排序。
+     *
+     * 为什么不能只用 RoleManager：部分定制 ROM（澎湃 / MIUI / EMUI）里
+     * `createRequestRoleIntent` 会启动一个判定不合格就立刻 finish 的页面，用户看到的
+     * 就是"没有窗口"。而 AOSP 兼容 intent `ACTION_CHANGE_DEFAULT` 由系统设置接管，
+     * 多数 ROM 都保留了这个入口，所以它排第一。
+     */
+    fun requestIntents(context: Context): List<Intent> {
+        val candidates = mutableListOf<Intent>()
+        candidates += Intent(ACTION_CHANGE_DEFAULT).putExtra(EXTRA_PACKAGE_NAME, context.packageName)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            runCatching {
+                val roleManager = context.getSystemService(RoleManager::class.java)
+                if (roleManager != null &&
+                    roleManager.isRoleAvailable(RoleManager.ROLE_SMS) &&
+                    !roleManager.isRoleHeld(RoleManager.ROLE_SMS)
+                ) {
+                    candidates += roleManager.createRequestRoleIntent(RoleManager.ROLE_SMS)
+                }
+            }.onFailure { Log.w(TAG, "role manager intent failed", it) }
+        }
+        return candidates.filter { it.resolveActivity(context.packageManager) != null }
+    }
+
+    /**
+     * 复刻系统对"默认短信应用"的资格判定，并把每一项结果摊开给用户看。
+     *
+     * 这一步是必要的：当系统选择器里根本不列 QCall 时，界面上一句"系统没响应"毫无
+     * 帮助——真正的卡点可能是少一个权限、短信入口没被解析到、接收器没注册。把这些
+     * 逐项显示出来，才能判断是哪里不合格。
+     */
+    data class Diagnostics(
+        val missingPermissions: List<String>,
+        val handlesSmsUri: Boolean,
+        val hasDeliverReceiver: Boolean,
+        val hasWapPushReceiver: Boolean,
+        val roleAvailable: Boolean
+    ) {
+        val qualified: Boolean
+            get() = missingPermissions.isEmpty() &&
+                handlesSmsUri && hasDeliverReceiver && hasWapPushReceiver
+    }
+
+    fun diagnose(context: Context): Diagnostics {
+        val pm = context.packageManager
+        val pkg = context.packageName
+        val missing = RequiredPermissions.filter {
+            ContextCompat.checkSelfPermission(context, it) != PackageManager.PERMISSION_GRANTED
+        }
+        val handlesSms = runCatching {
+            pm.queryIntentActivities(
+                Intent(Intent.ACTION_SENDTO, Uri.parse("sms:")),
+                PackageManager.MATCH_ALL
+            ).any { it.activityInfo?.packageName == pkg }
+        }.getOrDefault(false)
+        val deliver = runCatching {
+            pm.queryBroadcastReceivers(
+                Intent(ACTION_SMS_DELIVER).setPackage(pkg),
+                PackageManager.MATCH_ALL
+            ).isNotEmpty()
+        }.getOrDefault(false)
+        val wap = runCatching {
+            pm.queryBroadcastReceivers(
+                Intent(ACTION_WAP_PUSH_DELIVER).setPackage(pkg).setType("application/vnd.wap.mms-message"),
+                PackageManager.MATCH_ALL
+            ).isNotEmpty()
+        }.getOrDefault(false)
+        val roleAvailable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            context.getSystemService(RoleManager::class.java)
+                ?.isRoleAvailable(RoleManager.ROLE_SMS) == true
+        } else {
+            true
+        }
+        return Diagnostics(
+            missingPermissions = missing,
+            handlesSmsUri = handlesSms,
+            hasDeliverReceiver = deliver,
+            hasWapPushReceiver = wap,
+            roleAvailable = roleAvailable
+        )
     }
 
     /**

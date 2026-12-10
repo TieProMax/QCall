@@ -406,4 +406,12 @@
     <string name="sms_role_failed_confirm">打开系统设置</string>
     <string name="sms_banner_pending_manual">手动设置</string>
     <string name="sms_permissions_denied">需要短信权限才能接管。没有它，接管期间收到的真实短信会被系统丢掉。</string>
+    <string name="sms_diag_header">资格自检</string>
+    <string name="sms_diag_pass">正常</string>
+    <string name="sms_diag_fail">未通过</string>
+    <string name="sms_diag_permissions">短信权限：%1$s</string>
+    <string name="sms_diag_entry">短信入口：%1$s</string>
+    <string name="sms_diag_receiver">短信接收器：%1$s</string>
+    <string name="sms_diag_mms">彩信接收器：%1$s</string>
+    <string name="sms_diag_role">角色服务：%1$s</string>
 </resources>

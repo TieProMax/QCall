@@ -127,6 +127,7 @@ fun VirtualSmsScreen(
 
     var restorePromptVisible by remember { mutableStateOf(false) }
     var roleFailedVisible by remember { mutableStateOf(false) }
+    var roleDiagnostics by remember { mutableStateOf<SmsRoleHelper.Diagnostics?>(null) }
     val scope = rememberCoroutineScope()
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentLifecycle = lifecycleOwner.lifecycle
@@ -157,23 +158,29 @@ fun VirtualSmsScreen(
 
     fun performRoleRequest() {
         SmsRoleHelper.rememberCurrentAsPrevious(context)
-        val intent = SmsRoleHelper.requestIntent(context)
-        if (intent == null) {
+        // 不再只走 RoleManager：定制 ROM 上它的请求页会被判定不合格后立刻关掉，
+        // 用户看到的就是"什么都没弹"。这里按可用性依次尝试所有入口。
+        val intents = SmsRoleHelper.requestIntents(context)
+        if (intents.isEmpty()) {
             VirtualSmsRepository.pending().forEach {
                 VirtualSmsRepository.upsert(it.copy(pendingWrite = false))
             }
             pendingCount = 0
-            Toast.makeText(context, R.string.sms_role_unsupported, Toast.LENGTH_LONG).show()
+            roleDiagnostics = SmsRoleHelper.diagnose(context)
+            roleFailedVisible = true
             return
         }
 
-        // v2.11 的 bug 就在这一行之后：定制 ROM（澎湃 / MIUI 等）对
-        // RoleManager.createRequestRoleIntent 的请求框可能完全不响应——既不报错，
-        // 也不弹窗，直接返回，用户看到的就是"提示有了、窗口没出现"。
-        // 所以这里做三层兜底：能拉起系统页就拉起；拉不起来直接跳设置页；
-        // 仍然没有任何页面出现，就用下面的对话框把用户手动送到设置页。
-        val launched = runCatching { roleLauncher.launch(intent) }.isSuccess
-        if (!launched) {
+        var launchedAny = false
+        for (intent in intents) {
+            val ok = runCatching { roleLauncher.launch(intent) }.isSuccess
+            if (ok) {
+                launchedAny = true
+                break
+            }
+        }
+        if (!launchedAny) {
+            roleDiagnostics = SmsRoleHelper.diagnose(context)
             if (!SmsRoleHelper.openDefaultAppsSettings(context)) {
                 roleFailedVisible = true
             }
@@ -183,7 +190,7 @@ fun VirtualSmsScreen(
         Toast.makeText(context, R.string.sms_role_request_hint, Toast.LENGTH_LONG).show()
 
         // 看门狗：900 毫秒后如果本界面依然处于前台（说明没有任何系统页面被拉起），
-        // 而且角色还没拿到，就判定系统没响应，弹出可操作的兜底对话框。
+        // 而且角色还没拿到，就判定系统没响应，弹出带自检结果的兜底对话框。
         scope.launch {
             delay(900)
             val stillForeground = currentLifecycle.currentState
@@ -192,6 +199,7 @@ fun VirtualSmsScreen(
                 !SmsRoleHelper.isDefaultSmsApp(context) &&
                 !restorePromptVisible
             ) {
+                roleDiagnostics = SmsRoleHelper.diagnose(context)
                 roleFailedVisible = true
             }
         }
@@ -343,6 +351,7 @@ fun VirtualSmsScreen(
                             count = pendingCount,
                             onRetry = { requestRole() },
                             onManual = {
+                                roleDiagnostics = SmsRoleHelper.diagnose(context)
                                 if (!SmsRoleHelper.openDefaultAppsSettings(context)) {
                                     roleFailedVisible = true
                                 }
@@ -416,7 +425,27 @@ fun VirtualSmsScreen(
         AlertDialog(
             onDismissRequest = { roleFailedVisible = false },
             title = { Text(stringResource(R.string.sms_role_failed_title)) },
-            text = { Text(stringResource(R.string.sms_role_failed_body)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.sms_role_failed_body))
+                    val lines = buildDiagnosticLines(context, roleDiagnostics)
+                    if (lines.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = stringResource(R.string.sms_diag_header),
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                        lines.forEach { line ->
+                            Text(
+                                text = line,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 2.dp)
+                            )
+                        }
+                    }
+                }
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -434,6 +463,33 @@ fun VirtualSmsScreen(
             }
         )
     }
+}
+
+/**
+ * 把资格自检结果拼成可读的几行。
+ *
+ * 显示这些是刻意的：当系统选择器里不列 QCall 时，只写"系统未响应"无法定位问题。
+ * 逐项列出权限、短信入口、两个接收器和角色服务状态，用户截个图就能确定卡在哪。
+ */
+private fun buildDiagnosticLines(
+    context: Context,
+    diagnostics: SmsRoleHelper.Diagnostics?
+): List<String> {
+    if (diagnostics == null) return emptyList()
+    val pass = context.getString(R.string.sms_diag_pass)
+    val fail = context.getString(R.string.sms_diag_fail)
+    val permissionValue = if (diagnostics.missingPermissions.isEmpty()) {
+        pass
+    } else {
+        diagnostics.missingPermissions.joinToString(", ") { it.substringAfterLast('.') }
+    }
+    return listOf(
+        context.getString(R.string.sms_diag_permissions, permissionValue),
+        context.getString(R.string.sms_diag_entry, if (diagnostics.handlesSmsUri) pass else fail),
+        context.getString(R.string.sms_diag_receiver, if (diagnostics.hasDeliverReceiver) pass else fail),
+        context.getString(R.string.sms_diag_mms, if (diagnostics.hasWapPushReceiver) pass else fail),
+        context.getString(R.string.sms_diag_role, if (diagnostics.roleAvailable) pass else fail)
+    )
 }
 
 @Composable
@@ -1083,13 +1139,7 @@ private fun DirectionChip(
  * 缺 RECEIVE_SMS 更严重：系统不会把 SMS_DELIVER 投递给我们，接管期间的真实短信
  * 会被静默丢掉；缺 SEND_SMS 则无法在通知里直接回复。
  */
-private val SmsRequiredPermissions = arrayOf(
-    Manifest.permission.RECEIVE_SMS,
-    Manifest.permission.READ_SMS,
-    Manifest.permission.SEND_SMS,
-    Manifest.permission.RECEIVE_MMS,
-    Manifest.permission.RECEIVE_WAP_PUSH
-)
+private val SmsRequiredPermissions = SmsRoleHelper.RequiredPermissions
 
 /**
  * 从系统通讯录选择器返回的 uri 里取出「人名 + 号码」。

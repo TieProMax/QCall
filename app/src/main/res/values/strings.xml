@@ -408,4 +408,12 @@
     <string name="sms_role_failed_confirm">Open system settings</string>
     <string name="sms_banner_pending_manual">Set manually</string>
     <string name="sms_permissions_denied">SMS permissions are required to take over. Without them, real messages arriving during the takeover would be lost.</string>
+    <string name="sms_diag_header">Eligibility check</string>
+    <string name="sms_diag_pass">OK</string>
+    <string name="sms_diag_fail">FAILED</string>
+    <string name="sms_diag_permissions">Permissions: %1$s</string>
+    <string name="sms_diag_entry">SMS entry: %1$s</string>
+    <string name="sms_diag_receiver">SMS receiver: %1$s</string>
+    <string name="sms_diag_mms">MMS receiver: %1$s</string>
+    <string name="sms_diag_role">Role service: %1$s</string>
 </resources>
