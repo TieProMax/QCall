@@ -23,7 +23,9 @@ data class VirtualSms(
     val timestamp: Long,
     val incoming: Boolean,
     val writtenToSystem: Boolean = false,
-    val pendingWrite: Boolean = false
+    val pendingWrite: Boolean = false,
+    /** 从通讯录选号码时记下的联系人名；纯手输号码时为空。 */
+    val contactName: String = ""
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)
@@ -33,6 +35,7 @@ data class VirtualSms(
         put("in", incoming)
         put("ws", writtenToSystem)
         put("pw", pendingWrite)
+        put("cn", contactName)
     }
 
     companion object {
@@ -40,7 +43,8 @@ data class VirtualSms(
             address: String,
             body: String,
             incoming: Boolean,
-            pendingWrite: Boolean
+            pendingWrite: Boolean,
+            contactName: String = ""
         ): VirtualSms = VirtualSms(
             id = UUID.randomUUID().toString(),
             address = address,
@@ -48,7 +52,8 @@ data class VirtualSms(
             timestamp = System.currentTimeMillis(),
             incoming = incoming,
             writtenToSystem = false,
-            pendingWrite = pendingWrite
+            pendingWrite = pendingWrite,
+            contactName = contactName
         )
 
         fun fromJson(o: JSONObject): VirtualSms = VirtualSms(
@@ -58,7 +63,8 @@ data class VirtualSms(
             timestamp = o.optLong("ts", System.currentTimeMillis()),
             incoming = o.optBoolean("in", true),
             writtenToSystem = o.optBoolean("ws", false),
-            pendingWrite = o.optBoolean("pw", false)
+            pendingWrite = o.optBoolean("pw", false),
+            contactName = o.optString("cn")
         )
     }
 }
@@ -69,6 +75,10 @@ data class VirtualSmsThread(
 ) {
     val last: VirtualSms get() = messages.last()
     val count: Int get() = messages.size
+
+    /** 会话里最近一次带联系人名的那条；没有就用空串（界面上退回显示号码）。 */
+    val displayName: String
+        get() = messages.lastOrNull { it.contactName.isNotBlank() }?.contactName.orEmpty()
 }
 
 /**

@@ -17,6 +17,12 @@
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- 成为默认短信应用的资格判定里，彩信这两个权限和上面的短信权限是同一组，
+         缺了就可能在系统的默认应用列表里根本不出现。官方「成为默认短信应用」
+         文档要求的五个权限就是 SEND_SMS / RECEIVE_SMS / READ_SMS / RECEIVE_MMS /
+         RECEIVE_WAP_PUSH。 -->
+    <uses-permission android:name="android.permission.RECEIVE_MMS" />
+    <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
     <uses-permission
         android:name="android.permission.WRITE_SMS"
         tools:ignore="ProtectedPermissions" />

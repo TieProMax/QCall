@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -63,6 +64,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -287,7 +289,8 @@ fun FakeCallApp(
                                 navController.navigate(ROUTE_DASHBOARD) { launchSingleTop = true }
                             }
                         },
-                        initialAddress = initialSmsAddress
+                        initialAddress = initialSmsAddress,
+                        bottomBarInset = homeModeBarInset()
                     )
                 }
 
@@ -469,6 +472,18 @@ private fun UpdateBanner(
         }
     }
 }
+
+/**
+ * 底部「来电 / 闹钟 / 短信」切换条实际占掉的高度。
+ *
+ * 它是叠在页面之上的独立元素（不在 Scaffold 的 bottomBar 里），页面自己算不出这块
+ * 空间，所以统一从这里给出：外层上下 6dp + Surface 内上下 6dp + 条目 46dp，
+ * 再加上系统手势条 / 导航栏的高度。
+ */
+@Composable
+private fun homeModeBarInset(): Dp =
+    12.dp + 12.dp + 46.dp +
+        WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
 
 @Composable
 private fun HomeModeNavigationBar(

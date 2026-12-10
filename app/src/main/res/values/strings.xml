@@ -399,4 +399,13 @@
     <string name="sms_banner_pending_retry">Try again</string>
     <string name="sms_restore_prompt_title">Written into Messages</string>
     <string name="sms_restore_prompt_body">Switch back to your usual Messages app now? It will take over real texts again.</string>
+    <string name="sms_pick_contact">Pick from contacts</string>
+    <string name="sms_pick_contact_picked">Saving as %1$s</string>
+    <string name="sms_pick_contact_failed">The contacts picker is not available on this device</string>
+    <string name="sms_contact_permission_denied">Contacts permission was denied. You can still type the number manually.</string>
+    <string name="sms_role_failed_title">The system did not show its picker</string>
+    <string name="sms_role_failed_body">This device did not respond to the request to become the default SMS app, which happens on some customized systems. You can choose it manually: Settings - Apps - Default apps - SMS - QCall. Once that is done, come back here and the queued message will be written automatically.</string>
+    <string name="sms_role_failed_confirm">Open system settings</string>
+    <string name="sms_banner_pending_manual">Set manually</string>
+    <string name="sms_permissions_denied">SMS permissions are required to take over. Without them, real messages arriving during the takeover would be lost.</string>
 </resources>

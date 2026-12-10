@@ -397,4 +397,13 @@
     <string name="sms_banner_pending_retry">重试</string>
     <string name="sms_restore_prompt_title">已写入系统「信息」</string>
     <string name="sms_restore_prompt_body">现在改回原来的「信息」吗？改回后它会重新接管真实短信。</string>
+    <string name="sms_pick_contact">从通讯录选择</string>
+    <string name="sms_pick_contact_picked">保存为“%1$s”</string>
+    <string name="sms_pick_contact_failed">这台设备打不开通讯录选择器</string>
+    <string name="sms_contact_permission_denied">没有通讯录权限，可以直接手动输入号码</string>
+    <string name="sms_role_failed_title">系统没有弹出选择窗口</string>
+    <string name="sms_role_failed_body">这台设备没有响应“设为默认短信应用”的请求，部分定制系统（小米、华为等）会这样。可以到系统设置里手动选择：设置 - 应用 - 默认应用 - 短信 - 选 QCall。选好后回到这里，等待中的消息会自动补写。</string>
+    <string name="sms_role_failed_confirm">打开系统设置</string>
+    <string name="sms_banner_pending_manual">手动设置</string>
+    <string name="sms_permissions_denied">需要短信权限才能接管。没有它，接管期间收到的真实短信会被系统丢掉。</string>
 </resources>

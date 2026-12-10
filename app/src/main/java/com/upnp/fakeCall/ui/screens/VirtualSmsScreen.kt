@@ -3,8 +3,10 @@ package com.upnp.fakeCall.ui.screens
 import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.provider.ContactsContract
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,9 +18,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,6 +36,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Contacts
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material3.AlertDialog
@@ -57,15 +62,19 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -80,6 +89,8 @@ import com.upnp.fakeCall.sms.VirtualSms
 import com.upnp.fakeCall.sms.VirtualSmsRepository
 import com.upnp.fakeCall.sms.VirtualSmsThread
 import com.upnp.fakeCall.sms.VirtualSmsWriter
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -88,7 +99,9 @@ import java.util.Locale
 @Composable
 fun VirtualSmsScreen(
     onBack: () -> Unit,
-    initialAddress: String = ""
+    initialAddress: String = "",
+    /** 底部「来电 / 闹钟 / 短信」切换条占掉的高度，FAB 和输入栏都要避开它。 */
+    bottomBarInset: Dp = 0.dp
 ) {
     val context = LocalContext.current
     val threads by VirtualSmsRepository.threads.collectAsStateWithLifecycle()
@@ -113,6 +126,10 @@ fun VirtualSmsScreen(
     }
 
     var restorePromptVisible by remember { mutableStateOf(false) }
+    var roleFailedVisible by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val currentLifecycle = lifecycleOwner.lifecycle
 
     fun syncRoleState() {
         val held = SmsRoleHelper.isDefaultSmsApp(context)
@@ -138,7 +155,7 @@ fun VirtualSmsScreen(
         syncRoleState()
     }
 
-    fun requestRole() {
+    fun performRoleRequest() {
         SmsRoleHelper.rememberCurrentAsPrevious(context)
         val intent = SmsRoleHelper.requestIntent(context)
         if (intent == null) {
@@ -147,13 +164,71 @@ fun VirtualSmsScreen(
             }
             pendingCount = 0
             Toast.makeText(context, R.string.sms_role_unsupported, Toast.LENGTH_LONG).show()
-        } else {
-            Toast.makeText(context, R.string.sms_role_request_hint, Toast.LENGTH_LONG).show()
-            roleLauncher.launch(intent)
+            return
+        }
+
+        // v2.11 的 bug 就在这一行之后：定制 ROM（澎湃 / MIUI 等）对
+        // RoleManager.createRequestRoleIntent 的请求框可能完全不响应——既不报错，
+        // 也不弹窗，直接返回，用户看到的就是"提示有了、窗口没出现"。
+        // 所以这里做三层兜底：能拉起系统页就拉起；拉不起来直接跳设置页；
+        // 仍然没有任何页面出现，就用下面的对话框把用户手动送到设置页。
+        val launched = runCatching { roleLauncher.launch(intent) }.isSuccess
+        if (!launched) {
+            if (!SmsRoleHelper.openDefaultAppsSettings(context)) {
+                roleFailedVisible = true
+            }
+            return
+        }
+
+        Toast.makeText(context, R.string.sms_role_request_hint, Toast.LENGTH_LONG).show()
+
+        // 看门狗：900 毫秒后如果本界面依然处于前台（说明没有任何系统页面被拉起），
+        // 而且角色还没拿到，就判定系统没响应，弹出可操作的兜底对话框。
+        scope.launch {
+            delay(900)
+            val stillForeground = currentLifecycle.currentState
+                .isAtLeast(Lifecycle.State.RESUMED)
+            if (stillForeground &&
+                !SmsRoleHelper.isDefaultSmsApp(context) &&
+                !restorePromptVisible
+            ) {
+                roleFailedVisible = true
+            }
         }
     }
 
-    val lifecycleOwner = LocalLifecycleOwner.current
+    // 接管短信之前必须先拿到 RECEIVE_SMS / READ_SMS / SEND_SMS 这三个运行时权限。
+    // 少了 RECEIVE_SMS，系统就不会把新短信投递给 QCall，用户在接管期间的验证码、
+    // 银行通知会静默丢失——这比"写不进去"严重得多，所以宁可先拦住。
+    var roleRequestApproved by remember { mutableStateOf(false) }
+    val smsPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { result ->
+        if (result.isNotEmpty() && result.values.all { it }) {
+            roleRequestApproved = true
+        } else {
+            Toast.makeText(context, R.string.sms_permissions_denied, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    fun requestRole() {
+        val missing = SmsRequiredPermissions.filter {
+            ContextCompat.checkSelfPermission(context, it) != PackageManager.PERMISSION_GRANTED
+        }
+        if (missing.isEmpty()) {
+            performRoleRequest()
+        } else {
+            smsPermissionLauncher.launch(missing.toTypedArray())
+        }
+    }
+
+    LaunchedEffect(roleRequestApproved) {
+        if (roleRequestApproved) {
+            roleRequestApproved = false
+            performRoleRequest()
+        }
+    }
+
     DisposableEffect(lifecycleOwner, context) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) syncRoleState()
@@ -162,12 +237,18 @@ fun VirtualSmsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    fun commit(address: String, body: String, incoming: Boolean, writeSystem: Boolean) {
+    fun commit(
+        address: String,
+        body: String,
+        incoming: Boolean,
+        writeSystem: Boolean,
+        contactName: String = ""
+    ) {
         val target = address.trim()
         val text = body.trim()
         if (target.isEmpty() || text.isEmpty()) return
 
-        val message = VirtualSms.create(target, text, incoming, writeSystem)
+        val message = VirtualSms.create(target, text, incoming, writeSystem, contactName)
         VirtualSmsRepository.append(message)
         pendingCount = VirtualSmsRepository.pending().size
 
@@ -193,11 +274,20 @@ fun VirtualSmsScreen(
 
     val selected = openAddress
     if (selected != null) {
+        val selectedThread = threads.firstOrNull { it.address == selected }
         ThreadDetailScreen(
             address = selected,
+            displayName = selectedThread?.displayName.orEmpty(),
+            bottomBarInset = bottomBarInset,
             onBack = { openAddress = null },
             onSend = { body, incoming, writeSystem ->
-                commit(selected, body, incoming, writeSystem)
+                commit(
+                    address = selected,
+                    body = body,
+                    incoming = incoming,
+                    writeSystem = writeSystem,
+                    contactName = selectedThread?.displayName.orEmpty()
+                )
             }
         )
         return
@@ -220,51 +310,70 @@ fun VirtualSmsScreen(
                 )
             )
         },
-        floatingActionButton = {
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
+    ) { padding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = 8.dp,
+                    // 96 是留给 FAB 的，额外再让出底部切换条的高度，最后一行才不会被压住
+                    bottom = 96.dp + bottomBarInset
+                ),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (roleHeld) {
+                    item { RoleBanner(onRestore = { SmsRestoreLauncher.launch(context) }) }
+                    if (!notificationsGranted) {
+                        item {
+                            NotificationWarningBanner(
+                                onOpenSettings = { openNotificationSettings(context) }
+                            )
+                        }
+                    }
+                } else if (pendingCount > 0) {
+                    item {
+                        PendingBanner(
+                            count = pendingCount,
+                            onRetry = { requestRole() },
+                            onManual = {
+                                if (!SmsRoleHelper.openDefaultAppsSettings(context)) {
+                                    roleFailedVisible = true
+                                }
+                            }
+                        )
+                    }
+                }
+
+                if (threads.isEmpty()) {
+                    item { EmptyState() }
+                } else {
+                    items(threads, key = { it.address }) { thread ->
+                        ThreadRow(thread = thread, onClick = { openAddress = thread.address })
+                    }
+                }
+            }
+
+            // FAB 自己定位，不交给 Scaffold：底部「来电 / 闹钟 / 短信」切换条是叠在
+            // 本页之上的，交给 Scaffold 摆会贴到屏幕最底部被它盖住（v2.11 的问题）。
             FloatingActionButton(
                 onClick = {
                     composerAddress = ""
                     composerOpen = true
                 },
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 16.dp, bottom = bottomBarInset + 16.dp),
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             ) {
                 Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.sms_action_new))
-            }
-        },
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
-    ) { padding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
-                top = 8.dp,
-                bottom = 96.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            if (roleHeld) {
-                item { RoleBanner(onRestore = { SmsRestoreLauncher.launch(context) }) }
-                if (!notificationsGranted) {
-                    item {
-                        NotificationWarningBanner(
-                            onOpenSettings = { openNotificationSettings(context) }
-                        )
-                    }
-                }
-            } else if (pendingCount > 0) {
-                item { PendingBanner(count = pendingCount, onRetry = { requestRole() }) }
-            }
-
-            if (threads.isEmpty()) {
-                item { EmptyState() }
-            } else {
-                items(threads, key = { it.address }) { thread ->
-                    ThreadRow(thread = thread, onClick = { openAddress = thread.address })
-                }
             }
         }
     }
@@ -273,9 +382,9 @@ fun VirtualSmsScreen(
         ComposerDialog(
             initialAddress = composerAddress,
             onDismiss = { composerOpen = false },
-            onConfirm = { address, body, incoming, writeSystem ->
+            onConfirm = { address, body, incoming, writeSystem, contactName ->
                 composerOpen = false
-                commit(address, body, incoming, writeSystem)
+                commit(address, body, incoming, writeSystem, contactName)
             }
         )
     }
@@ -297,6 +406,29 @@ fun VirtualSmsScreen(
             },
             dismissButton = {
                 TextButton(onClick = { restorePromptVisible = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+
+    if (roleFailedVisible) {
+        AlertDialog(
+            onDismissRequest = { roleFailedVisible = false },
+            title = { Text(stringResource(R.string.sms_role_failed_title)) },
+            text = { Text(stringResource(R.string.sms_role_failed_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        roleFailedVisible = false
+                        SmsRoleHelper.openDefaultAppsSettings(context)
+                    }
+                ) {
+                    Text(stringResource(R.string.sms_role_failed_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { roleFailedVisible = false }) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
@@ -343,7 +475,7 @@ private fun RoleBanner(onRestore: () -> Unit) {
 }
 
 @Composable
-private fun PendingBanner(count: Int, onRetry: () -> Unit) {
+private fun PendingBanner(count: Int, onRetry: () -> Unit, onManual: () -> Unit) {
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
@@ -355,8 +487,13 @@ private fun PendingBanner(count: Int, onRetry: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
-            TextButton(onClick = onRetry, modifier = Modifier.padding(top = 4.dp)) {
-                Text(stringResource(R.string.sms_banner_pending_retry))
+            Row(modifier = Modifier.padding(top = 4.dp)) {
+                TextButton(onClick = onRetry) {
+                    Text(stringResource(R.string.sms_banner_pending_retry))
+                }
+                TextButton(onClick = onManual) {
+                    Text(stringResource(R.string.sms_banner_pending_manual))
+                }
             }
         }
     }
@@ -451,7 +588,7 @@ private fun ThreadRow(thread: VirtualSmsThread, onClick: () -> Unit) {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(
-                        text = avatarLetter(thread.address),
+                        text = avatarLetter(thread.displayName.ifBlank { thread.address }),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -463,14 +600,33 @@ private fun ThreadRow(thread: VirtualSmsThread, onClick: () -> Unit) {
                     .padding(start = 12.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = thread.address,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
+                    if (thread.displayName.isNotBlank()) {
+                        Text(
+                            text = thread.displayName,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                        Text(
+                            text = thread.address,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(start = 6.dp)
+                        )
+                    } else {
+                        Text(
+                            text = thread.address,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                    }
                     if (thread.messages.any { it.writtenToSystem }) {
                         Text(
                             text = stringResource(R.string.sms_synced_badge),
@@ -503,6 +659,8 @@ private fun ThreadRow(thread: VirtualSmsThread, onClick: () -> Unit) {
 @Composable
 private fun ThreadDetailScreen(
     address: String,
+    displayName: String,
+    bottomBarInset: Dp,
     onBack: () -> Unit,
     onSend: (String, Boolean, Boolean) -> Unit
 ) {
@@ -514,6 +672,8 @@ private fun ThreadDetailScreen(
     var input by remember { mutableStateOf("") }
     var writeSystem by remember { mutableStateOf(SmsSettings.writeToSystemDefault(context)) }
     val listState = rememberLazyListState()
+    // 键盘弹起时底部切换条被键盘挡住，这时候不需要再让出它的高度
+    val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
 
     LaunchedEffect(messages.size) {
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.size - 1)
@@ -524,9 +684,18 @@ private fun ThreadDetailScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text(address, style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = stringResource(R.string.sms_detail_subtitle),
+                            text = displayName.ifBlank { address },
+                            style = MaterialTheme.typography.titleMedium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = if (displayName.isBlank()) {
+                                stringResource(R.string.sms_detail_subtitle)
+                            } else {
+                                address
+                            },
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -552,6 +721,7 @@ private fun ThreadDetailScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .imePadding()
+                .padding(bottom = if (imeVisible) 0.dp else bottomBarInset)
         ) {
             LazyColumn(
                 state = listState,
@@ -690,13 +860,67 @@ private fun MessageBubble(message: VirtualSms) {
 private fun ComposerDialog(
     initialAddress: String,
     onDismiss: () -> Unit,
-    onConfirm: (String, String, Boolean, Boolean) -> Unit
+    onConfirm: (String, String, Boolean, Boolean, String) -> Unit
 ) {
     val context = LocalContext.current
     var address by remember { mutableStateOf(initialAddress) }
     var body by remember { mutableStateOf("") }
     var incoming by remember { mutableStateOf(true) }
     var writeSystem by remember { mutableStateOf(SmsSettings.writeToSystemDefault(context)) }
+    var contactName by remember { mutableStateOf("") }
+    var pickedNumber by remember { mutableStateOf("") }
+
+    val pickContactLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val uri = result.data?.data
+        if (uri != null) {
+            val picked = readContactOf(context, uri)
+            if (picked != null) {
+                address = picked.second
+                pickedNumber = picked.second
+                contactName = picked.first
+            }
+        }
+    }
+
+    val contactsPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            runCatching {
+                pickContactLauncher.launch(
+                    Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI)
+                )
+            }.onFailure {
+                Toast.makeText(context, R.string.sms_pick_contact_failed, Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            Toast.makeText(
+                context,
+                R.string.sms_contact_permission_denied,
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    fun openContactPicker() {
+        val granted = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.READ_CONTACTS
+        ) == PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            runCatching {
+                pickContactLauncher.launch(
+                    Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI)
+                )
+            }.onFailure {
+                Toast.makeText(context, R.string.sms_pick_contact_failed, Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+        }
+    }
 
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -711,10 +935,27 @@ private fun ComposerDialog(
                 )
                 OutlinedTextField(
                     value = address,
-                    onValueChange = { address = it },
+                    onValueChange = { newValue ->
+                        address = newValue
+                        // 手改了号码就不再认为它还属于刚才选的那个人
+                        if (newValue != pickedNumber) contactName = ""
+                    },
                     label = { Text(stringResource(R.string.sms_field_address)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                    trailingIcon = {
+                        IconButton(onClick = { openContactPicker() }) {
+                            Icon(
+                                imageVector = Icons.Outlined.Contacts,
+                                contentDescription = stringResource(R.string.sms_pick_contact)
+                            )
+                        }
+                    },
+                    supportingText = if (contactName.isNotBlank()) {
+                        { Text(stringResource(R.string.sms_pick_contact_picked, contactName)) }
+                    } else {
+                        null
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 16.dp)
@@ -764,7 +1005,7 @@ private fun ComposerDialog(
                         Text(stringResource(R.string.action_cancel))
                     }
                     Button(
-                        onClick = { onConfirm(address, body, incoming, writeSystem) },
+                        onClick = { onConfirm(address, body, incoming, writeSystem, contactName) },
                         enabled = address.isNotBlank() && body.isNotBlank(),
                         modifier = Modifier.padding(start = 8.dp)
                     ) {
@@ -834,7 +1075,45 @@ private fun DirectionChip(
     }
 }
 
+/**
+ * 成为默认短信应用必须持有的运行时权限。
+ *
+ * 这五个是官方「成为默认短信应用」文档列出的完整集合，少一个都可能让系统判定
+ * 应用不具备资格，从而在默认应用列表里不出现、或者请求框被直接跳过。
+ * 缺 RECEIVE_SMS 更严重：系统不会把 SMS_DELIVER 投递给我们，接管期间的真实短信
+ * 会被静默丢掉；缺 SEND_SMS 则无法在通知里直接回复。
+ */
+private val SmsRequiredPermissions = arrayOf(
+    Manifest.permission.RECEIVE_SMS,
+    Manifest.permission.READ_SMS,
+    Manifest.permission.SEND_SMS,
+    Manifest.permission.RECEIVE_MMS,
+    Manifest.permission.RECEIVE_WAP_PUSH
+)
+
+/**
+ * 从系统通讯录选择器返回的 uri 里取出「人名 + 号码」。
+ *
+ * 只读 Phone.NUMBER / DISPLAY_NAME 两列，不碰邮箱、头像、备注；查询失败
+ * （比如用户在弹窗里取消了读通讯录权限）返回 null，调用方保持原号码不动。
+ */
+private fun readContactOf(context: Context, uri: Uri): Pair<String, String>? = runCatching {
+    val projection = arrayOf(
+        ContactsContract.CommonDataKinds.Phone.NUMBER,
+        ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME
+    )
+    context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
+        if (!cursor.moveToFirst()) return@use null
+        val numberIndex = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
+        val nameIndex = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
+        val number = if (numberIndex >= 0) cursor.getString(numberIndex).orEmpty() else ""
+        val name = if (nameIndex >= 0) cursor.getString(nameIndex).orEmpty() else ""
+        if (number.isBlank()) null else name to number
+    }
+}.getOrNull()
+
 private fun avatarLetter(address: String): String {
+
     val trimmed = address.trim()
     if (trimmed.isEmpty()) return "#"
     return trimmed.take(1).uppercase(Locale.getDefault())
