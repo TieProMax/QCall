@@ -1484,7 +1484,9 @@ private fun SettingsRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .then(if (onClick != null) Modifier.bounceClick(onClick = onClick) else Modifier)
+            // 组内行用普通 ripple，不用 bounceClick：整行缩到 0.92 会把卡片的
+            // 分割线露出来，看着像"这一行浮起来了"
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 14.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
