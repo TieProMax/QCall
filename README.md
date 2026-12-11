@@ -47,6 +47,7 @@ QCall 是 [DDOneApps/Phony](https://github.com/DDOneApps/Phony) 的二次开发�
 - **新图标**（v2.25）：薄荷光斑里暗刻出 Q 的环与尾巴，环心再刻一只听筒；自适应图标三层齐全（背景 / 前景 / 单色），Android 13 主题图标下是干净的 Q 剪影。
 - **时间拆成三档**（v2.26）：时间卡从「一行大数字 + 六个胶囊」改成「现在 / 等一会 / 指定时间」。现在就是立刻响铃，不需要选任何时长；等一会是一排可左右拖动的时间（10 秒到 30 分钟），装不下就横滑；指定时间进自定义面板。
 - **不用打开 App 也能触发**（v2.26）：主页新增一张卡，把通知栏磁贴和桌面快捷方式两个入口摆在明面上。Android 13 及以上点「去添加」会直接弹系统的添加确认框；没有预设时会引导先去设一个，因为磁贴本身执行的就是预设。
+- **双源更新**（v2.27）：检查更新时优先走 Gitee（国内直连快），Gitee 限流或不可用时自动回退 GitHub。两个平台的版本号与安装包保持一致，从哪个源下载结果都一样。源码与 Release 同步发布到 [GitHub](https://github.com/TieProMax/QCall) 和 [Gitee](https://gitee.com/TieProMax/qcall)。
 
 ## 界面参考
 
@@ -54,7 +55,7 @@ QCall 是 [DDOneApps/Phony](https://github.com/DDOneApps/Phony) 的二次开发�
 
 ## 安装
 
-从 [Releases](https://github.com/TieProMax/QCall/releases) 下载最新的 `QCall-*.apk`，安装到安卓 6.0 及以上设备。
+从 [GitHub Releases](https://github.com/TieProMax/QCall/releases) 或 [Gitee Releases](https://gitee.com/TieProMax/qcall/releases) 下载最新的 `QCall-*.apk`，安装到安卓 6.0 及以上设备。国内用户建议走 Gitee，下载更快。
 
 首次使用需要授予电话、联系人、麦克风、通知等权限，并在系统的「通话账户」里启用本应用。引导页会一步步提示。部分国产手机（一加、OPPO、realme、三星）可能需要用 ADB 命令启用，引导页里也有说明。
 
@@ -110,6 +111,11 @@ adb shell am broadcast -a com.upnp.fakeCall.TRIGGER -p com.upnp.fakeCall --es ca
     - 时间预设改单排横向滚动（`horizontalScroll`），不再折成两三行；选项扩到 10 秒 / 30 秒 / 1 分钟 / 2 分钟 / 5 分钟 / 10 分钟 / 15 分钟 / 30 分钟。
     - 分段器（手动号码 / 选联系人、现在 / 等一会 / 指定时间）的选中态从白色药丸改成实色主色 + 同色柔光：底槽本身接近白色，白药丸只靠一圈淡影区分，浅色模式下几乎看不出选中。
     - 新增 `QuickTriggerCard`：通知栏磁贴与桌面快捷方式两个入口。磁贴用 Android 13+ 的 `requestAddTileService` 一键请求添加，回调只在成功时记本地，状态不做假的「已添加」；Android 12 及以下没有公开接口，改为提示手动路径。
+17. **双源更新 + 双平台发布**（v2.27）：
+    - `UpdateChecker` 改为 Gitee 优先、GitHub 兜底：Gitee 明确返回「已是最新」或「有新版」就直接采用，限流/超时/网络失败才回退 GitHub，两者版本号字符串一致，结果不会互相矛盾；
+    - Release 解析逻辑共用一份，仅用兜底值补 Gitee 缺失的 `html_url`/`size` 字段，`ReleaseInfo`/`UpdateCheckResult` 数据结构不变，下载、验签、安装逻辑一行未动；
+    - 版本号由发布脚本自动注入（`双平台发布/注入版本信息.ps1`）：只改配置里的版本号，`versionName` 自动对齐、`versionCode` 仅在版本变化时 +1，避免版本号与 Release tag 不一致导致误报更新；
+    - 源码与 Release 同步发到 GitHub 与 Gitee，`双平台发布/一键发布.bat` 一次完成编译、推两仓库、建两边 Release；含令牌的 `配置.bat` 已加入 `.gitignore`，不会泄露。
 
 **包名保持 `com.upnp.fakeCall` 不变**——通话账户、ADB 命令和快捷方式都绑定在包名上，改动会导致这些功能失效。
 

@@ -38,6 +38,7 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 - **New icon** (v2.25): a Q ring, tail and handset engraved into a mint glow. All three adaptive layers are present (background, foreground, monochrome), and the Android 13 themed icon falls back to a clean Q silhouette.
 - **Three timing modes** (v2.26): the timing card is split into Now / In a bit / Set time. Now rings immediately with no duration to pick; In a bit is a single row of times from 10 seconds to 30 minutes that you drag sideways; Set time opens the custom panel.
 - **Trigger without opening the app** (v2.26): a new card on the dashboard surfaces the notification tile and the home-screen shortcut. On Android 13 and newer, "Add" opens the system confirmation dialog directly; when no preset exists the card first guides you to create one, because a tile runs a preset.
+- **Dual-source updates** (v2.27): update checks hit Gitee first (fast from mainland China) and automatically fall back to GitHub if Gitee is rate-limited or unreachable. Both platforms publish the same version number and APK, so the result is identical no matter which source answers. Source and releases are mirrored to [GitHub](https://github.com/TieProMax/QCall) and [Gitee](https://gitee.com/TieProMax/qcall).
 
 ## Screenshots
 
@@ -45,7 +46,7 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 
 ## Download and setup
 
-1. Download the latest APK from [GitHub Releases](https://github.com/TieProMax/QCall/releases/latest).
+1. Download the latest APK from [GitHub Releases](https://github.com/TieProMax/QCall/releases/latest) or [Gitee Releases](https://gitee.com/TieProMax/qcall/releases) (faster in mainland China).
 2. Install on Android 6.0 or newer.
 3. Follow the in-app setup guide, grant the required permissions and enable the app's calling account in system settings.
 4. Create a call preset and test it on your device.
@@ -86,6 +87,11 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
     - Presets are one horizontally scrolling row instead of wrapping onto two or three lines, extended to 10s / 30s / 1m / 2m / 5m / 10m / 15m / 30m.
     - The segmented control (manual number / pick contact, Now / In a bit / Set time) moved from a white pill to a solid brand-colour pill with a matching glow: the track is nearly white, so a white pill was only separated by a faint shadow and the selection was hard to see in light mode.
     - New `QuickTriggerCard` exposes the notification tile and the home-screen shortcut. The tile uses Android 13+ `requestAddTileService` for one-tap adding and only records success from the callback, so the status is never a fake "Added"; Android 12 and below has no public API, so it explains the manual path instead.
+- **Dual-source updates and dual-platform release** (v2.27):
+    - `UpdateChecker` now queries Gitee first and falls back to GitHub: an explicit "up to date" or "update available" from Gitee is used directly, while rate limiting, timeouts or network failures trigger the GitHub fallback. Both platforms publish the same version string, so the two sources never disagree;
+    - Release parsing stays in one code path, filling Gitee's missing `html_url`/`size` with fallback values. `ReleaseInfo`/`UpdateCheckResult` are unchanged, and download, signature verification and install logic are untouched;
+    - The release script injects the version automatically (`双平台发布/注入版本信息.ps1`): changing the version in the config aligns `versionName` and bumps `versionCode` only when the version actually changes, avoiding false update prompts;
+    - Source and releases are mirrored to GitHub and Gitee via `双平台发布/一键发布.bat`; the token-bearing `配置.bat` is gitignored so it never leaks.
 
 **Note on the in-app mode:** Android 14 and later block full-screen notifications for ordinary apps by default. After switching modes, Settings shows an "Allow full-screen notifications" entry; without it the call arrives as a heads-up banner instead of covering the lock screen. This mode also leaves no entry in the system call log.
 
