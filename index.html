@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCall 隐私政策</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: #222; max-width: 760px; margin: 0 auto; padding: 20px 18px 60px; line-height: 1.75; font-size: 16px; background: #fff; }
+  h1 { font-size: 26px; text-align: center; margin: 18px 0 6px; }
+  h2 { font-size: 19px; margin-top: 30px; border-left: 4px solid #2b7de9; padding-left: 10px; }
+  .meta { color: #888; text-align: center; font-size: 14px; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f5f7fa; }
+  .note { background: #f0f7ff; border: 1px solid #cfe3ff; border-radius: 8px; padding: 12px 14px; margin: 14px 0; }
+  .warn { background: #fff8ec; border: 1px solid #f2ddb0; border-radius: 8px; padding: 12px 14px; margin: 14px 0; }
+  a { color: #2b7de9; }
+</style>
+</head>
+<body>
+
+<h1>QCall 隐私政策</h1>
+<p class="meta">更新日期：2026 年 12 月 11 日　|　生效日期：2026 年 12 月 11 日</p>
+
+<div class="warn">
+<strong>开发者郑重声明：</strong>QCall 是一款运行在用户本人手机上的本地工具应用，用于在用户主动操作下在本机屏幕上呈现模拟来电界面、生成模拟短信记录，供个人场景演示与娱乐使用。<strong>本应用不会真实拨打电话、不会真实发送短信、不会伪造真实主叫号码，也不会将任何用户数据上传到开发者的服务器。</strong>请在遵守法律法规的前提下使用本应用，不得将其用于骚扰、欺诈或其他违法用途。
+</div>
+
+<h2>一、我们如何收集和使用您的信息</h2>
+<p>本应用<strong>没有账号系统、没有第三方统计或广告 SDK、没有开发者自有服务器</strong>。您使用本应用过程中产生的所有数据（预设内容、模拟通话记录、模拟短信内容、偏好设置）均<strong>仅保存在您手机本地的应用私有目录中</strong>，开发者无法访问、无法收集、无法上传。</p>
+<p>唯一涉及网络连接的场景是：应用向您公开托管的代码仓库（GitHub / Gitee）的公开接口发起请求，<strong>仅查询最新版本号</strong>，用于提示您是否有新版本。该请求不携带、不传输您的任何个人信息。</p>
+
+<h2>二、权限使用说明</h2>
+<p>本应用的以下系统权限均与核心功能直接绑定，逐条说明如下：</p>
+<table>
+<tr><th>权限</th><th>用途说明</th></tr>
+<tr><td>读取联系人（READ_CONTACTS）</td><td>仅用于让您在设置模拟来电/短信时，从通讯录中选择联系人的姓名与头像进行填充。通讯录数据仅在本机读取和使用，不上传。</td></tr>
+<tr><td>读取电话状态（READ_PHONE_STATE / READ_PHONE_NUMBERS）</td><td>用于检测当前手机是否正处于真实通话中，避免模拟来电与真实通话冲突；仅读取通话状态，不读取、不存储您的通话记录。</td></tr>
+<tr><td>短信权限（READ_SMS / RECEIVE_SMS / SEND_SMS / RECEIVE_MMS / RECEIVE_WAP_PUSH）</td><td>Android 系统规定，应用须持有以上五项权限方可担任"默认短信应用"角色。本应用申请该角色，是为了将您主动创建的<strong>模拟短信</strong>呈现在系统短信界面中。<strong>本应用不会向任何他人发送真实短信。</strong></td></tr>
+<tr><td>网络访问（INTERNET）</td><td>仅用于检查应用新版本，不传输任何个人信息。</td></tr>
+<tr><td>通知（POST_NOTIFICATIONS）</td><td>用于展示模拟来电通知与前台服务通知。</td></tr>
+<tr><td>精确闹钟（SCHEDULE_EXACT_ALARM）、开机自启（RECEIVE_BOOT_COMPLETED）、唤醒锁（WAKE_LOCK）、前台服务（FOREGROUND_SERVICE）</td><td>用于保障您预设的定时模拟来电能准点触发。</td></tr>
+<tr><td>修改音频设置（MODIFY_AUDIO_SETTINGS）、震动（VIBRATE）</td><td>用于模拟来电时的铃声与震动效果。</td></tr>
+<tr><td>电池优化白名单（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS）</td><td>用于避免系统休眠导致定时模拟来电失效。您可以拒绝该权限，应用核心功能仍可手动使用。</td></tr>
+<tr><td>安装应用包（REQUEST_INSTALL_PACKAGES）</td><td>仅在应用内检查到新版本、且您手动点击"立即更新"时，用于安装更新包。您可以拒绝，改为手动下载更新。</td></tr>
+</table>
+<p>您可以随时在手机"设置 - 应用管理 - QCall - 权限"中关闭任何权限；被关闭的权限对应的功能将不可用，但不会影响其他功能。</p>
+
+<h2>三、信息的存储</h2>
+<p>所有数据存储在您设备本地的应用私有目录中，卸载应用即全部删除。开发者没有任何服务器，不存储、不备份您的任何数据。</p>
+
+<h2>四、信息的共享与披露</h2>
+<p>本应用不接入任何第三方 SDK，不嵌入任何广告、统计或推送服务，<strong>不向任何第三方共享、转让或披露您的个人信息</strong>。除法律法规明确要求外，我们不会对外提供任何数据。</p>
+
+<h2>五、未成年人保护</h2>
+<p>本应用面向成年用户。我们不会主动向未成年人提供服务，也不会收集未成年人的个人信息。</p>
+
+<h2>六、您的权利</h2>
+<p>由于所有数据仅存于本机：您可以随时在应用内删除任意预设与记录；卸载应用即视为彻底删除全部数据。我们不需要也无需为您执行任何远程数据删除操作。</p>
+
+<h2>七、政策更新</h2>
+<p>如本政策发生实质性变更，我们会在应用内更新提示及本页面同步更新"更新日期"。重大变更将以应用内弹窗方式告知。</p>
+
+<h2>八、联系我们</h2>
+<p>如您对本政策或本应用的数据处理有任何疑问、意见或投诉，请通过以下方式联系我们，我们将在 15 个工作日内答复：</p>
+<ul>
+<li>代码仓库 Issues：https://github.com/TieProMax/QCall/issues</li>
+<li>电子邮箱：<em>（开发者联系邮箱，上架前填写）</em></li>
+</ul>
+
+</body>
+</html>
