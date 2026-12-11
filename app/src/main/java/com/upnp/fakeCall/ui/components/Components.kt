@@ -20,6 +20,7 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -31,6 +32,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -77,10 +79,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
@@ -107,9 +112,57 @@ fun <T> expressiveSpring() = spring<T>(
     stiffness = Spring.StiffnessLow
 )
 
-val ExpressiveCardShape = RoundedCornerShape(32.dp)
-val ExpressiveAsymmetricShape = RoundedCornerShape(topStart = 40.dp, topEnd = 24.dp, bottomEnd = 40.dp, bottomStart = 24.dp)
+/**
+ * 同心圆角体系：外 28 / 内嵌 22 / 次级 18 / 小件 14。
+ * 卡片一律 28dp，内嵌元素逐级收窄，避免"父子同级圆角"的脏边。
+ */
+val ExpressiveCardShape = RoundedCornerShape(28.dp)
+val ExpressiveAsymmetricShape = RoundedCornerShape(topStart = 36.dp, topEnd = 22.dp, bottomEnd = 36.dp, bottomStart = 22.dp)
 val ExpressiveSoftShape = RoundedCornerShape(18.dp)
+val ExpressiveInnerShape = RoundedCornerShape(22.dp)
+val ExpressiveChipShape = RoundedCornerShape(14.dp)
+
+/**
+ * 玻璃卡：一层白面 + 顶部 1dp 亮棱 + 一层很轻的同色投影。
+ *
+ * 注意：这里刻意不用 backdrop-filter 那种真实模糊 —— Compose 只有 Android 12+
+ * 才有 RenderEffect，minSdk 23 上会直接没有效果。用「亮棱 + 轻影」模拟玻璃厚度，
+ * 在所有版本观感一致。
+ */
+@Composable
+fun GlassCard(
+    modifier: Modifier = Modifier,
+    shape: Shape = ExpressiveCardShape,
+    contentPadding: androidx.compose.foundation.layout.PaddingValues = androidx.compose.foundation.layout.PaddingValues(20.dp),
+    verticalSpacing: Dp = 16.dp,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val isNight = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val edgeTop = if (isNight) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.95f)
+    val edgeBottom = if (isNight) Color.White.copy(alpha = 0.05f) else Color.White.copy(alpha = 0.35f)
+    val halo = MaterialTheme.colorScheme.primary.copy(alpha = if (isNight) 0.30f else 0.16f)
+
+    Column(
+        modifier = modifier
+            .shadow(
+                elevation = 5.dp,
+                shape = shape,
+                clip = false,
+                ambientColor = halo,
+                spotColor = halo
+            )
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .border(
+                width = 1.dp,
+                brush = Brush.verticalGradient(listOf(edgeTop, edgeBottom)),
+                shape = shape
+            )
+            .padding(contentPadding),
+        verticalArrangement = Arrangement.spacedBy(verticalSpacing),
+        content = content
+    )
+}
 
 fun Modifier.bounceClick(
     enabled: Boolean = true,
@@ -250,7 +303,7 @@ fun ExpressiveTextField(
         enabled = enabled,
         label = { Text(label) },
         singleLine = true,
-        shape = RoundedCornerShape(24.dp),
+        shape = ExpressiveSoftShape,
         keyboardOptions = KeyboardOptions.Default.copy(imeAction = imeAction)
     )
 }
@@ -265,7 +318,7 @@ fun ExpressiveButton(
     maxLines: Int = 2,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
-    shape: Shape = RoundedCornerShape(24.dp)
+    shape: Shape = RoundedCornerShape(22.dp)
 ) {
     val background by animateColorAsState(
         targetValue = if (enabled) containerColor else MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -277,20 +330,30 @@ fun ExpressiveButton(
         animationSpec = expressiveSpring(),
         label = "expressiveButtonForeground"
     )
+    // 主按钮自带同色柔光投影，按下时收回去 —— 这是"能按"的唯一视觉线索，
+    // 不靠加深描边。禁用态不给影，避免看起来还能点。
+    val halo = background.copy(alpha = 0.45f)
 
     Surface(
         modifier = modifier
+            .shadow(
+                elevation = if (enabled) 10.dp else 0.dp,
+                shape = shape,
+                clip = false,
+                ambientColor = halo,
+                spotColor = halo
+            )
             .bounceClick(enabled = enabled, onClick = onClick),
         color = background,
         contentColor = foreground,
-        shape = shape,
-        tonalElevation = 2.dp
+        shape = shape
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .defaultMinSize(minHeight = 52.dp)
                 .animateContentSize(animationSpec = expressiveSpring())
-                .padding(horizontal = 18.dp, vertical = 14.dp),
+                .padding(horizontal = 20.dp, vertical = 15.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
@@ -334,25 +397,15 @@ fun SectionCard(
     shape: Shape = ExpressiveCardShape,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Surface(
-        modifier = modifier,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shape = shape,
-        tonalElevation = 2.dp
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            content()
-        }
+    GlassCard(modifier = modifier.fillMaxWidth(), shape = shape) {
+        Text(
+            // 卡片标题不再用 displaySmall(30sp)：比页面大标题还大，
+            // 一屏里出现两个"标题大件"会让层级失效
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        content()
     }
 }
 

@@ -432,11 +432,11 @@ fun VirtualSmsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
+                    containerColor = androidx.compose.ui.graphics.Color.Transparent
                 )
             )
         },
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
+        containerColor = androidx.compose.ui.graphics.Color.Transparent
     ) { padding ->
         Box(
             modifier = Modifier
@@ -969,11 +969,11 @@ private fun ThreadDetailScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
+                    containerColor = androidx.compose.ui.graphics.Color.Transparent
                 )
             )
         },
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
+        containerColor = androidx.compose.ui.graphics.Color.Transparent
     ) { padding ->
         Column(
             modifier = Modifier

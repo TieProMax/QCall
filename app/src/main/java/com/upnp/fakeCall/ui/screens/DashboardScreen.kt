@@ -70,6 +70,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -211,7 +212,7 @@ fun DashboardScreen(
                 .blur(blurRadius.dp)
         ) {
             Scaffold(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                containerColor = androidx.compose.ui.graphics.Color.Transparent,
                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 topBar = {
                     Row(
@@ -540,11 +541,21 @@ private fun BottomActionBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(64.dp)
+                // 主按钮是整屏唯一的视觉中心：同色柔光投影把它托起来，
+                // 禁用态不给影，避免看起来还能点
+                .shadow(
+                    elevation = if (looksEnabled) 16.dp else 0.dp,
+                    shape = RoundedCornerShape(28.dp),
+                    clip = false,
+                    ambientColor = containerColor.copy(alpha = 0.42f),
+                    spotColor = containerColor.copy(alpha = 0.42f)
+                )
                 .bounceClick(enabled = enabled, onClick = onClick),
-            color = containerColor.copy(alpha = if (looksEnabled) 0.96f else 0.6f),
+            // 禁用态没有独立的灰色可用（containerColor 只有绿/红两档），
+            // 所以透明度是唯一的"不能点"线索：这里压到 0.45，比原来的 0.6 更明显
+            color = containerColor.copy(alpha = if (looksEnabled) 1f else 0.45f),
             contentColor = contentColor,
-            shape = RoundedCornerShape(28.dp),
-            tonalElevation = 4.dp
+            shape = RoundedCornerShape(28.dp)
         ) {
             Row(
                 modifier = Modifier

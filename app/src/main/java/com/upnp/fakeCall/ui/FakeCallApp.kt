@@ -65,6 +65,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -89,6 +90,7 @@ import com.upnp.fakeCall.ui.screens.DashboardScreen
 import com.upnp.fakeCall.ui.screens.OnboardingScreen
 import com.upnp.fakeCall.ui.screens.SettingsScreen
 import com.upnp.fakeCall.ui.screens.VirtualSmsScreen
+import com.upnp.fakeCall.ui.theme.appBackdrop
 
 private const val ROUTE_ONBOARDING = "onboarding"
 private const val ROUTE_DASHBOARD = "dashboard"
@@ -183,9 +185,10 @@ fun FakeCallApp(
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.surfaceContainerLowest
+        color = MaterialTheme.colorScheme.background
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
+        // 柔光底场挂在这里，各屏 Scaffold 必须保持透明才能真正透出来
+        Box(modifier = Modifier.fillMaxSize().appBackdrop()) {
             NavHost(
                 navController = navController,
                 startDestination = when {
@@ -526,10 +529,19 @@ private fun HomeModeNavigationBar(
         contentAlignment = Alignment.Center
     ) {
         Surface(
-            modifier = Modifier.widthIn(min = 264.dp, max = 360.dp),
+            modifier = Modifier
+                .widthIn(min = 264.dp, max = 360.dp)
+                // 导航条是浮在内容上的一层，必须有影；原来只给 tonalElevation
+                // 在同色底场上完全看不出边界
+                .shadow(
+                    elevation = 14.dp,
+                    shape = RoundedCornerShape(28.dp),
+                    clip = false,
+                    ambientColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
+                    spotColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+                ),
             shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            tonalElevation = 2.dp
+            color = MaterialTheme.colorScheme.surfaceContainerHigh
         ) {
             BoxWithConstraints(
                 modifier = Modifier

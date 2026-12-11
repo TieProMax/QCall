@@ -223,7 +223,7 @@ fun SettingsScreen(
             .background(MaterialTheme.colorScheme.surfaceContainerLowest)
     ) {
         Scaffold(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            containerColor = androidx.compose.ui.graphics.Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             topBar = {
