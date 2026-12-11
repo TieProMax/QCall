@@ -12,6 +12,8 @@
     android:viewportWidth="1024"
     android:viewportHeight="1024">
 
+    <!-- 与彩色层同一套 0.876 缩放，主题图标和彩色图标的 Q 一样大 -->
+    <group android:scaleX="0.876" android:scaleY="0.876" android:pivotX="512" android:pivotY="512">
     <path
         android:pathData="M512,500m-175,0a175,175 0 1,0 350,0a175,175 0 1,0 -350,0"
         android:strokeColor="#FFFFFF"
@@ -24,4 +26,5 @@
         android:strokeWidth="92"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
+    </group>
 </vector>
