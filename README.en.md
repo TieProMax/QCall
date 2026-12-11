@@ -31,18 +31,27 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 - **Quick triggers:** launch saved presets via shortcuts, quick settings tiles or accessibility controls.
 - **Virtual SMS:** create simulated conversations with a selectable received/sent direction and a custom timestamp (that exact time is written to the system database); written messages stay unread; edit or delete single messages, or delete a whole conversation.
 - **Contact picker:** pick a number from the system contacts; only the name and number are read, nothing is modified.
-- **35 languages:** the interface follows the system language; all 452 strings are translated.
+- **35 languages:** the interface follows the system language; all 477 strings are translated.
 - **Automation:** supports Tasker, MacroDroid and ADB broadcast integration.
 - **Consistent visual language** (v2.24): the brand colour is fixed to mint and no longer sampled from the wallpaper (Android 12+ used to recolour the whole app per wallpaper, so the same build looked different on every phone). A very light four-corner glow sits behind the content so white cards lift off the surface; corner radii follow one concentric scale of 28 / 22 / 18 / 14; the primary action and the bottom navigation carry a same-colour shadow. Light and dark mode are still followed.
 - **In-app updates** (v2.25): when a newer release is found the dialog downloads the APK itself, verifies package name and signing certificate, then hands it to the system installer. If the network stalls, one tap opens the Releases page instead, so you never have to hunt for the download in a browser.
 - **New icon** (v2.25): a Q ring, tail and handset engraved into a mint glow. All three adaptive layers are present (background, foreground, monochrome), and the Android 13 themed icon falls back to a clean Q silhouette.
 - **Three timing modes** (v2.26): the timing card is split into Now / In a bit / Set time. Now rings immediately with no duration to pick; In a bit is a single row of times from 10 seconds to 30 minutes that you drag sideways; Set time opens the custom panel.
-- **Trigger without opening the app** (v2.26): a new card on the dashboard surfaces the notification tile and the home-screen shortcut. On Android 13 and newer, "Add" opens the system confirmation dialog directly; when no preset exists the card first guides you to create one, because a tile runs a preset.
-- **Dual-source updates** (v2.27): update checks hit Gitee first (fast from mainland China) and automatically fall back to GitHub if Gitee is rate-limited or unreachable. Both platforms publish the same version number and APK, so the result is identical no matter which source answers. Source and releases are mirrored to [GitHub](https://github.com/TieProMax/QCall) and [Gitee](https://gitee.com/TieProMax/qcall).
+- **Quick trigger entry points** (since v2.26): the notification tile and the home-screen shortcut. On Android 13 and newer the system confirmation dialog opens directly; when no preset exists QCall first guides you to create one, because a tile runs a preset.
+- **Dual-platform releases with automatic source selection** (v2.27 / v3.0): source and releases are mirrored to [GitHub](https://github.com/TieProMax/QCall) and [Gitee](https://gitee.com/TieProMax/qcall) with identical version numbers and APKs. Update checks query both platforms in parallel and take whichever answers first, so a slow mirror never costs the user a timeout. Before downloading, QCall pulls a short sample (about 384KB) from each route, measures the real throughput and downloads from the faster one, falling back to the other route automatically if it drops mid-transfer. The dialog shows which route is in use.
+- **Settings rebuilt** (v3.0): grouped as Calling / After answering / Messages / Language & appearance / About / Automation, one card per group with hairline dividers and the current value on the right (in-app full screen, silent, 45s, on...). One tap per row, no drill-down.
+- **Manual light/dark choice** (v3.0): follow system, day or night, plus a moon button next to the title that flips instantly without a restart.
+- **Centred primary action** (v3.0): the "Schedule call" label and the line under it (ring countdown or the scheduled time) are centred in the button, with the phone icon floating at the left.
 
 ## Screenshots
 
-[Browse existing project screenshots and demonstration video](Screenshots/). These reference images may show an earlier interface.
+Current interface (v3.0, rendered from the design source at 373x832):
+
+| Dashboard | Incoming call | Messages |
+| --- | --- | --- |
+| ![Dashboard](Screenshots/ui-home.png) | ![Incoming call](Screenshots/ui-incoming.png) | ![Messages](Screenshots/ui-sms.png) |
+
+Older device screenshots and the demo video are in [Screenshots/](Screenshots/).
 
 ## Download and setup
 

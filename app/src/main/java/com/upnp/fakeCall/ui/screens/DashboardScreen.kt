@@ -99,7 +99,6 @@ import com.upnp.fakeCall.ui.components.CallerInputCard
 import com.upnp.fakeCall.ui.components.ExpressiveCardShape
 import com.upnp.fakeCall.ui.components.ExpressiveButton
 import com.upnp.fakeCall.ui.components.expressiveSpring
-import com.upnp.fakeCall.ui.components.QuickTriggerCard
 import com.upnp.fakeCall.ui.components.TimingSelectionCard
 import com.upnp.fakeCall.ui.components.bounceClick
 import kotlinx.coroutines.CancellationException
@@ -404,14 +403,6 @@ fun DashboardScreen(
                     }
 
                     item {
-                        // 有预设才能用磁贴和桌面快捷方式，所以没有预设时这两行会引导去设置
-                        QuickTriggerCard(
-                            hasQuickPreset = state.quickTriggerPresets.isNotEmpty(),
-                            onOpenPresetSettings = onOpenSettings
-                        )
-                    }
-
-                    item {
                         if (!viewModel.canScheduleExactAlarms()) {
                             Surface(
                                 tonalElevation = 1.dp,
@@ -576,23 +567,18 @@ private fun BottomActionBar(
             contentColor = contentColor,
             shape = RoundedCornerShape(28.dp)
         ) {
-            Row(
+            // 文案块按整条按钮居中（不是靠右/靠左对齐），电话图标浮在左侧——
+            // 图标若参与排版会把文字挤偏，「安排来电」和下面那行时间就不在视觉中轴上了
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                contentAlignment = Alignment.Center
             ) {
-                AnimatedIcon(
-                    imageVector = Icons.Rounded.Phone,
-                    contentDescription = null,
-                    shape = CircleShape,
-                    backgroundColor = contentColor.copy(alpha = 0.18f),
-                    tint = contentColor,
-                    isRinging = isRinging,
-                    isActive = isRinging
-                )
-                Column(modifier = Modifier.weight(1f)) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 46.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     AnimatedContent(
                         targetState = label,
                         transitionSpec = {
@@ -604,6 +590,7 @@ private fun BottomActionBar(
                             text = text,
                             style = MaterialTheme.typography.titleMedium,
                             color = contentColor,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             maxLines = 1,
                             softWrap = false,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
@@ -615,11 +602,22 @@ private fun BottomActionBar(
                         text = countdownLabel,
                         style = MaterialTheme.typography.labelMedium,
                         color = contentColor.copy(alpha = 0.78f),
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         maxLines = 1,
                         softWrap = false,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                 }
+                AnimatedIcon(
+                    imageVector = Icons.Rounded.Phone,
+                    contentDescription = null,
+                    modifier = Modifier.align(Alignment.CenterStart),
+                    shape = CircleShape,
+                    backgroundColor = contentColor.copy(alpha = 0.18f),
+                    tint = contentColor,
+                    isRinging = isRinging,
+                    isActive = isRinging
+                )
             }
         }
     }

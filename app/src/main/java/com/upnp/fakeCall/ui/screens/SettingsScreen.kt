@@ -35,13 +35,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
@@ -52,6 +55,8 @@ import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Folder
@@ -77,6 +82,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -97,6 +103,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -119,11 +126,15 @@ import com.upnp.fakeCall.QuickTriggerManager
 import com.upnp.fakeCall.ReleaseInfo
 import com.upnp.fakeCall.R
 import com.upnp.fakeCall.SimProviderOption
+import com.upnp.fakeCall.ThemeMode
+import com.upnp.fakeCall.ThemeModeSettings
 import com.upnp.fakeCall.UpdateCheckResult
 import com.upnp.fakeCall.UpdateInstaller
+import com.upnp.fakeCall.sms.SmsSettings
 import com.upnp.fakeCall.ivr.IvrNode
 import com.upnp.fakeCall.ui.components.AnimatedIcon
 import com.upnp.fakeCall.ui.components.ExpressiveTextField
+import com.upnp.fakeCall.ui.components.GlassCard
 import com.upnp.fakeCall.ui.components.bounceClick
 import com.upnp.fakeCall.ui.components.LanguagePickerDialog
 import com.upnp.fakeCall.ui.components.UpdateDownloadDialog
@@ -156,8 +167,6 @@ fun SettingsScreen(
     var pendingQuickPresetAudioSlot by rememberSaveable { mutableStateOf<Int?>(null) }
     var isCheckingUpdates by rememberSaveable { mutableStateOf(false) }
     var quickTriggerDelayExpanded by rememberSaveable { mutableStateOf(false) }
-    var callRingTimeoutExpanded by rememberSaveable { mutableStateOf(false) }
-    var alarmRingTimeoutExpanded by rememberSaveable { mutableStateOf(false) }
     var updateDialogRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
     var showSimProviderDialog by remember { mutableStateOf(false) }
     var simProviderOptions by remember { mutableStateOf<List<SimProviderOption>>(emptyList()) }
@@ -169,6 +178,13 @@ fun SettingsScreen(
     var callMode by remember { mutableStateOf(CallUIModeSettings.load(context)) }
     var showCallModeDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
+    var showProviderDialog by remember { mutableStateOf(false) }
+    var showAnswerAudioDialog by remember { mutableStateOf(false) }
+    var showCallRingDialog by remember { mutableStateOf(false) }
+    var showAlarmRingDialog by remember { mutableStateOf(false) }
+    var showThemeDialog by remember { mutableStateOf(false) }
+    // "检查更新"那一行右侧的状态：空 = 还没查过，不显示；查过之后显示结果
+    var updateRowValue by remember { mutableStateOf("") }
     var backGestureProgress by remember { mutableStateOf(0f) }
 
     val audioPickerLauncher = rememberLauncherForActivityResult(
@@ -216,6 +232,20 @@ fun SettingsScreen(
         }
     }
 
+    // LazyColumn 的 content lambda 不是 @Composable，stringResource/remember 不能在里面调，
+    // 所以这些一次性算好的值放在列表外面
+    val inAppMode = callMode == CallUIMode.IN_APP
+    val audioShort = when (state.answerAudioMode) {
+        AnswerAudioMode.SILENT -> stringResource(R.string.settings_answer_audio_mode_silent_title)
+        AnswerAudioMode.AUDIO_FILE -> stringResource(R.string.settings_answer_audio_mode_file_title)
+        AnswerAudioMode.CUSTOM_IVR -> stringResource(R.string.settings_answer_audio_mode_custom_ivr_title)
+    }
+    val fullScreenOk = CallUIModeSettings.canUseFullScreenIntent(context)
+    // 短信开关：改了就写偏好，不经过 ViewModel
+    val smsWriteSystem = remember { mutableStateOf(SmsSettings.writeToSystemDefault(context)) }
+    val stateOn = stringResource(R.string.settings_state_on)
+    val stateOff = stringResource(R.string.settings_state_off)
+
     val settingsTitle = when (activeSubmenu) {
         SettingsSubmenu.MAIN -> stringResource(R.string.settings_title)
         SettingsSubmenu.AUTOMATION -> stringResource(R.string.settings_automation_title)
@@ -229,6 +259,7 @@ fun SettingsScreen(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             topBar = {
+                Column(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -254,13 +285,41 @@ fun SettingsScreen(
                     Text(
                         text = settingsTitle,
                         style = if (activeSubmenu == SettingsSubmenu.MAIN) {
-                            MaterialTheme.typography.displayMedium
+                            MaterialTheme.typography.headlineMedium
                         } else {
-                            MaterialTheme.typography.displaySmall
+                            MaterialTheme.typography.headlineSmall
                         },
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f)
                     )
+                    if (activeSubmenu == SettingsSubmenu.MAIN) {
+                        // 标题右边这颗月亮：直接切深浅色，不藏在二级页里。
+                        // 当前是"跟随系统"时按系统实际明暗反向切，用户点一下就能看到变化。
+                        AnimatedIcon(
+                            imageVector = Icons.Outlined.DarkMode,
+                            contentDescription = stringResource(R.string.settings_theme_title),
+                            shape = CircleShape,
+                            backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            onClick = {
+                                val goingDark = ThemeModeSettings.mode != ThemeMode.DARK
+                                ThemeModeSettings.set(
+                                    context,
+                                    if (goingDark) ThemeMode.DARK else ThemeMode.LIGHT
+                                )
+                            }
+                        )
+                    }
+                }
+                if (activeSubmenu == SettingsSubmenu.MAIN) {
+                    Text(
+                        text = stringResource(R.string.settings_column_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 20.dp)
+                    )
+                }
                 }
             }
         ) { innerPadding ->
@@ -305,32 +364,8 @@ fun SettingsScreen(
                     )
                 ) {
                 if (submenu == SettingsSubmenu.MAIN) {
-                    // 服务已启用 + 权限齐全时允许收起；只要有一项没到位就强制展开，
-                    // 不然用户找不到"在系统中启用"这一步，来电根本不会响。
-                    val inAppMode = callMode == CallUIMode.IN_APP
-                    val providerCanCollapse = (state.isProviderEnabled || inAppMode) && state.hasRequiredPermissions
-                    val providerOpen = providerExpanded || !providerCanCollapse
-                    item {
-                        val providerStatus = when {
-                            // 应用内界面本来就不注册通话账户，这里不能显示"未启用"，那是误导。
-                            inAppMode -> stringResource(R.string.settings_call_mode_in_app)
-                            state.isProviderEnabled -> stringResource(R.string.settings_provider_enabled)
-                            else -> stringResource(R.string.settings_provider_disabled)
-                        }.trimEnd('。', '.')
-                        val providerSummary = if (state.providerName.isNotBlank()) {
-                            state.providerName.trim() + " · " + providerStatus
-                        } else {
-                            providerStatus
-                        }
-                        PreferenceCategoryHeaderExpandable(
-                            title = stringResource(R.string.settings_category_provider),
-                            subtitle = providerSummary,
-                            expanded = providerOpen,
-                            canToggle = providerCanCollapse,
-                            onToggle = { providerExpanded = !providerExpanded }
-                        )
-                    }
 
+                    // 权限没齐时先在顶部给一块红色提示，不要藏在"通话服务"里
                     if (!state.hasRequiredPermissions) {
                         item {
                             PreferenceCard(
@@ -344,310 +379,298 @@ fun SettingsScreen(
                         }
                     }
 
-                    if (providerOpen) {
+                    // ---------- 通话服务 ----------
                     item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Phone,
-                            title = stringResource(R.string.settings_provider_name_title),
-                            subtitle = stringResource(R.string.settings_provider_name_subtitle),
-                            onClick = null,
-                            contentColor = MaterialTheme.colorScheme.onSurface
-                        ) {
-                            ExpressiveTextField(
-                                value = state.providerName,
-                                onValueChange = viewModel::onProviderNameChange,
-                                label = stringResource(R.string.settings_provider_name_label),
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                        }
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.CheckCircle,
-                            title = stringResource(R.string.settings_save_provider_title),
-                            subtitle = stringResource(R.string.settings_save_provider_subtitle),
-                            onClick = viewModel::saveProvider
-                        )
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Phone,
-                            title = stringResource(R.string.settings_use_sim_provider_title),
-                            subtitle = stringResource(R.string.settings_use_sim_provider_subtitle),
-                            onClick = {
-                                simProviderOptions = viewModel.loadSimProviderOptions()
-                                showSimProviderDialog = true
-                            }
-                        )
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Settings,
-                            title = stringResource(R.string.settings_enable_provider_title),
-                            subtitle = when {
-                                inAppMode -> stringResource(R.string.settings_provider_not_needed_in_app)
-                                state.isProviderEnabled -> stringResource(R.string.settings_provider_enabled)
-                                else -> stringResource(R.string.settings_provider_disabled)
-                            },
-                            // 应用内模式下这一项无用，点了直接让他切换来电方式更实在。
-                            onClick = {
-                                if (inAppMode) {
-                                    showCallModeDialog = true
-                                } else {
-                                    openCallingAccounts(context, viewModel)
-                                }
-                            }
-                        )
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.PhoneInTalk,
-                            title = stringResource(R.string.settings_call_mode_title),
-                            subtitle = if (callMode == CallUIMode.IN_APP) {
+                        SettingsSectionHeader(
+                            title = stringResource(R.string.settings_section_comm),
+                            status = if (inAppMode) {
                                 stringResource(R.string.settings_call_mode_in_app)
                             } else {
                                 stringResource(R.string.settings_call_mode_system)
-                            },
-                            onClick = { showCallModeDialog = true }
+                            }
                         )
                     }
-
-                    if (callMode == CallUIMode.IN_APP && !CallUIModeSettings.canUseFullScreenIntent(context)) {
-                        item {
-                            PreferenceCard(
+                    item {
+                        SettingsGroup {
+                            SettingsRow(
+                                icon = Icons.Outlined.PhoneInTalk,
+                                title = stringResource(R.string.settings_call_mode_title),
+                                subtitle = if (inAppMode) {
+                                    stringResource(R.string.settings_call_mode_in_app_desc)
+                                } else {
+                                    stringResource(R.string.settings_call_mode_system_desc)
+                                },
+                                value = if (inAppMode) {
+                                    stringResource(R.string.settings_call_mode_in_app)
+                                } else {
+                                    stringResource(R.string.settings_call_mode_system)
+                                },
+                                onClick = { showCallModeDialog = true }
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Outlined.Phone,
+                                title = stringResource(R.string.settings_provider_name_title),
+                                subtitle = stringResource(R.string.settings_provider_name_subtitle),
+                                value = state.providerName.ifBlank {
+                                    stringResource(R.string.settings_operator_empty)
+                                },
+                                onClick = { showProviderDialog = true }
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Outlined.Settings,
+                                title = stringResource(R.string.settings_enable_provider_title),
+                                subtitle = if (inAppMode) {
+                                    stringResource(R.string.settings_provider_not_needed_in_app)
+                                } else {
+                                    stringResource(R.string.settings_save_provider_subtitle)
+                                },
+                                value = if (inAppMode) {
+                                    null
+                                } else if (state.isProviderEnabled) {
+                                    stateOn
+                                } else {
+                                    stateOff
+                                },
+                                // 应用内模式下这一项无用，点了直接让他切换来电方式更实在
+                                onClick = {
+                                    if (inAppMode) {
+                                        showCallModeDialog = true
+                                    } else {
+                                        openCallingAccounts(context, viewModel)
+                                    }
+                                }
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
                                 icon = Icons.Outlined.Fullscreen,
                                 title = stringResource(R.string.settings_call_mode_fullscreen_title),
                                 subtitle = stringResource(R.string.settings_call_mode_fullscreen_subtitle),
-                                onClick = { openFullScreenIntentSettings(context) },
-                                containerColor = MaterialTheme.colorScheme.errorContainer,
-                                contentColor = MaterialTheme.colorScheme.onErrorContainer
+                                value = if (fullScreenOk) stateOn else stateOff,
+                                onClick = { openFullScreenIntentSettings(context) }
                             )
                         }
                     }
-                    }
 
+                    // ---------- 接通之后 ----------
                     item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_setup))
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Refresh,
-                            title = stringResource(R.string.settings_restart_setup_title),
-                            subtitle = stringResource(R.string.settings_restart_setup_subtitle),
-                            onClick = onOpenSetup
+                        SettingsSectionHeader(
+                            title = stringResource(R.string.settings_section_after_call),
+                            status = audioShort
                         )
                     }
-
                     item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_audio))
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.MusicNote,
-                            title = stringResource(R.string.settings_answer_audio_title),
-                            subtitle = answerAudioModeSummary(state),
-                            onClick = null,
-                            trailingContent = null
-                        ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                AnswerAudioModeOption(
-                                    title = stringResource(R.string.settings_answer_audio_mode_silent_title),
-                                    subtitle = stringResource(R.string.settings_answer_audio_mode_silent_subtitle),
-                                    icon = Icons.AutoMirrored.Outlined.VolumeOff,
-                                    selected = state.answerAudioMode == AnswerAudioMode.SILENT,
-                                    onClick = { viewModel.onAnswerAudioModeChange(AnswerAudioMode.SILENT) }
-                                )
-                                AnswerAudioModeOption(
-                                    title = stringResource(R.string.settings_answer_audio_mode_file_title),
-                                    subtitle = if (state.selectedAudioUri.isBlank()) {
-                                        stringResource(R.string.settings_answer_audio_mode_file_missing)
-                                    } else {
-                                        stringResource(R.string.settings_answer_audio_mode_file_subtitle, state.selectedAudioName)
-                                    },
-                                    icon = Icons.Outlined.MusicNote,
-                                    selected = state.answerAudioMode == AnswerAudioMode.AUDIO_FILE,
-                                    onClick = {
-                                        if (state.selectedAudioUri.isBlank()) {
-                                            audioPickerLauncher.launch(arrayOf("audio/*"))
-                                        } else {
-                                            viewModel.onAnswerAudioModeChange(AnswerAudioMode.AUDIO_FILE)
-                                        }
-                                    }
-                                )
-                                AnswerAudioModeOption(
-                                    title = stringResource(R.string.settings_answer_audio_mode_custom_ivr_title),
-                                    subtitle = stringResource(R.string.settings_answer_audio_mode_custom_ivr_subtitle),
-                                    icon = Icons.Outlined.Settings,
-                                    selected = state.answerAudioMode == AnswerAudioMode.CUSTOM_IVR,
-                                    onClick = { viewModel.onAnswerAudioModeChange(AnswerAudioMode.CUSTOM_IVR) }
-                                )
-
-                                when (state.answerAudioMode) {
-                                    AnswerAudioMode.SILENT -> {
-                                        Text(
-                                            text = stringResource(R.string.settings_answer_audio_silent_note),
-                                            style = MaterialTheme.typography.labelLarge,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                    AnswerAudioMode.AUDIO_FILE -> {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            TextButton(
-                                                onClick = { audioPickerLauncher.launch(arrayOf("audio/*")) },
-                                                modifier = Modifier.bounceClick()
-                                            ) {
-                                                Text(stringResource(R.string.settings_answer_audio_choose_file))
-                                            }
-                                            TextButton(
-                                                onClick = viewModel::clearAudioSelection,
-                                                enabled = state.selectedAudioUri.isNotBlank(),
-                                                modifier = Modifier.bounceClick(enabled = state.selectedAudioUri.isNotBlank())
-                                            ) {
-                                                Text(stringResource(R.string.action_clear_audio))
-                                            }
-                                        }
-                                    }
-                                    AnswerAudioMode.CUSTOM_IVR -> {
-                                        FilledTonalButton(
-                                            onClick = { activeSubmenu = SettingsSubmenu.MAILBOX },
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .bounceClick()
-                                        ) {
-                                            Text(stringResource(R.string.settings_answer_audio_configure_keymap))
-                                        }
-                                    }
-                                }
-                            }
+                        SettingsGroup {
+                            SettingsRow(
+                                icon = Icons.AutoMirrored.Outlined.VolumeOff,
+                                title = stringResource(R.string.settings_answer_audio_title),
+                                subtitle = answerAudioModeSummary(state),
+                                value = audioShort,
+                                onClick = { showAnswerAudioDialog = true }
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Outlined.AccessTime,
+                                title = stringResource(R.string.settings_call_ring_timeout_title),
+                                subtitle = stringResource(R.string.settings_call_ring_timeout_subtitle),
+                                value = FakeCallViewModel.formatRingTimeout(context, state.callRingTimeoutSeconds),
+                                onClick = { showCallRingDialog = true }
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Outlined.Alarm,
+                                title = stringResource(R.string.settings_alarm_ring_timeout_title),
+                                subtitle = stringResource(R.string.settings_alarm_ring_timeout_subtitle),
+                                value = FakeCallViewModel.formatRingTimeout(context, state.alarmRingTimeoutSeconds),
+                                onClick = { showAlarmRingDialog = true }
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Outlined.MusicNote,
+                                title = stringResource(R.string.settings_category_mailbox),
+                                subtitle = stringResource(R.string.settings_answer_audio_mode_custom_ivr_subtitle),
+                                value = if (ivrNodes.isEmpty()) {
+                                    stringResource(R.string.settings_ivr_unconfigured)
+                                } else {
+                                    stringResource(R.string.settings_ivr_ready)
+                                },
+                                onClick = { activeSubmenu = SettingsSubmenu.MAILBOX }
+                            )
                         }
                     }
 
+                    // ---------- 短信 ----------
                     item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_call_behavior))
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.AccessTime,
-                            title = stringResource(R.string.settings_call_ring_timeout_title),
-                            subtitle = stringResource(R.string.settings_call_ring_timeout_subtitle),
-                            onClick = null,
-                            trailingContent = null
-                        ) {
-                            Box(modifier = Modifier.fillMaxWidth()) {
-                                androidx.compose.material3.OutlinedTextField(
-                                    value = FakeCallViewModel.formatRingTimeout(context, state.callRingTimeoutSeconds),
-                                    onValueChange = {},
-                                    readOnly = true,
-                                    label = { Text(stringResource(R.string.settings_call_ring_timeout_label)) },
-                                    trailingIcon = {
-                                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = callRingTimeoutExpanded)
-                                    },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(24.dp)
-                                )
-                                Box(
-                                    modifier = Modifier
-                                        .matchParentSize()
-                                        .clickable(
-                                            interactionSource = remember { MutableInteractionSource() },
-                                            indication = null
-                                        ) {
-                                            callRingTimeoutExpanded = !callRingTimeoutExpanded
-                                        }
-                                )
-                                DropdownMenu(
-                                    expanded = callRingTimeoutExpanded,
-                                    onDismissRequest = { callRingTimeoutExpanded = false }
-                                ) {
-                                    viewModel.ringTimeoutOptionsSeconds.forEach { timeoutSeconds ->
-                                        DropdownMenuItem(
-                                            text = { Text(FakeCallViewModel.formatRingTimeout(context, timeoutSeconds)) },
-                                            onClick = {
-                                                viewModel.onCallRingTimeoutChange(timeoutSeconds)
-                                                callRingTimeoutExpanded = false
-                                            }
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Alarm,
-                            title = stringResource(R.string.settings_alarm_ring_timeout_title),
-                            subtitle = stringResource(R.string.settings_alarm_ring_timeout_subtitle),
-                            onClick = null,
-                            trailingContent = null
-                        ) {
-                            Box(modifier = Modifier.fillMaxWidth()) {
-                                androidx.compose.material3.OutlinedTextField(
-                                    value = FakeCallViewModel.formatRingTimeout(context, state.alarmRingTimeoutSeconds),
-                                    onValueChange = {},
-                                    readOnly = true,
-                                    label = { Text(stringResource(R.string.settings_alarm_ring_timeout_label)) },
-                                    trailingIcon = {
-                                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = alarmRingTimeoutExpanded)
-                                    },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(24.dp)
-                                )
-                                Box(
-                                    modifier = Modifier
-                                        .matchParentSize()
-                                        .clickable(
-                                            interactionSource = remember { MutableInteractionSource() },
-                                            indication = null
-                                        ) {
-                                            alarmRingTimeoutExpanded = !alarmRingTimeoutExpanded
-                                        }
-                                )
-                                DropdownMenu(
-                                    expanded = alarmRingTimeoutExpanded,
-                                    onDismissRequest = { alarmRingTimeoutExpanded = false }
-                                ) {
-                                    viewModel.ringTimeoutOptionsSeconds.forEach { timeoutSeconds ->
-                                        DropdownMenuItem(
-                                            text = { Text(FakeCallViewModel.formatRingTimeout(context, timeoutSeconds)) },
-                                            onClick = {
-                                                viewModel.onAlarmRingTimeoutChange(timeoutSeconds)
-                                                alarmRingTimeoutExpanded = false
-                                            }
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                }
-
-                if (submenu == SettingsSubmenu.MAIN) {
-                    item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_automation))
-                    }
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.AccessTime,
-                            title = stringResource(R.string.settings_automation_title),
-                            subtitle = stringResource(R.string.settings_automation_hub_subtitle),
-                            onClick = { activeSubmenu = SettingsSubmenu.AUTOMATION }
+                        SettingsSectionHeader(
+                            title = stringResource(R.string.settings_section_sms),
+                            status = stringResource(
+                                R.string.settings_sms_status,
+                                if (smsWriteSystem.value) stateOn else stateOff
+                            )
                         )
                     }
-                }
+                    item {
+                        SettingsGroup {
+                            // 卸载提醒：写成一条卡内横幅，比在每行副标题里塞一句话更显眼
+                            Surface(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                shape = RoundedCornerShape(16.dp),
+                                color = MaterialTheme.colorScheme.tertiaryContainer
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.settings_sms_uninstall_warning),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                                )
+                            }
+                            SettingsRow(
+                                icon = Icons.Outlined.Email,
+                                title = stringResource(R.string.sms_toggle_write_system),
+                                subtitle = stringResource(R.string.sms_toggle_write_system_hint),
+                                onClick = {
+                                    val next = !smsWriteSystem.value
+                                    smsWriteSystem.value = next
+                                    SmsSettings.setWriteToSystemDefault(context, next)
+                                },
+                                trailing = {
+                                    Switch(
+                                        checked = smsWriteSystem.value,
+                                        onCheckedChange = { next ->
+                                            smsWriteSystem.value = next
+                                            SmsSettings.setWriteToSystemDefault(context, next)
+                                        }
+                                    )
+                                }
+                            )
+                        }
+                    }
 
+                    // ---------- 语言与外观 ----------
+                    item {
+                        SettingsSectionHeader(
+                            title = stringResource(R.string.settings_section_look),
+                            status = currentLanguageLabel()
+                        )
+                    }
+                    item {
+                        SettingsGroup {
+                            SettingsRow(
+                                icon = Icons.Outlined.Language,
+                                title = stringResource(R.string.settings_language_title),
+                                subtitle = stringResource(R.string.settings_language_subtitle),
+                                value = currentLanguageLabel(),
+                                onClick = { showLanguageDialog = true }
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Outlined.DarkMode,
+                                title = stringResource(R.string.settings_theme_title),
+                                subtitle = stringResource(R.string.settings_theme_subtitle),
+                                value = when (ThemeModeSettings.mode) {
+                                    ThemeMode.SYSTEM -> stringResource(R.string.settings_theme_system)
+                                    ThemeMode.LIGHT -> stringResource(R.string.settings_theme_light)
+                                    ThemeMode.DARK -> stringResource(R.string.settings_theme_dark)
+                                },
+                                onClick = { showThemeDialog = true }
+                            )
+                        }
+                    }
+
+                    // ---------- 关于 ----------
+                    item {
+                        SettingsSectionHeader(
+                            title = stringResource(R.string.settings_section_about),
+                            status = BuildConfig.VERSION_NAME
+                        )
+                    }
+                    item {
+                        SettingsGroup {
+                            SettingsRow(
+                                icon = Icons.Outlined.CheckCircle,
+                                title = stringResource(R.string.settings_version_row_title),
+                                subtitle = stringResource(R.string.settings_version_row_subtitle),
+                                value = BuildConfig.VERSION_NAME,
+                                onClick = null
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Outlined.Refresh,
+                                title = stringResource(R.string.settings_check_for_updates),
+                                value = when {
+                                    isCheckingUpdates -> stringResource(R.string.settings_checking_updates)
+                                    else -> updateRowValue
+                                },
+                                onClick = {
+                                    if (!isCheckingUpdates) {
+                                        coroutineScope.launch {
+                                            isCheckingUpdates = true
+                                            when (val result = viewModel.checkForUpdatesManual()) {
+                                                is UpdateCheckResult.UpdateAvailable -> {
+                                                    updateDialogRelease = result.release
+                                                    updateRowValue = ""
+                                                }
+                                                UpdateCheckResult.UpToDate -> {
+                                                    updateRowValue = context.getString(R.string.settings_update_latest)
+                                                    snackbarHostState.showSnackbar(context.getString(R.string.snackbar_up_to_date))
+                                                }
+                                                UpdateCheckResult.RateLimited -> {
+                                                    updateRowValue = ""
+                                                    snackbarHostState.showSnackbar(context.getString(R.string.snackbar_rate_limited))
+                                                }
+                                                UpdateCheckResult.Unavailable -> {
+                                                    updateRowValue = ""
+                                                    snackbarHostState.showSnackbar(context.getString(R.string.snackbar_update_unavailable))
+                                                }
+                                            }
+                                            isCheckingUpdates = false
+                                        }
+                                    }
+                                }
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Outlined.Refresh,
+                                title = stringResource(R.string.settings_restart_setup_title),
+                                subtitle = stringResource(R.string.settings_restart_setup_subtitle),
+                                onClick = onOpenSetup
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Outlined.Star,
+                                title = stringResource(R.string.settings_legal_title),
+                                subtitle = stringResource(R.string.settings_legal_subtitle),
+                                onClick = null
+                            )
+                            SettingsRowDivider()
+                            SettingsRow(
+                                icon = Icons.Default.Code,
+                                title = stringResource(R.string.settings_github_repo),
+                                subtitle = stringResource(R.string.settings_github_repo_name),
+                                value = "GitHub / Gitee",
+                                onClick = { openUrl(context, GITHUB_REPO_URL) }
+                            )
+                        }
+                    }
+
+                    // ---------- 自动化 ----------
+                    item {
+                        SettingsSectionHeader(title = stringResource(R.string.settings_category_automation))
+                    }
+                    item {
+                        SettingsGroup {
+                            SettingsRow(
+                                icon = Icons.Outlined.AccessTime,
+                                title = stringResource(R.string.settings_automation_title),
+                                subtitle = stringResource(R.string.settings_automation_hub_subtitle),
+                                onClick = { activeSubmenu = SettingsSubmenu.AUTOMATION }
+                            )
+                        }
+                    }
+                }
                 if (submenu == SettingsSubmenu.AUTOMATION) {
                     item {
                         PreferenceCategoryHeader(stringResource(R.string.settings_category_automation))
@@ -973,129 +996,6 @@ fun SettingsScreen(
                         }
                     }
                 }
-
-                if (submenu == SettingsSubmenu.MAIN) {
-                    item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_app))
-                    }
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Language,
-                            title = stringResource(R.string.settings_language_title),
-                            subtitle = currentLanguageLabel(),
-                            onClick = { showLanguageDialog = true }
-                        )
-                    }
-                }
-
-                if (submenu == SettingsSubmenu.MAIN) {
-                    item {
-                        ElevatedCard(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(28.dp),
-                            colors = CardDefaults.elevatedCardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                            ),
-                            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 8.dp)
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(14.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.settings_about_title),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = stringResource(R.string.settings_current_version, BuildConfig.VERSION_NAME),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Surface(
-                                    shape = RoundedCornerShape(22.dp),
-                                    color = MaterialTheme.colorScheme.surfaceContainer
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .bounceClick(onClick = { openUrl(context, GITHUB_REPO_URL) })
-                                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Code,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.primary
-                                        )
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(
-                                                text = stringResource(R.string.settings_github_repo),
-                                                style = MaterialTheme.typography.titleSmall,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.settings_github_repo_name),
-                                                style = MaterialTheme.typography.labelLarge,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-                                        androidx.compose.material3.Icon(
-                                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                }
-
-                                FilledTonalButton(
-                                    onClick = {
-                                        if (isCheckingUpdates) return@FilledTonalButton
-                                        coroutineScope.launch {
-                                            isCheckingUpdates = true
-                                            when (val result = viewModel.checkForUpdatesManual()) {
-                                                is UpdateCheckResult.UpdateAvailable -> {
-                                                    updateDialogRelease = result.release
-                                                }
-                                                UpdateCheckResult.UpToDate -> {
-                                                    snackbarHostState.showSnackbar(context.getString(R.string.snackbar_up_to_date))
-                                                }
-                                                UpdateCheckResult.RateLimited -> {
-                                                    snackbarHostState.showSnackbar(context.getString(R.string.snackbar_rate_limited))
-                                                }
-                                                UpdateCheckResult.Unavailable -> {
-                                                    snackbarHostState.showSnackbar(context.getString(R.string.snackbar_update_unavailable))
-                                                }
-                                            }
-                                            isCheckingUpdates = false
-                                        }
-                                    },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .bounceClick(enabled = !isCheckingUpdates)
-                                ) {
-                                    if (isCheckingUpdates) {
-                                        CircularProgressIndicator(
-                                            modifier = Modifier
-                                                .width(18.dp)
-                                                .height(18.dp),
-                                            strokeWidth = 2.dp,
-                                            color = MaterialTheme.colorScheme.onSecondaryContainer
-                                        )
-                                        Spacer(modifier = Modifier.width(10.dp))
-                                        Text(stringResource(R.string.settings_checking_updates))
-                                    } else {
-                                        Text(stringResource(R.string.settings_check_for_updates))
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
                 item {
                     Spacer(modifier = Modifier.height(12.dp))
                 }
@@ -1137,6 +1037,244 @@ fun SettingsScreen(
         UpdateDownloadDialog(
             release = release,
             onDismiss = { updateDialogRelease = null }
+        )
+    }
+
+
+    // 运营商名称：输入 + 从 SIM 读取 + 保存注册，都收在一个弹窗里，
+    // 主列表只留一行"运营商名称 · 当前值"
+    if (showProviderDialog) {
+        AlertDialog(
+            onDismissRequest = { showProviderDialog = false },
+            title = { Text(stringResource(R.string.settings_provider_name_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    ExpressiveTextField(
+                        value = state.providerName,
+                        onValueChange = viewModel::onProviderNameChange,
+                        label = stringResource(R.string.settings_provider_name_label),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    TextButton(
+                        onClick = {
+                            simProviderOptions = viewModel.loadSimProviderOptions()
+                            showProviderDialog = false
+                            showSimProviderDialog = true
+                        },
+                        modifier = Modifier.bounceClick()
+                    ) {
+                        Text(stringResource(R.string.settings_use_sim_provider_title))
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.saveProvider()
+                        showProviderDialog = false
+                    },
+                    modifier = Modifier.bounceClick()
+                ) {
+                    Text(stringResource(R.string.action_apply))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showProviderDialog = false }, modifier = Modifier.bounceClick()) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+
+    if (showAnswerAudioDialog) {
+        AlertDialog(
+            onDismissRequest = { showAnswerAudioDialog = false },
+            title = { Text(stringResource(R.string.settings_answer_audio_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    AnswerAudioModeOption(
+                        title = stringResource(R.string.settings_answer_audio_mode_silent_title),
+                        subtitle = stringResource(R.string.settings_answer_audio_mode_silent_subtitle),
+                        icon = Icons.AutoMirrored.Outlined.VolumeOff,
+                        selected = state.answerAudioMode == AnswerAudioMode.SILENT,
+                        onClick = { viewModel.onAnswerAudioModeChange(AnswerAudioMode.SILENT) }
+                    )
+                    AnswerAudioModeOption(
+                        title = stringResource(R.string.settings_answer_audio_mode_file_title),
+                        subtitle = if (state.selectedAudioUri.isBlank()) {
+                            stringResource(R.string.settings_answer_audio_mode_file_missing)
+                        } else {
+                            stringResource(R.string.settings_answer_audio_mode_file_subtitle, state.selectedAudioName)
+                        },
+                        icon = Icons.Outlined.MusicNote,
+                        selected = state.answerAudioMode == AnswerAudioMode.AUDIO_FILE,
+                        onClick = {
+                            if (state.selectedAudioUri.isBlank()) {
+                                audioPickerLauncher.launch(arrayOf("audio/*"))
+                            } else {
+                                viewModel.onAnswerAudioModeChange(AnswerAudioMode.AUDIO_FILE)
+                            }
+                        }
+                    )
+                    AnswerAudioModeOption(
+                        title = stringResource(R.string.settings_answer_audio_mode_custom_ivr_title),
+                        subtitle = stringResource(R.string.settings_answer_audio_mode_custom_ivr_subtitle),
+                        icon = Icons.Outlined.Settings,
+                        selected = state.answerAudioMode == AnswerAudioMode.CUSTOM_IVR,
+                        onClick = {
+                            viewModel.onAnswerAudioModeChange(AnswerAudioMode.CUSTOM_IVR)
+                            showAnswerAudioDialog = false
+                            activeSubmenu = SettingsSubmenu.MAILBOX
+                        }
+                    )
+                    if (state.answerAudioMode == AnswerAudioMode.AUDIO_FILE) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            TextButton(
+                                onClick = { audioPickerLauncher.launch(arrayOf("audio/*")) },
+                                modifier = Modifier.bounceClick()
+                            ) {
+                                Text(stringResource(R.string.settings_answer_audio_choose_file))
+                            }
+                            TextButton(
+                                onClick = viewModel::clearAudioSelection,
+                                enabled = state.selectedAudioUri.isNotBlank(),
+                                modifier = Modifier.bounceClick(enabled = state.selectedAudioUri.isNotBlank())
+                            ) {
+                                Text(stringResource(R.string.action_clear_audio))
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showAnswerAudioDialog = false }, modifier = Modifier.bounceClick()) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+
+    // 响铃上限：直接列全部档位，不再点开下拉再点一次
+    if (showCallRingDialog || showAlarmRingDialog) {
+        val editingCall = showCallRingDialog
+        val currentTimeout = if (editingCall) state.callRingTimeoutSeconds else state.alarmRingTimeoutSeconds
+        AlertDialog(
+            onDismissRequest = {
+                showCallRingDialog = false
+                showAlarmRingDialog = false
+            },
+            title = {
+                Text(
+                    stringResource(
+                        if (editingCall) R.string.settings_call_ring_timeout_title
+                        else R.string.settings_alarm_ring_timeout_title
+                    )
+                )
+            },
+            text = {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    viewModel.ringTimeoutOptionsSeconds.forEach { timeoutSeconds ->
+                        val selected = timeoutSeconds == currentTimeout
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(
+                                    if (selected) {
+                                        MaterialTheme.colorScheme.secondaryContainer
+                                    } else {
+                                        Color.Transparent
+                                    }
+                                )
+                                .clickable {
+                                    if (editingCall) {
+                                        viewModel.onCallRingTimeoutChange(timeoutSeconds)
+                                    } else {
+                                        viewModel.onAlarmRingTimeoutChange(timeoutSeconds)
+                                    }
+                                    showCallRingDialog = false
+                                    showAlarmRingDialog = false
+                                }
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = FakeCallViewModel.formatRingTimeout(context, timeoutSeconds),
+                                style = MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.weight(1f)
+                            )
+                            if (selected) {
+                                Icon(
+                                    imageVector = Icons.Outlined.CheckCircle,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showCallRingDialog = false
+                        showAlarmRingDialog = false
+                    },
+                    modifier = Modifier.bounceClick()
+                ) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+
+    if (showThemeDialog) {
+        AlertDialog(
+            onDismissRequest = { showThemeDialog = false },
+            title = { Text(stringResource(R.string.settings_theme_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    CallModeOption(
+                        selected = ThemeModeSettings.mode == ThemeMode.SYSTEM,
+                        title = stringResource(R.string.settings_theme_system),
+                        description = "",
+                        onClick = {
+                            ThemeModeSettings.set(context, ThemeMode.SYSTEM)
+                            showThemeDialog = false
+                        }
+                    )
+                    CallModeOption(
+                        selected = ThemeModeSettings.mode == ThemeMode.LIGHT,
+                        title = stringResource(R.string.settings_theme_light),
+                        description = "",
+                        onClick = {
+                            ThemeModeSettings.set(context, ThemeMode.LIGHT)
+                            showThemeDialog = false
+                        }
+                    )
+                    CallModeOption(
+                        selected = ThemeModeSettings.mode == ThemeMode.DARK,
+                        title = stringResource(R.string.settings_theme_dark),
+                        description = "",
+                        onClick = {
+                            ThemeModeSettings.set(context, ThemeMode.DARK)
+                            showThemeDialog = false
+                        }
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showThemeDialog = false }, modifier = Modifier.bounceClick()) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
         )
     }
 
@@ -1289,6 +1427,127 @@ private fun PreferenceCategoryHeader(title: String) {
 }
 
 /** 可以收起的分组标题：展开时右侧箭头朝上，收起时朝下；状态直接写在副标题上。 */
+/** 分组标题：左边组名，右边这一组的当前状态（"应用内全屏""静音"这类） */
+@Composable
+private fun SettingsSectionHeader(title: String, status: String? = null) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 2.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f)
+        )
+        if (!status.isNullOrBlank()) {
+            Text(
+                text = status,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+/**
+ * 一张卡片装一整组：组内每行靠细分割线隔开，分割线从左内缩到图标之后。
+ * 之前每项都单独一张卡，六个分组铺下来一眼看不出层级；合成一组后层级才对。
+ */
+@Composable
+private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
+    GlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(22.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+        verticalSpacing = 0.dp
+    ) {
+        content()
+    }
+}
+
+/** 行：图标 + 标题/副标题 + 右侧当前值（或自定义尾部，例如开关） */
+@Composable
+private fun SettingsRow(
+    icon: ImageVector,
+    title: String,
+    subtitle: String? = null,
+    value: String? = null,
+    onClick: (() -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.bounceClick(onClick = onClick) else Modifier)
+            .padding(horizontal = 14.dp, vertical = 13.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .background(
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f),
+                    shape = RoundedCornerShape(12.dp)
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                )
+            }
+        }
+        if (trailing != null) {
+            trailing()
+        } else if (!value.isNullOrBlank()) {
+            Text(
+                text = value,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 150.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsRowDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(start = 62.dp, end = 14.dp),
+        thickness = 0.8.dp,
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
+    )
+}
+
 @Composable
 private fun PreferenceCategoryHeaderExpandable(
     title: String,

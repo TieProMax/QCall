@@ -28,8 +28,15 @@ class MainActivity : ComponentActivity() {
         val startInSms = intent?.action == ACTION_OPEN_SMS
         val smsAddress = intent?.getStringExtra(EXTRA_SMS_ADDRESS).orEmpty()
         val smsBody = intent?.getStringExtra(EXTRA_SMS_BODY).orEmpty()
+        // 深浅色偏好在这里载入一次；设置页改动后经由 ThemeModeSettings.mode 的状态变化重新组合
+        ThemeModeSettings.init(this)
         setContent {
-            FakecallTheme {
+            val useDarkTheme = when (ThemeModeSettings.mode) {
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+                ThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
+            }
+            FakecallTheme(darkTheme = useDarkTheme) {
                 FakeCallApp(
                     startInSettings = startInSettings,
                     startInSms = startInSms,

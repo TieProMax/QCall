@@ -43,6 +43,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.upnp.fakeCall.R
 import com.upnp.fakeCall.ReleaseInfo
+import com.upnp.fakeCall.UpdateChecker
 import com.upnp.fakeCall.UpdateInstaller
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -69,6 +70,8 @@ fun UpdateDownloadDialog(
 
     // 全部按版本号 remember：换一版就重置，上一版的进度不会带过来
     var downloading by remember(release.tagName) { mutableStateOf(false) }
+    var probing by remember(release.tagName) { mutableStateOf(false) }
+    var sourceLabel by remember(release.tagName) { mutableStateOf<String?>(null) }
     var progress by remember(release.tagName) { mutableStateOf(0f) }
     var readyApk by remember(release.tagName) { mutableStateOf<File?>(null) }
     var failedNetwork by remember(release.tagName) { mutableStateOf(false) }
@@ -91,30 +94,64 @@ fun UpdateDownloadDialog(
             openSite()
         } else {
             downloading = true
+            probing = true
             progress = 0f
+            sourceLabel = null
             failedNetwork = false
             failedIntegrity = false
             downloadJob = scope.launch {
+                // 先测速再下：Gitee 和 GitHub 各下一小段，按实测吞吐排序。
+                // 这一步只花几百 KB，比让用户卡在一条连不通的线路上强得多。
+                val ordered = runCatching {
+                    UpdateChecker().orderMirrorsBySpeed(release)
+                }.getOrElse { emptyList() }
+                probing = false
+
+                if (ordered.isEmpty()) {
+                    downloading = false
+                    failedNetwork = true
+                    return@launch
+                }
+
                 val target = UpdateInstaller.apkFileFor(context, release.tagName)
-                val result = UpdateInstaller.download(
-                    url = url,
-                    target = target,
-                    expectedSize = release.apkSizeBytes
-                ) { done, total ->
-                    progress = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else -1f
+                var lastResult: Result<File>? = null
+                var usedLabel: String? = null
+                // 按速度从快到慢依次尝试：快的那条中途断了，就换另一条重来
+                for (mirror in ordered) {
+                    progress = 0f
+                    sourceLabel = mirror.label
+                    val result = UpdateInstaller.download(
+                        url = mirror.apkUrl,
+                        target = target,
+                        expectedSize = release.apkSizeBytes
+                    ) { done, total ->
+                        progress = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else -1f
+                    }
+                    lastResult = result
+                    if (result.isSuccess) {
+                        usedLabel = mirror.label
+                        break
+                    }
                 }
                 downloading = false
-                result.onSuccess { file ->
-                    // 包名 + 签名都对得上才允许装：来源被换过就到此为止
-                    if (UpdateInstaller.isGenuineBuild(context, file)) {
-                        UpdateInstaller.cleanOldApks(context, file)
-                        readyApk = file
-                    } else {
-                        runCatching { file.delete() }
-                        failedIntegrity = true
-                    }
-                }.onFailure {
+                sourceLabel = usedLabel
+
+                val finalResult = lastResult
+                if (finalResult == null) {
                     failedNetwork = true
+                } else {
+                    finalResult.onSuccess { file ->
+                        // 包名 + 签名都对得上才允许装：来源被换过就到此为止
+                        if (UpdateInstaller.isGenuineBuild(context, file)) {
+                            UpdateInstaller.cleanOldApks(context, file)
+                            readyApk = file
+                        } else {
+                            runCatching { file.delete() }
+                            failedIntegrity = true
+                        }
+                    }.onFailure {
+                        failedNetwork = true
+                    }
                 }
             }
         }
@@ -217,6 +254,13 @@ fun UpdateDownloadDialog(
                 }
 
                 when {
+                    // 测速阶段只有一两秒，但必须给个明确文案，否则用户看到转圈会以为卡住了
+                    probing -> Text(
+                        text = stringResource(R.string.update_probing_sources),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
                     downloading -> {
                         if (progress >= 0f) {
                             LinearProgressIndicator(
@@ -237,6 +281,15 @@ fun UpdateDownloadDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(8.dp)
+                            )
+                        }
+                        // 告诉用户当前走的是哪条线路，出问题时可对照
+                        val label = sourceLabel
+                        if (!label.isNullOrBlank()) {
+                            Text(
+                                text = stringResource(R.string.update_source_label, label),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
