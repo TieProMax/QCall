@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Жаңа</string>
     <string name="update_probing_sources">Ең жылдам жүктеу жолы ізделуде…</string>
     <string name="update_source_label">Жүктеу жолы: %s</string>
+    <string name="privacy_dialog_title">Құпиялық ескертпесі</string>
+    <string name="privacy_dialog_body">QCall — жергілікті демонстрациялық құрал: имитацияланған қоңыраулар мен SMS тек осы құрылғыда көрсетіледі, барлық деректер телефонда қалады, ешбір дерек жүктелмейді. Қабылдау түймесін басу арқылы құпиялық саясатын оқып, қабылдағаныңызды растайсыз.</string>
+    <string name="privacy_dialog_link">Толық саясатты көру</string>
+    <string name="privacy_dialog_agree">Қабылдау және жалғастыру</string>
+    <string name="privacy_dialog_disagree">Қабылдамау және шығу</string>
 </resources>

@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Actualitzat</string>
     <string name="update_probing_sources">Cercant la ruta de descàrrega més ràpida…</string>
     <string name="update_source_label">Ruta de descàrrega: %s</string>
+    <string name="privacy_dialog_title">Avís de privacitat</string>
+    <string name="privacy_dialog_body">QCall és una eina de demostració local: les trucades i SMS simulats es mostren només en aquest dispositiu i totes les dades es queden al telèfon, sense pujar res. En tocar Acceptar, confirmeu que heu llegit i accepteu la política de privacitat.</string>
+    <string name="privacy_dialog_link">Veure la política completa</string>
+    <string name="privacy_dialog_agree">Acceptar i continuar</string>
+    <string name="privacy_dialog_disagree">Rebutjar i sortir</string>
 </resources>

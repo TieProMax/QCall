@@ -9,6 +9,13 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
+ * 商店版（华为等应用市场上架）不包含任何联网行为：更新检查与应用内安装全部停用，
+ * 权限在 src/store/AndroidManifest.xml 里用 tools:node="remove" 移除。
+ * 判断依据是编译 flavor，direct（直发版）不受任何影响。
+ */
+val IS_STORE_EDITION: Boolean = BuildConfig.FLAVOR == "store"
+
+/**
  * 一条可下载的线路。两个平台发的是同一个版本、同一份安装包，
  * 区别只在网络路径 —— 国内 Gitee 快，海外/直连 GitHub 快，所以两条都留。
  */

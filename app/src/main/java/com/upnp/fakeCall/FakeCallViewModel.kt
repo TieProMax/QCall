@@ -205,13 +205,16 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         }
 
         viewModelScope.launch {
-            checkForUpdatesOnStartup()
+            if (!IS_STORE_EDITION) {
+                checkForUpdatesOnStartup()
+            }
         }
         ensurePhoneAccountRegistered()
         QuickTriggerManager.updateLauncherShortcuts(application)
     }
 
     suspend fun checkForUpdatesManual(): UpdateCheckResult {
+        if (IS_STORE_EDITION) return UpdateCheckResult.Unavailable
         return updateChecker.checkForUpdate(BuildConfig.VERSION_NAME)
     }
 

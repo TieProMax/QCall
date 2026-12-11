@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Op datum</string>
     <string name="update_probing_sources">Soek die vinnigste aflaairoete…</string>
     <string name="update_source_label">Aflaairoete: %s</string>
+    <string name="privacy_dialog_title">Privaatheidskennisgewing</string>
+    <string name="privacy_dialog_body">QCall is ’n plaaslike demogereedskap: gesimuleerde oproepe en SMS’e word slegs op hierdie toestel gewys en alle data bly op u telefoon — niks word opgelaai nie. Deur Stem toe te raak, bevestig u dat u die privaatheidsbeleid gelees en aanvaar het.</string>
+    <string name="privacy_dialog_link">Bekyk volle privaatheidsbeleid</string>
+    <string name="privacy_dialog_agree">Stem toe en gaan voort</string>
+    <string name="privacy_dialog_disagree">Weier en sluit af</string>
 </resources>

@@ -489,4 +489,9 @@
     <string name="settings_update_latest">अप टू डेट</string>
     <string name="update_probing_sources">सबसे तेज़ डाउनलोड रूट खोजा जा रहा है…</string>
     <string name="update_source_label">डाउनलोड रूट: %s</string>
+    <string name="privacy_dialog_title">गोपनीयता सूचना</string>
+    <string name="privacy_dialog_body">QCall एक स्थानीय डेमो उपकरण है: नकली कॉल और SMS केवल इस डिवाइस पर दिखाए जाते हैं और सारा डेटा आपके फ़ोन पर ही रहता है, कुछ भी अपलोड नहीं होता। सहमत हैं दबाकर आप पुष्टि करते हैं कि आपने गोपनीयता नीति पढ़ ली है और स्वीकार करते हैं।</string>
+    <string name="privacy_dialog_link">पूरी गोपनीयता नीति देखें</string>
+    <string name="privacy_dialog_agree">सहमत हों और जारी रखें</string>
+    <string name="privacy_dialog_disagree">अस्वीकार करें और बाहर निकलें</string>
 </resources>

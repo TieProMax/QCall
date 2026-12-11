@@ -489,4 +489,9 @@
     <string name="settings_update_latest">अद्यावधिक</string>
     <string name="update_probing_sources">सबैभन्दा छिटो डाउनलोड मार्ग खोज्दै…</string>
     <string name="update_source_label">डाउनलोड मार्ग: %s</string>
+    <string name="privacy_dialog_title">गोपनीयता सूचना</string>
+    <string name="privacy_dialog_body">QCall स्थानीय डेमो उपकरण हो: नक्कली कल र SMS यस उपकरणमा मात्र देखाइन्छ र सबै डाटा तपाईंको फोनमै रहन्छ, कुनै पनि डाटा अपलोड हुँदैन। सहमत थिच्दा तपाईंले गोपनीयता नीति पढी स्वीकार गरेको पुष्टि गर्नुहुन्छ।</string>
+    <string name="privacy_dialog_link">पूरा गोपनीयता नीति हेर्नुहोस्</string>
+    <string name="privacy_dialog_agree">सहमत हुनुहोस् र जारी राख्नुहोस्</string>
+    <string name="privacy_dialog_disagree">अस्वीकार गर्नुहोस् र बाहिर निस्कनुहोस्</string>
 </resources>

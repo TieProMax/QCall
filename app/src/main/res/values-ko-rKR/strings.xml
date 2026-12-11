@@ -489,4 +489,9 @@
     <string name="settings_update_latest">최신</string>
     <string name="update_probing_sources">가장 빠른 다운로드 경로 확인 중…</string>
     <string name="update_source_label">다운로드 경로: %s</string>
+    <string name="privacy_dialog_title">개인정보 처리방침</string>
+    <string name="privacy_dialog_body">QCall은 로컬 데모 도구입니다. 모의 전화와 문자는 이 기기에만 표시되며 모든 데이터는 휴대전화에만 저장되고 업로드되지 않습니다. 동의하고 계속하기를 누르면 개인정보 처리방침을 읽고 동의한 것으로 간주됩니다.</string>
+    <string name="privacy_dialog_link">전체 개인정보 처리방침 보기</string>
+    <string name="privacy_dialog_agree">동의하고 계속하기</string>
+    <string name="privacy_dialog_disagree">동의하지 않고 종료</string>
 </resources>

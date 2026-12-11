@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Actualizado</string>
     <string name="update_probing_sources">Buscando la ruta de descarga más rápida…</string>
     <string name="update_source_label">Ruta de descarga: %s</string>
+    <string name="privacy_dialog_title">Aviso de privacidad</string>
+    <string name="privacy_dialog_body">QCall es una herramienta de demostración local: las llamadas y SMS simulados se muestran solo en este dispositivo y todos los datos permanecen en el teléfono sin cargarse. Al tocar Aceptar, confirmas que has leído y aceptas la política de privacidad.</string>
+    <string name="privacy_dialog_link">Ver la política completa</string>
+    <string name="privacy_dialog_agree">Aceptar y continuar</string>
+    <string name="privacy_dialog_disagree">Rechazar y salir</string>
 </resources>

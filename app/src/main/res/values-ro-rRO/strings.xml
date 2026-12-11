@@ -489,4 +489,9 @@
     <string name="settings_update_latest">La zi</string>
     <string name="update_probing_sources">Se caută ruta de descărcare cea mai rapidă…</string>
     <string name="update_source_label">Rută de descărcare: %s</string>
+    <string name="privacy_dialog_title">Confidențialitate</string>
+    <string name="privacy_dialog_body">QCall este o unealtă demonstrativă locală: apelurile și SMS-urile simulate se afișează doar pe acest dispozitiv, iar toate datele rămân pe telefon — nimic nu se încarcă. Atingând Accept, confirmați că ați citit și acceptați politica de confidențialitate.</string>
+    <string name="privacy_dialog_link">Vezi politica completă</string>
+    <string name="privacy_dialog_agree">Accept și continui</string>
+    <string name="privacy_dialog_disagree">Refuz și ies</string>
 </resources>

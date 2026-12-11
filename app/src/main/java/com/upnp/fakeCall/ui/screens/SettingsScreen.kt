@@ -596,6 +596,7 @@ fun SettingsScreen(
                                 value = BuildConfig.VERSION_NAME,
                                 onClick = null
                             )
+                            if (!com.upnp.fakeCall.IS_STORE_EDITION) {
                             SettingsRowDivider()
                             SettingsRow(
                                 icon = Icons.Outlined.Refresh,
@@ -631,6 +632,7 @@ fun SettingsScreen(
                                     }
                                 }
                             )
+                            }
                             SettingsRowDivider()
                             SettingsRow(
                                 icon = Icons.Outlined.Refresh,

@@ -499,4 +499,9 @@
     <string name="settings_update_latest">Terbaru</string>
     <string name="update_probing_sources">Mencari rute unduhan tercepat…</string>
     <string name="update_source_label">Rute unduhan: %s</string>
+    <string name="privacy_dialog_title">Pemberitahuan privasi</string>
+    <string name="privacy_dialog_body">QCall adalah alat demo lokal: panggilan dan SMS simulasi hanya ditampilkan di perangkat ini dan semua data tetap di ponsel Anda — tidak ada yang diunggah. Dengan mengetuk Setuju, Anda mengonfirmasi bahwa Anda telah membaca dan menerima kebijakan privasi.</string>
+    <string name="privacy_dialog_link">Lihat kebijakan lengkap</string>
+    <string name="privacy_dialog_agree">Setuju dan lanjutkan</string>
+    <string name="privacy_dialog_disagree">Tolak dan keluar</string>
 </resources>

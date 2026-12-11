@@ -501,4 +501,9 @@
     <string name="settings_update_latest">已是最新</string>
     <string name="update_probing_sources">正在探测最快的下载线路…</string>
     <string name="update_source_label">下载线路：%s</string>
+    <string name="privacy_dialog_title">隐私政策提示</string>
+    <string name="privacy_dialog_body">QCall 是本地演示工具：模拟来电与短信仅在本机呈现，所有数据仅保存在您的手机上，不会上传。点击「同意并继续」即表示您已阅读并接受隐私政策。</string>
+    <string name="privacy_dialog_link">查看完整隐私政策</string>
+    <string name="privacy_dialog_agree">同意并继续</string>
+    <string name="privacy_dialog_disagree">不同意并退出</string>
 </resources>

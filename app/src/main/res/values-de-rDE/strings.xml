@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Aktuell</string>
     <string name="update_probing_sources">Schnellste Download-Route wird gesucht…</string>
     <string name="update_source_label">Download-Route: %s</string>
+    <string name="privacy_dialog_title">Privacy Policy</string>
+    <string name="privacy_dialog_body">QCall is a local demo tool: simulated calls and SMS are shown on this device only, and all data stays on your phone with nothing uploaded. By tapping Agree, you confirm that you have read and accept the privacy policy.</string>
+    <string name="privacy_dialog_link">View full privacy policy</string>
+    <string name="privacy_dialog_agree">Agree and continue</string>
+    <string name="privacy_dialog_disagree">Decline and exit</string>
 </resources>

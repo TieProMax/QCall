@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Ajan tasalla</string>
     <string name="update_probing_sources">Etsitään nopeinta latausreittiä…</string>
     <string name="update_source_label">Latausreitti: %s</string>
+    <string name="privacy_dialog_title">Tietosuojailmoitus</string>
+    <string name="privacy_dialog_body">QCall on paikallinen demotyökalu: simuloidut puhelut ja tekstiviestit näkyvät vain tällä laitteella ja kaikki tiedot jäävät puhelimeen — mitään ei lähetetä. Hyväksy-napauttamalla vahvistat lukeneesi ja hyväksyneesi tietosuojakäytännön.</string>
+    <string name="privacy_dialog_link">Näytä koko tietosuojakäytäntö</string>
+    <string name="privacy_dialog_agree">Hyväksy ja jatka</string>
+    <string name="privacy_dialog_disagree">Hylkää ja poistu</string>
 </resources>

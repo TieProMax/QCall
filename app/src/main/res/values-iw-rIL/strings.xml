@@ -489,4 +489,9 @@
     <string name="settings_update_latest">מעודכן</string>
     <string name="update_probing_sources">מחפש את מסלול ההורדה המהיר ביותר…</string>
     <string name="update_source_label">מסלול הורדה: %s</string>
+    <string name="privacy_dialog_title">הודעת פרטיות</string>
+    <string name="privacy_dialog_body">QCall הוא כלי הדגמה מקומי: שיחות ו-SMS מדומים מוצגים במכשיר זה בלבד, וכל הנתונים נשארים בטלפון שלכם — שום דבר לא מועלה. בהקשה על אישור, אתם מאשרים שקראתם ומקבלים את מדיניות הפרטיות.</string>
+    <string name="privacy_dialog_link">הצגת מדיניות מלאה</string>
+    <string name="privacy_dialog_agree">אישור והמשך</string>
+    <string name="privacy_dialog_disagree">דחייה ויציאה</string>
 </resources>

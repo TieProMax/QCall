@@ -489,4 +489,9 @@
     <string name="settings_update_latest">À jour</string>
     <string name="update_probing_sources">Recherche de la route de téléchargement la plus rapide…</string>
     <string name="update_source_label">Route de téléchargement : %s</string>
+    <string name="privacy_dialog_title">Confidentialité</string>
+    <string name="privacy_dialog_body">QCall est un outil de démonstration local : les appels et SMS simulés s’affichent uniquement sur cet appareil, toutes les données restent sur votre téléphone et rien n’est téléversé. En touchant Accepter, vous confirmez avoir lu et accepté la politique de confidentialité.</string>
+    <string name="privacy_dialog_link">Voir la politique complète</string>
+    <string name="privacy_dialog_agree">Accepter et continuer</string>
+    <string name="privacy_dialog_disagree">Refuser et quitter</string>
 </resources>

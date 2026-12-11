@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Uppdaterad</string>
     <string name="update_probing_sources">Söker snabbaste nedladdningsvägen…</string>
     <string name="update_source_label">Nedladdningsväg: %s</string>
+    <string name="privacy_dialog_title">Integritetspolicy</string>
+    <string name="privacy_dialog_body">QCall är ett lokalt demoverktyg: simulerade samtal och SMS visas endast på den här enheten och all data stannar på telefonen — inget laddas upp. Genom att trycka Godkänn bekräftar du att du läst och accepterat integritetspolicyn.</string>
+    <string name="privacy_dialog_link">Visa fullständig policy</string>
+    <string name="privacy_dialog_agree">Godkänn och fortsätt</string>
+    <string name="privacy_dialog_disagree">Avböj och avsluta</string>
 </resources>

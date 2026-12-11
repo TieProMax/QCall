@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Ažurno</string>
     <string name="update_probing_sources">Traženje najbrže rute za preuzimanje…</string>
     <string name="update_source_label">Ruta za preuzimanje: %s</string>
+    <string name="privacy_dialog_title">Политика приватности</string>
+    <string name="privacy_dialog_body">QCall је локални демонстрациони алат: симулирани позиви и СМС приказују се само на овом уређају, а сви подаци остају на телефону — ништа се не отпрема. додиривањем Прихвати потврђујете да сте прочитали и прихватили политику приватности.</string>
+    <string name="privacy_dialog_link">Погледајте целу политику</string>
+    <string name="privacy_dialog_agree">Прихвати и настави</string>
+    <string name="privacy_dialog_disagree">Одбиј и изађи</string>
 </resources>

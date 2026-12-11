@@ -464,4 +464,9 @@
     <string name="quick_state_need_preset">Előbb állíts be egy előbeállítást</string>
     <string name="quick_tile_toast_manual">Húzd le az értesítési panelt, koppints a szerkesztésre, és húzd be a QCall csempét</string>
     <string name="quick_shortcut_toast">Tartsd nyomva a QCall ikont a kezdőképernyőn az előbeállítás kiválasztásához</string>
+    <string name="privacy_dialog_title">Adatvédelmi nyilatkozat</string>
+    <string name="privacy_dialog_body">A QCall helyi demóeszköz: a szimulált hívások és SMS-ek csak ezen a készüléken jelennek meg, minden adat a telefonon marad — semmi nem töltődik fel. Az Elfogadom megérintésével megerősíti, hogy elolvasta és elfogadja az adatvédelmi nyilatkozatot.</string>
+    <string name="privacy_dialog_link">Teljes nyilatkozat megtekintése</string>
+    <string name="privacy_dialog_agree">Elfogadom és folytatom</string>
+    <string name="privacy_dialog_disagree">Elutasítás és kilépés</string>
 </resources>

@@ -52,6 +52,18 @@ android {
         compose = true
         buildConfig = true
     }
+
+    flavorDimensions += "edition"
+    productFlavors {
+        // 直发版：GitHub/Gitee 官网直发，保留应用内自更新
+        create("direct") {
+            dimension = "edition"
+        }
+        // 商店版：上架华为等应用市场，去掉联网更新，申报"单机APP"
+        create("store") {
+            dimension = "edition"
+        }
+    }
 }
 
 dependencies {

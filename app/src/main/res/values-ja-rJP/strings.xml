@@ -489,4 +489,9 @@
     <string name="settings_update_latest">最新</string>
     <string name="update_probing_sources">最速のダウンロード経路を確認中…</string>
     <string name="update_source_label">ダウンロード経路: %s</string>
+    <string name="privacy_dialog_title">プライバシーポリシー</string>
+    <string name="privacy_dialog_body">QCall はローカル動作のデモツールです。模擬着信と SMS は端末上に表示されるだけで、データは端末内に保存され、アップロードは一切行いません。「同意して続行」をタップすると、プライバシーポリシーを読み同意したものとみなされます。</string>
+    <string name="privacy_dialog_link">プライバシーポリシー全文を見る</string>
+    <string name="privacy_dialog_agree">同意して続行</string>
+    <string name="privacy_dialog_disagree">同意せず終了</string>
 </resources>

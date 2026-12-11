@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Opdateret</string>
     <string name="update_probing_sources">Finder den hurtigste downloadrute…</string>
     <string name="update_source_label">Downloadrute: %s</string>
+    <string name="privacy_dialog_title">Privatlivspolitik</string>
+    <string name="privacy_dialog_body">QCall er et lokalt demoværktøj: simulerede opkald og sms’er vises kun på denne enhed, og alle data forbliver på telefonen — intet uploades. Ved at trykke Acceptér bekræfter du, at du har læst og accepteret privatlivspolitikken.</string>
+    <string name="privacy_dialog_link">Se fuld privatlivspolitik</string>
+    <string name="privacy_dialog_agree">Acceptér og fortsæt</string>
+    <string name="privacy_dialog_disagree">Afvis og afslut</string>
 </resources>

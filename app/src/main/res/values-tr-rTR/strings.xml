@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Güncel</string>
     <string name="update_probing_sources">En hızlı indirme yolu aranıyor…</string>
     <string name="update_source_label">İndirme yolu: %s</string>
+    <string name="privacy_dialog_title">Gizlilik Bildirimi</string>
+    <string name="privacy_dialog_body">QCall yerel bir demo aracıdır: simüle edilen aramalar ve SMS yalnızca bu cihazda gösterilir, tüm veriler telefonunuzda kalır, hiçbir şey yüklenmez. Onayla’ya dokunarak gizlilik politikasını okuduğunuzu ve kabul ettiğinizi onaylarsınız.</string>
+    <string name="privacy_dialog_link">Tam gizlilik politikasını gör</string>
+    <string name="privacy_dialog_agree">Onayla ve devam et</string>
+    <string name="privacy_dialog_disagree">Reddet ve çık</string>
 </resources>

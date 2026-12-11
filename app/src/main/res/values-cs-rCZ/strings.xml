@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Aktuální</string>
     <string name="update_probing_sources">Hledám nejrychlejší cestu ke stažení…</string>
     <string name="update_source_label">Cesta ke stažení: %s</string>
+    <string name="privacy_dialog_title">Zásady soukromí</string>
+    <string name="privacy_dialog_body">QCall je místní demo nástroj: simulované hovory a SMS se zobrazují pouze v tomto zařízení a všechna data zůstávají v telefonu — nic se neodesílá. Klepnutím na Souhlasím potvrzujete, že jste si zásady soukromí přečetli a přijali je.</string>
+    <string name="privacy_dialog_link">Zobrazit celé zásady</string>
+    <string name="privacy_dialog_agree">Souhlasím a pokračovat</string>
+    <string name="privacy_dialog_disagree">Odmítnout a ukončit</string>
 </resources>

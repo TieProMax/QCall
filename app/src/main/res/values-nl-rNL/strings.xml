@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Up-to-date</string>
     <string name="update_probing_sources">Snelste downloadroute wordt gezocht…</string>
     <string name="update_source_label">Downloadroute: %s</string>
+    <string name="privacy_dialog_title">Privacyvermelding</string>
+    <string name="privacy_dialog_body">QCall is een lokale demotool: gesimuleerde oproepen en sms’jes worden alleen op dit apparaat getoond en alle gegevens blijven op uw telefoon, er wordt niets geüpload. Door op Akkoord te tikken bevestigt u dat u het privacybeleid hebt gelezen en geaccepteerd.</string>
+    <string name="privacy_dialog_link">Volledig privacybeleid bekijken</string>
+    <string name="privacy_dialog_agree">Akkoord en doorgaan</string>
+    <string name="privacy_dialog_disagree">Weigeren en afsluiten</string>
 </resources>

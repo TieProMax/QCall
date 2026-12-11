@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Ενημερωμένο</string>
     <string name="update_probing_sources">Αναζήτηση της ταχύτερης διαδρομής λήψης…</string>
     <string name="update_source_label">Διαδρομή λήψης: %s</string>
+    <string name="privacy_dialog_title">Απόρρητο</string>
+    <string name="privacy_dialog_body">Το QCall είναι τοπικό εργαλείο επίδειξης: προσομοιωμένες κλήσεις και SMS εμφανίζονται μόνο σε αυτή τη συσκευή και όλα τα δεδομένα παραμένουν στο τηλέφωνο — δεν γίνεται καμία αποστολή. Πατώντας Αποδοχή, επιβεβαιώνετε ότι διαβάσατε και αποδέχεστε την πολιτική απορρήτου.</string>
+    <string name="privacy_dialog_link">Προβολή πλήρους πολιτικής</string>
+    <string name="privacy_dialog_agree">Αποδοχή και συνέχεια</string>
+    <string name="privacy_dialog_disagree">Απόρριψη και έξοδος</string>
 </resources>

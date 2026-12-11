@@ -489,4 +489,9 @@
     <string name="settings_update_latest">محدّث</string>
     <string name="update_probing_sources">جارٍ إيجاد أسرع مسار تنزيل…</string>
     <string name="update_source_label">مسار التنزيل: %s</string>
+    <string name="privacy_dialog_title">إشعار الخصوصية</string>
+    <string name="privacy_dialog_body">QCall أداة عرض محلية: المكالمات والرسائل المحاكاة تظهر على هذا الجهاز فقط، وتُحفظ جميع البيانات على هاتفك ولا يتم رفعها. بالضغط على موافقة، تأكيد أنك قرأت سياسة الخصوصية وقبلتها.</string>
+    <string name="privacy_dialog_link">عرض سياسة الخصوصية الكاملة</string>
+    <string name="privacy_dialog_agree">موافقة ومتابعة</string>
+    <string name="privacy_dialog_disagree">رفض والخروج</string>
 </resources>

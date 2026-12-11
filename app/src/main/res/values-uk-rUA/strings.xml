@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Актуально</string>
     <string name="update_probing_sources">Пошук найшвидшого шляху завантаження…</string>
     <string name="update_source_label">Шлях завантаження: %s</string>
+    <string name="privacy_dialog_title">Політика конфіденційності</string>
+    <string name="privacy_dialog_body">QCall — локальний демонстраційний інструмент: імітовані дзвінки та SMS відображаються лише на цьому пристрої, усі дані залишаються на телефоні й нікуди не надсилаються. Натискаючи «Прийняти», ви підтверджуєте, що прочитали політику конфіденційності та приймаєте її.</string>
+    <string name="privacy_dialog_link">Переглянути повну політику</string>
+    <string name="privacy_dialog_agree">Прийняти й продовжити</string>
+    <string name="privacy_dialog_disagree">Відхилити й вийти</string>
 </resources>

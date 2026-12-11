@@ -489,4 +489,9 @@
     <string name="settings_update_latest">Đã mới nhất</string>
     <string name="update_probing_sources">Đang tìm tuyến tải nhanh nhất…</string>
     <string name="update_source_label">Tuyến tải: %s</string>
+    <string name="privacy_dialog_title">Quyền riêng tư</string>
+    <string name="privacy_dialog_body">QCall là công cụ trình diễn cục bộ: cuộc gọi và SMS mô phỏng chỉ hiển thị trên thiết bị này và toàn bộ dữ liệu nằm trên điện thoại của bạn — không tải lên bất kỳ dữ liệu nào. Chạm Đồng ý, bạn xác nhận đã đọc và chấp nhận chính sách quyền riêng tư.</string>
+    <string name="privacy_dialog_link">Xem chính sách đầy đủ</string>
+    <string name="privacy_dialog_agree">Đồng ý và tiếp tục</string>
+    <string name="privacy_dialog_disagree">Từ chối và thoát</string>
 </resources>

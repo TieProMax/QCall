@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 商店版（华为等应用市场）：申报"单机APP"，不含任何联网行为。
+     此文件在 store variant 编译时与主 manifest 合并，
+     tools:node="remove" 会移除主 manifest 中的对应权限。
+     直发版（direct）不受影响，仍保留完整更新功能。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:node="remove" />
+
+</manifest>

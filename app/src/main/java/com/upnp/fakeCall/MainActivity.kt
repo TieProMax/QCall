@@ -37,12 +37,14 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
             }
             FakecallTheme(darkTheme = useDarkTheme) {
-                FakeCallApp(
-                    startInSettings = startInSettings,
-                    startInSms = startInSms,
-                    initialSmsAddress = smsAddress,
-                    initialSmsBody = smsBody
-                )
+                PrivacyGate {
+                    FakeCallApp(
+                        startInSettings = startInSettings,
+                        startInSms = startInSms,
+                        initialSmsAddress = smsAddress,
+                        initialSmsBody = smsBody
+                    )
+                }
             }
         }
     }
