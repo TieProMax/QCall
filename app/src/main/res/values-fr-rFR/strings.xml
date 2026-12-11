@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Quand l\'appel doit-il arriver</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Pas nécessaire : l\'écran d\'appel en plein écran de l\'application est utilisé</string>
     <string name="action_open_download_page">Ouvrir la page de téléchargement</string>
     <string name="update_ready_to_install">Téléchargé et vérifié. Appuyez sur Installer pour terminer.</string>
+    <string name="timing_mode_now">Maintenant</string>
+    <string name="timing_mode_wait">Dans un moment</string>
+    <string name="timing_mode_exact">Heure précise</string>
+    <string name="timing_now_title">Tout de suite</string>
+    <string name="timing_now_hint">Touchez le bouton ci-dessous, ça sonne aussitôt</string>
+    <string name="timing_swipe_hint">Balayez sur le côté pour plus de temps</string>
+    <string name="quick_card_title">Déclencher sans ouvrir l\'application</string>
+    <string name="quick_card_hint">Les deux fonctionnent</string>
+    <string name="quick_tile_title">Tuile de notification</string>
+    <string name="quick_tile_subtitle">Un appui lance l\'appel, sans déverrouiller</string>
+    <string name="quick_shortcut_title">Raccourci d\'écran d\'accueil</string>
+    <string name="quick_shortcut_subtitle">Appui long sur l\'icône pour choisir un préréglage</string>
+    <string name="quick_action_add">Ajouter</string>
+    <string name="quick_state_added">Ajouté</string>
+    <string name="quick_state_ready">Prêt</string>
+    <string name="quick_state_need_preset">Définissez d\'abord un préréglage</string>
+    <string name="quick_tile_toast_manual">Déroulez le panneau de notifications, touchez modifier et glissez la tuile QCall</string>
+    <string name="quick_shortcut_toast">Appui long sur l\'icône QCall de l\'accueil pour choisir un préréglage</string>
 </resources>

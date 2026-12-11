@@ -169,7 +169,7 @@
     <string name="action_select_contact">Seleccionar contacto</string>
     <string name="selected_short">Seleccionado</string>
     <string name="hint_shown_on_incoming_call">Se muestra en la pantalla de llamada entrante.</string>
-    <string name="timing_title">Tiempo</string>
+    <string name="timing_title">Cuándo debe llegar la llamada</string>
     <string name="label_saved_presets">Preajustes guardados</string>
     <string name="cd_remove_preset">Eliminar preajuste</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">No es necesario: la pantalla de llamada en pantalla completa de la aplicación está en uso</string>
     <string name="action_open_download_page">Abrir página de descarga</string>
     <string name="update_ready_to_install">Descargado y verificado. Toca Instalar para terminar.</string>
+    <string name="timing_mode_now">Ahora</string>
+    <string name="timing_mode_wait">En un rato</string>
+    <string name="timing_mode_exact">Hora exacta</string>
+    <string name="timing_now_title">Al instante</string>
+    <string name="timing_now_hint">Toca el botón de abajo y suena al instante</string>
+    <string name="timing_swipe_hint">Desliza hacia los lados para más tiempo</string>
+    <string name="quick_card_title">Actívalo sin abrir la aplicación</string>
+    <string name="quick_card_hint">Las dos opciones sirven</string>
+    <string name="quick_tile_title">Mosaico de notificaciones</string>
+    <string name="quick_tile_subtitle">Un toque llama, sin desbloquear</string>
+    <string name="quick_shortcut_title">Acceso directo de inicio</string>
+    <string name="quick_shortcut_subtitle">Mantén pulsado el icono para elegir un preajuste</string>
+    <string name="quick_action_add">Añadir</string>
+    <string name="quick_state_added">Añadido</string>
+    <string name="quick_state_ready">Listo</string>
+    <string name="quick_state_need_preset">Configura un preajuste primero</string>
+    <string name="quick_tile_toast_manual">Baja la barra de notificaciones, toca editar y arrastra el mosaico QCall</string>
+    <string name="quick_shortcut_toast">Mantén pulsado el icono QCall en el inicio para elegir un preajuste</string>
 </resources>

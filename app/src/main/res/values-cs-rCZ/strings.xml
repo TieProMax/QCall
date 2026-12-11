@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Kdy má hovor přijít</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Není potřeba – používá se obrazovka hovoru na celé obrazovce v aplikaci</string>
     <string name="action_open_download_page">Otevřít stránku ke stažení</string>
     <string name="update_ready_to_install">Staženo a ověřeno. Dokončete klepnutím na Instalovat.</string>
+    <string name="timing_mode_now">Teď</string>
+    <string name="timing_mode_wait">Za chvíli</string>
+    <string name="timing_mode_exact">Určitý čas</string>
+    <string name="timing_now_title">Hned</string>
+    <string name="timing_now_hint">Klepněte na tlačítko níže a hovor hned zazvoní</string>
+    <string name="timing_swipe_hint">Přejetím do strany zvolíte delší čas</string>
+    <string name="quick_card_title">Spuštění bez otevření aplikace</string>
+    <string name="quick_card_hint">Obě možnosti fungují</string>
+    <string name="quick_tile_title">Dlaždice oznámení</string>
+    <string name="quick_tile_subtitle">Jedno klepnutí zavolá, bez odemykání</string>
+    <string name="quick_shortcut_title">Zástupce na ploše</string>
+    <string name="quick_shortcut_subtitle">Dlouhým stiskem ikony vyberete předvolbu</string>
+    <string name="quick_action_add">Přidat</string>
+    <string name="quick_state_added">Přidáno</string>
+    <string name="quick_state_ready">Připraveno</string>
+    <string name="quick_state_need_preset">Nejprve nastavte předvolbu</string>
+    <string name="quick_tile_toast_manual">Stáhněte oznamovací panel, klepněte na upravit a přetáhněte dlaždici QCall</string>
+    <string name="quick_shortcut_toast">Dlouhým stiskem ikony QCall na ploše vyberete předvolbu</string>
 </resources>

@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">कॉल कब आनी चाहिए</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">आवश्यकता नहीं - इन-ऐप फ़ुल-स्क्रीन कॉल स्क्रीन उपयोग में है</string>
     <string name="action_open_download_page">डाउनलोड पेज खोलें</string>
     <string name="update_ready_to_install">डाउनलोड और सत्यापित। पूरा करने के लिए इंस्टॉल दबाएँ।</string>
+    <string name="timing_mode_now">अभी</string>
+    <string name="timing_mode_wait">थोड़ी देर में</string>
+    <string name="timing_mode_exact">तय समय</string>
+    <string name="timing_now_title">तुरंत</string>
+    <string name="timing_now_hint">नीचे का बटन दबाएँ, तुरंत घंटी बजेगी</string>
+    <string name="timing_swipe_hint">ज़्यादा समय के लिए बगल में स्वाइप करें</string>
+    <string name="quick_card_title">ऐप खोले बिना ट्रिगर करें</string>
+    <string name="quick_card_hint">दोनों काम करते हैं</string>
+    <string name="quick_tile_title">नोटिफ़िकेशन टाइल</string>
+    <string name="quick_tile_subtitle">एक टैप से कॉल बजेगी, अनलॉक की ज़रूरत नहीं</string>
+    <string name="quick_shortcut_title">होम स्क्रीन शॉर्टकट</string>
+    <string name="quick_shortcut_subtitle">प्रीसेट चुनने के लिए आइकन दबाकर रखें</string>
+    <string name="quick_action_add">जोड़ें</string>
+    <string name="quick_state_added">जोड़ा गया</string>
+    <string name="quick_state_ready">तैयार</string>
+    <string name="quick_state_need_preset">पहले एक प्रीसेट सेट करें</string>
+    <string name="quick_tile_toast_manual">नोटिफ़िकेशन शेड नीचे खींचें, संपादित करें दबाएँ और QCall टाइल खींचकर डालें</string>
+    <string name="quick_shortcut_toast">प्रीसेट चुनने के लिए होम स्क्रीन पर QCall आइकन दबाकर रखें</string>
 </resources>

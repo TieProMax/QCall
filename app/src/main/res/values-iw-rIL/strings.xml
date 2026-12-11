@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">מתי השיחה תגיע</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">אין צורך - מסך השיחה בתוך האפליקציה במסך מלא נמצא בשימוש</string>
     <string name="action_open_download_page">פתח דף הורדה</string>
     <string name="update_ready_to_install">הורד ואומת. הקש התקן כדי לסיים.</string>
+    <string name="timing_mode_now">עכשיו</string>
+    <string name="timing_mode_wait">בעוד רגע</string>
+    <string name="timing_mode_exact">שעה מדויקת</string>
+    <string name="timing_now_title">מיד</string>
+    <string name="timing_now_hint">הקש על הכפתור למטה והשיחה תצלצל מיד</string>
+    <string name="timing_swipe_hint">החלק הצידה לזמן ארוך יותר</string>
+    <string name="quick_card_title">הפעלה בלי לפתוח את האפליקציה</string>
+    <string name="quick_card_hint">שניהם עובדים</string>
+    <string name="quick_tile_title">אריח התראות</string>
+    <string name="quick_tile_subtitle">הקשה אחת מחייגת, בלי לפתוח נעילה</string>
+    <string name="quick_shortcut_title">קיצור דרך במסך הבית</string>
+    <string name="quick_shortcut_subtitle">לחיצה ארוכה על הסמל לבחירת הגדרה מראש</string>
+    <string name="quick_action_add">הוסף</string>
+    <string name="quick_state_added">נוסף</string>
+    <string name="quick_state_ready">מוכן</string>
+    <string name="quick_state_need_preset">קודם להגדיר הגדרה מראש</string>
+    <string name="quick_tile_toast_manual">הורד את מסך ההתראות, הקש עריכה וגרור את אריח QCall פנימה</string>
+    <string name="quick_shortcut_toast">לחיצה ארוכה על סמל QCall במסך הבית לבחירת הגדרה מראש</string>
 </resources>

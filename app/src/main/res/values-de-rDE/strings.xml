@@ -173,7 +173,7 @@
     <string name="action_select_contact">Kontakt auswählen</string>
     <string name="selected_short">Ausgewählt</string>
     <string name="hint_shown_on_incoming_call">Wird auf dem eingehenden Anrufbildschirm angezeigt.</string>
-    <string name="timing_title">Zeitplanung</string>
+    <string name="timing_title">Wann soll der Anruf kommen</string>
     <string name="label_saved_presets">Gespeicherte Voreinstellungen</string>
     <string name="cd_remove_preset">Voreinstellung entfernen</string>
     <string name="audio_preview_title">Audio beim Annehmen</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Nicht erforderlich – der In-App-Anrufbildschirm im Vollbildmodus wird verwendet</string>
     <string name="action_open_download_page">Downloadseite öffnen</string>
     <string name="update_ready_to_install">Heruntergeladen und geprüft. Tippe auf Installieren.</string>
+    <string name="timing_mode_now">Jetzt</string>
+    <string name="timing_mode_wait">Gleich</string>
+    <string name="timing_mode_exact">Feste Zeit</string>
+    <string name="timing_now_title">Sofort</string>
+    <string name="timing_now_hint">Tippe unten auf die Taste, dann klingelt es sofort</string>
+    <string name="timing_swipe_hint">Seitlich wischen für längere Zeit</string>
+    <string name="quick_card_title">Ohne App-Start auslösen</string>
+    <string name="quick_card_hint">Beides möglich</string>
+    <string name="quick_tile_title">Benachrichtigungskachel</string>
+    <string name="quick_tile_subtitle">Ein Tippen läutet den Anruf, ohne Entsperren</string>
+    <string name="quick_shortcut_title">Startbildschirm-Verknüpfung</string>
+    <string name="quick_shortcut_subtitle">Symbol lange drücken und Voreinstellung wählen</string>
+    <string name="quick_action_add">Hinzufügen</string>
+    <string name="quick_state_added">Hinzugefügt</string>
+    <string name="quick_state_ready">Bereit</string>
+    <string name="quick_state_need_preset">Zuerst eine Voreinstellung anlegen</string>
+    <string name="quick_tile_toast_manual">Benachrichtigungsleiste herunterziehen, Bearbeiten antippen und die QCall-Kachel hineinziehen</string>
+    <string name="quick_shortcut_toast">QCall-Symbol auf dem Startbildschirm lange drücken, um eine Voreinstellung zu wählen</string>
 </resources>

@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Kada treba da dođe poziv</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Није потребно - користи се екран позива у апликацији преко целог екрана</string>
     <string name="action_open_download_page">Отвори страницу за преузимање</string>
     <string name="update_ready_to_install">Преузето и проверено. Додирните Инсталирај да довршите.</string>
+    <string name="timing_mode_now">Sada</string>
+    <string name="timing_mode_wait">Za malo</string>
+    <string name="timing_mode_exact">Tačno vreme</string>
+    <string name="timing_now_title">Odmah</string>
+    <string name="timing_now_hint">Dodirnite dugme ispod i zvoni odmah</string>
+    <string name="timing_swipe_hint">Prevucite u stranu za duže vreme</string>
+    <string name="quick_card_title">Pokreni bez otvaranja aplikacije</string>
+    <string name="quick_card_hint">Oba rade</string>
+    <string name="quick_tile_title">Pločica obaveštenja</string>
+    <string name="quick_tile_subtitle">Jedan dodir upućuje poziv, bez otključavanja</string>
+    <string name="quick_shortcut_title">Prečica na početnom ekranu</string>
+    <string name="quick_shortcut_subtitle">Držite ikonu da izaberete šablon</string>
+    <string name="quick_action_add">Dodaj</string>
+    <string name="quick_state_added">Dodato</string>
+    <string name="quick_state_ready">Spremno</string>
+    <string name="quick_state_need_preset">Prvo podesite šablon</string>
+    <string name="quick_tile_toast_manual">Spustite panel obaveštenja, dodirnite izmenu i prevucite QCall pločicu</string>
+    <string name="quick_shortcut_toast">Držite QCall ikonu na početnom ekranu da izaberete šablon</string>
 </resources>

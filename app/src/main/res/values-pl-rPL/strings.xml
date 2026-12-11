@@ -171,7 +171,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Kiedy ma przyjść połączenie</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Niepotrzebne — używany jest pełnoekranowy ekran połączeń w aplikacji</string>
     <string name="action_open_download_page">Otwórz stronę pobierania</string>
     <string name="update_ready_to_install">Pobrano i zweryfikowano. Dotknij Zainstaluj, aby dokończyć.</string>
+    <string name="timing_mode_now">Teraz</string>
+    <string name="timing_mode_wait">Za chwilę</string>
+    <string name="timing_mode_exact">Konkretna godzina</string>
+    <string name="timing_now_title">Od razu</string>
+    <string name="timing_now_hint">Dotknij przycisku poniżej, zadzwoni od razu</string>
+    <string name="timing_swipe_hint">Przesuń w bok, aby wybrać dłuższy czas</string>
+    <string name="quick_card_title">Uruchom bez otwierania aplikacji</string>
+    <string name="quick_card_hint">Obie opcje działają</string>
+    <string name="quick_tile_title">Kafelek powiadomień</string>
+    <string name="quick_tile_subtitle">Jedno dotknięcie dzwoni, bez odblokowywania</string>
+    <string name="quick_shortcut_title">Skrót na ekranie głównym</string>
+    <string name="quick_shortcut_subtitle">Przytrzymaj ikonę, aby wybrać ustawienie wstępne</string>
+    <string name="quick_action_add">Dodaj</string>
+    <string name="quick_state_added">Dodano</string>
+    <string name="quick_state_ready">Gotowe</string>
+    <string name="quick_state_need_preset">Najpierw ustaw ustawienie wstępne</string>
+    <string name="quick_tile_toast_manual">Otwórz panel powiadomień, dotknij edycji i przeciągnij kafelek QCall</string>
+    <string name="quick_shortcut_toast">Przytrzymaj ikonę QCall na ekranie głównym, aby wybrać ustawienie wstępne</string>
 </resources>

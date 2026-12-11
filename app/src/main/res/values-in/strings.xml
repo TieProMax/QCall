@@ -177,7 +177,7 @@
     <string name="action_select_contact">Pilih kontak</string>
     <string name="selected_short">Terpilih</string>
     <string name="hint_shown_on_incoming_call">Ditampilkan di layar panggilan masuk.</string>
-    <string name="timing_title">Waktu</string>
+    <string name="timing_title">Kapan panggilan harus masuk</string>
     <string name="label_saved_presets">Preset tersimpan</string>
     <string name="cd_remove_preset">Hapus preset</string>
     <string name="audio_preview_title">Audio jawab</string>
@@ -456,4 +456,22 @@
     <string name="settings_provider_not_needed_in_app">Tidak diperlukan - layar panggilan layar penuh dalam aplikasi sedang digunakan</string>
     <string name="action_open_download_page">Buka halaman unduhan</string>
     <string name="update_ready_to_install">Terunduh dan terverifikasi. Ketuk Instal untuk menyelesaikan.</string>
+    <string name="timing_mode_now">Sekarang</string>
+    <string name="timing_mode_wait">Sebentar lagi</string>
+    <string name="timing_mode_exact">Waktu tertentu</string>
+    <string name="timing_now_title">Langsung</string>
+    <string name="timing_now_hint">Ketuk tombol di bawah, langsung berdering</string>
+    <string name="timing_swipe_hint">Geser ke samping untuk waktu lebih lama</string>
+    <string name="quick_card_title">Picu tanpa membuka aplikasi</string>
+    <string name="quick_card_hint">Keduanya bisa</string>
+    <string name="quick_tile_title">Ubin notifikasi</string>
+    <string name="quick_tile_subtitle">Satu ketuk memanggil, tanpa buka kunci</string>
+    <string name="quick_shortcut_title">Pintasan layar utama</string>
+    <string name="quick_shortcut_subtitle">Tekan lama ikon untuk memilih preset</string>
+    <string name="quick_action_add">Tambahkan</string>
+    <string name="quick_state_added">Ditambahkan</string>
+    <string name="quick_state_ready">Siap</string>
+    <string name="quick_state_need_preset">Atur preset dulu</string>
+    <string name="quick_tile_toast_manual">Tarik panel notifikasi, ketuk edit, lalu tarik ubin QCall masuk</string>
+    <string name="quick_shortcut_toast">Tekan lama ikon QCall di layar utama untuk memilih preset</string>
 </resources>

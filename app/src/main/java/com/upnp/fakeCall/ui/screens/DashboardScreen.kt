@@ -99,6 +99,7 @@ import com.upnp.fakeCall.ui.components.CallerInputCard
 import com.upnp.fakeCall.ui.components.ExpressiveCardShape
 import com.upnp.fakeCall.ui.components.ExpressiveButton
 import com.upnp.fakeCall.ui.components.expressiveSpring
+import com.upnp.fakeCall.ui.components.QuickTriggerCard
 import com.upnp.fakeCall.ui.components.TimingSelectionCard
 import com.upnp.fakeCall.ui.components.bounceClick
 import kotlinx.coroutines.CancellationException
@@ -364,20 +365,22 @@ fun DashboardScreen(
                             ScheduleKind.PRESET -> stringResource(R.string.schedule_kind_manual_override)
                         }
                         TimingSelectionCard(
-                            scheduleTitle = scheduleDisplay(context, state, is24Hour),
-                            scheduleSubtitle = scheduleSubtitle(state),
+                            scheduleKind = state.scheduleKind,
                             selectedDelaySeconds = if (state.scheduleKind == ScheduleKind.PRESET) {
                                 state.selectedDelaySeconds
                             } else {
                                 -1
                             },
-                            presetOptions = listOf(0, 10, 30, 60, 120, 300),
-                            onPresetSelected = {
+                            // 右上角那句状态：立刻 / 1 分钟后 / 14:45
+                            currentHint = scheduleDisplay(context, state, is24Hour),
+                            // 「等一会」那一排：装不下就往左拖，不用再折成两排
+                            delayOptions = listOf(10, 30, 60, 120, 300, 600, 900, 1800),
+                            onDelaySelected = {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 viewModel.onDelaySelected(it)
                             },
-                            manualTimeLabel = manualLabel,
-                            manualTimeHelper = manualHelper,
+                            customTimeLabel = manualLabel,
+                            customTimeHelper = manualHelper,
                             onOpenCustom = {
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                 sheetMode = if (state.scheduleKind == ScheduleKind.CUSTOM_EXACT) {
@@ -397,6 +400,14 @@ fun DashboardScreen(
                                 viewModel.removeCustomPreset(it)
                             },
                             formatPreset = { formatCustomPreset(context, it, is24Hour) }
+                        )
+                    }
+
+                    item {
+                        // 有预设才能用磁贴和桌面快捷方式，所以没有预设时这两行会引导去设置
+                        QuickTriggerCard(
+                            hasQuickPreset = state.quickTriggerPresets.isNotEmpty(),
+                            onOpenPresetSettings = onOpenSettings
                         )
                     }
 
@@ -1107,15 +1118,6 @@ private fun scheduleDisplay(context: android.content.Context, state: FakeCallUiS
             state.customCountdownMinutes * 60 + state.customCountdownSeconds
         )
         ScheduleKind.PRESET -> FakeCallViewModel.formatDelay(context, state.selectedDelaySeconds)
-    }
-}
-
-@Composable
-private fun scheduleSubtitle(state: FakeCallUiState): String {
-    return when (state.scheduleKind) {
-        ScheduleKind.CUSTOM_EXACT -> stringResource(R.string.schedule_kind_exact_time)
-        ScheduleKind.CUSTOM_COUNTDOWN -> stringResource(R.string.schedule_kind_countdown_timer)
-        ScheduleKind.PRESET -> stringResource(R.string.schedule_kind_quick_preset)
     }
 }
 

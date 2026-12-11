@@ -52,6 +52,7 @@ import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Star
@@ -102,6 +103,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.upnp.fakeCall.CallContact
@@ -109,6 +113,7 @@ import com.upnp.fakeCall.CallerInputMode
 import com.upnp.fakeCall.CustomPreset
 import com.upnp.fakeCall.FakeCallViewModel
 import com.upnp.fakeCall.R
+import com.upnp.fakeCall.ScheduleKind
 
 fun <T> expressiveSpring() = spring<T>(
     dampingRatio = Spring.DampingRatioMediumBouncy,
@@ -342,15 +347,18 @@ fun SegmentSwitch(
                 .width(itemWidth)
                 .height(52.dp)
                 .padding(4.dp)
+                // 选中滑块原来是白色：底槽本来就接近白，白药丸只靠一圈淡影区分，
+                // 浅色模式下一眼看不出哪个是选中的。改成实色主色 + 同色柔光，
+                // 与未选中的灰字拉开最大差距。
                 .shadow(
-                    elevation = 6.dp,
+                    elevation = 10.dp,
                     shape = innerShape,
                     clip = false,
-                    ambientColor = Color.Black.copy(alpha = 0.18f),
-                    spotColor = Color.Black.copy(alpha = 0.18f)
+                    ambientColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.42f),
+                    spotColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.42f)
                 )
                 .clip(innerShape)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .background(MaterialTheme.colorScheme.primary)
         )
 
         Row(modifier = Modifier.fillMaxWidth()) {
@@ -366,8 +374,9 @@ fun SegmentSwitch(
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelLarge,
+                        fontWeight = if (index == selectedIndex) FontWeight.SemiBold else FontWeight.Normal,
                         color = if (index == selectedIndex) {
-                            MaterialTheme.colorScheme.onSurface
+                            MaterialTheme.colorScheme.onPrimary
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         },
@@ -551,16 +560,34 @@ fun SectionCard(
     title: String,
     modifier: Modifier = Modifier,
     shape: Shape = ExpressiveCardShape,
+    /** 右上角的当前状态（「立刻」「两种都行」这类），不传就不显示 */
+    hint: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     GlassCard(modifier = modifier.fillMaxWidth(), shape = shape) {
-        Text(
-            // 卡片标题不再用 displaySmall(30sp)：比页面大标题还大，
-            // 一屏里出现两个"标题大件"会让层级失效
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                // 卡片标题不再用 displaySmall(30sp)：比页面大标题还大，
+                // 一屏里出现两个"标题大件"会让层级失效
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f)
+            )
+            if (!hint.isNullOrBlank()) {
+                Text(
+                    text = hint,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(start = 10.dp)
+                )
+            }
+        }
         content()
     }
 }
@@ -1040,15 +1067,25 @@ private fun sameContact(a: CallContact, b: CallContact): Boolean {
     return if (a.id > 0 && b.id > 0) a.id == b.id else a.phoneNumber == b.phoneNumber
 }
 
+/**
+ * 时间卡：三档切换 —— 现在 / 等一会 / 指定时间。
+ *
+ * 之前是「一行大数字 + 六个胶囊铺成三列网格」：真机上六个胶囊换成两排，
+ * 最容易误读的是「立刻」跟「1 分钟」并排放在一起，用户以为还得选一个才算数。
+ * 现在把语义拆开：
+ *  · 现在   = 立刻，点了就响，不需要选任何时长；
+ *  · 等一会 = 一排可左右拖动的时间，默认落在最近的常用值；
+ *  · 指定时间 = 进自定义面板（倒计时或指定几点）。
+ */
 @Composable
 fun TimingSelectionCard(
-    scheduleTitle: String,
-    scheduleSubtitle: String,
+    scheduleKind: ScheduleKind,
     selectedDelaySeconds: Int,
-    presetOptions: List<Int>,
-    onPresetSelected: (Int) -> Unit,
-    manualTimeLabel: String,
-    manualTimeHelper: String,
+    currentHint: String,
+    delayOptions: List<Int>,
+    onDelaySelected: (Int) -> Unit,
+    customTimeLabel: String,
+    customTimeHelper: String,
     onOpenCustom: () -> Unit,
     customPresets: List<CustomPreset>,
     onCustomPresetSelected: (CustomPreset) -> Unit,
@@ -1057,99 +1094,145 @@ fun TimingSelectionCard(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
+
+    // 当前生效的是哪一档：自定义优先，其次看延时是不是 0
+    val mode = when {
+        scheduleKind != ScheduleKind.PRESET -> 2
+        selectedDelaySeconds <= 0 -> 0
+        else -> 1
+    }
+
     SectionCard(
         title = stringResource(R.string.timing_title),
+        hint = currentHint,
         modifier = modifier
     ) {
-        // 当前生效的时间：左边大数字，右边一句"这是一次性的还是到点重复的"
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Text(
-                text = scheduleTitle,
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false)
-            )
-            Text(
-                text = scheduleSubtitle,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 4.dp)
-            )
-        }
+        SegmentSwitch(
+            options = listOf(
+                stringResource(R.string.timing_mode_now),
+                stringResource(R.string.timing_mode_wait),
+                stringResource(R.string.timing_mode_exact)
+            ),
+            selectedIndex = mode,
+            onSelect = { index ->
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                when (index) {
+                    0 -> onDelaySelected(0)
+                    // 切到「等一会」时给一个非零的默认值，否则选中状态会立刻弹回「现在」，
+                    // 看起来像点了没反应
+                    1 -> if (mode != 1) onDelaySelected(delayOptions.firstOrNull { it > 0 } ?: 60)
+                    else -> onOpenCustom()
+                }
+            }
+        )
 
-        // 预设：三列网格。不再横向滚动 —— 六个选项在 360dp 上正好排两行，
-        // 滚动条会把"还有更多"这件事藏起来，用户经常以为只有前三个能点。
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            presetOptions.chunked(3).forEach { rowOptions ->
+        when (mode) {
+            0 -> Surface(
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                shape = ExpressiveInnerShape
+            ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    AnimatedIcon(
+                        imageVector = Icons.Outlined.Bolt,
+                        contentDescription = null,
+                        shape = CircleShape,
+                        backgroundColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.timing_now_title),
+                            style = MaterialTheme.typography.titleSmall
+                        )
+                        Text(
+                            text = stringResource(R.string.timing_now_hint),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
+            1 -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                // 一排横向滚动：装不下就往左拖，不再折成两排
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    rowOptions.forEach { option ->
+                    delayOptions.forEach { option ->
                         PillChip(
                             label = FakeCallViewModel.formatDelay(context, option),
                             selected = selectedDelaySeconds == option,
-                            onClick = { onPresetSelected(option) },
-                            modifier = Modifier.weight(1f)
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onDelaySelected(option)
+                            }
                         )
                     }
-                    repeat(3 - rowOptions.size) {
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
                 }
+                Text(
+                    text = stringResource(R.string.timing_swipe_hint),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-        }
 
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .bounceClick(onClick = onOpenCustom),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            shape = ExpressiveInnerShape
-        ) {
-            Row(
+            else -> Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    .bounceClick(onClick = onOpenCustom),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                shape = ExpressiveInnerShape
             ) {
-                AnimatedIcon(
-                    imageVector = Icons.Outlined.AccessTime,
-                    contentDescription = null,
-                    shape = CircleShape,
-                    backgroundColor = MaterialTheme.colorScheme.secondaryContainer,
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = manualTimeLabel,
-                        style = MaterialTheme.typography.titleSmall
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    AnimatedIcon(
+                        imageVector = Icons.Outlined.AccessTime,
+                        contentDescription = null,
+                        shape = CircleShape,
+                        backgroundColor = MaterialTheme.colorScheme.secondaryContainer,
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer
                     )
-                    Text(
-                        text = manualTimeHelper,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = customTimeLabel,
+                            style = MaterialTheme.typography.titleSmall
+                        )
+                        Text(
+                            text = customTimeHelper,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    AnimatedIcon(
+                        imageVector = Icons.Outlined.Tune,
+                        contentDescription = null,
+                        size = 36.dp,
+                        shape = ExpressiveSoftShape,
+                        backgroundColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
-                AnimatedIcon(
-                    imageVector = Icons.Outlined.Tune,
-                    contentDescription = null,
-                    size = 36.dp,
-                    shape = ExpressiveSoftShape,
-                    backgroundColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                    tint = MaterialTheme.colorScheme.primary
-                )
             }
         }
 
-        if (customPresets.isNotEmpty()) {
+        // 保存过的预设跟「等一会」是同一类东西，只在那一档出现
+        if (mode == 1 && customPresets.isNotEmpty()) {
             Text(
                 text = stringResource(R.string.label_saved_presets),
                 style = MaterialTheme.typography.labelLarge,

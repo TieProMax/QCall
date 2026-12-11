@@ -172,7 +172,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">When should the call arrive</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Not needed - the in-app full-screen call screen is in use</string>
     <string name="action_open_download_page">Open download page</string>
     <string name="update_ready_to_install">Downloaded and verified. Tap Install to finish.</string>
+    <string name="timing_mode_now">Now</string>
+    <string name="timing_mode_wait">In a bit</string>
+    <string name="timing_mode_exact">Set time</string>
+    <string name="timing_now_title">Right away</string>
+    <string name="timing_now_hint">Tap the button below and it rings immediately</string>
+    <string name="timing_swipe_hint">Swipe sideways for longer delays</string>
+    <string name="quick_card_title">Trigger without opening the app</string>
+    <string name="quick_card_hint">Either works</string>
+    <string name="quick_tile_title">Notification tile</string>
+    <string name="quick_tile_subtitle">One tap rings the call, no unlock needed</string>
+    <string name="quick_shortcut_title">Home screen shortcut</string>
+    <string name="quick_shortcut_subtitle">Long-press the icon to pick a preset</string>
+    <string name="quick_action_add">Add</string>
+    <string name="quick_state_added">Added</string>
+    <string name="quick_state_ready">Ready</string>
+    <string name="quick_state_need_preset">Set a preset first</string>
+    <string name="quick_tile_toast_manual">Pull down the notification shade, tap edit, then drag the QCall tile in</string>
+    <string name="quick_shortcut_toast">Long-press the QCall icon on your home screen to pick a preset</string>
 </resources>

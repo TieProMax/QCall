@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Khi nào cuộc gọi đến</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Không cần thiết - màn hình cuộc gọi toàn màn hình trong ứng dụng đang được sử dụng</string>
     <string name="action_open_download_page">Mở trang tải xuống</string>
     <string name="update_ready_to_install">Đã tải và xác minh. Nhấn Cài đặt để hoàn tất.</string>
+    <string name="timing_mode_now">Bây giờ</string>
+    <string name="timing_mode_wait">Một lát nữa</string>
+    <string name="timing_mode_exact">Giờ cụ thể</string>
+    <string name="timing_now_title">Ngay lập tức</string>
+    <string name="timing_now_hint">Nhấn nút bên dưới là chuông reo ngay</string>
+    <string name="timing_swipe_hint">Vuốt ngang để chọn thời gian dài hơn</string>
+    <string name="quick_card_title">Kích hoạt mà không mở ứng dụng</string>
+    <string name="quick_card_hint">Cả hai đều được</string>
+    <string name="quick_tile_title">Ô thông báo</string>
+    <string name="quick_tile_subtitle">Một chạm là gọi, không cần mở khóa</string>
+    <string name="quick_shortcut_title">Lối tắt màn hình chính</string>
+    <string name="quick_shortcut_subtitle">Giữ biểu tượng để chọn cài đặt sẵn</string>
+    <string name="quick_action_add">Thêm</string>
+    <string name="quick_state_added">Đã thêm</string>
+    <string name="quick_state_ready">Sẵn sàng</string>
+    <string name="quick_state_need_preset">Hãy đặt cài đặt sẵn trước</string>
+    <string name="quick_tile_toast_manual">Kéo thanh thông báo xuống, nhấn chỉnh sửa và kéo ô QCall vào</string>
+    <string name="quick_shortcut_toast">Giữ biểu tượng QCall trên màn hình chính để chọn cài đặt sẵn</string>
 </resources>

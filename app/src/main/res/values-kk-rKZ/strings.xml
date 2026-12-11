@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Кіріс қоңырау экранында көрсетіледі.</string>
-    <string name="timing_title">Уақыт</string>
+    <string name="timing_title">Қоңырау қашан келуі керек</string>
     <string name="label_saved_presets">Сақталған алдын ала орнатулар</string>
     <string name="cd_remove_preset">Алдын ала орнатуды жою</string>
     <string name="audio_preview_title">Аудио алдын ала қарау</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Қажет емес - қолданбадағы толық экран қоңырау экраны қолданылуда</string>
     <string name="action_open_download_page">Жүктеу бетін ашу</string>
     <string name="update_ready_to_install">Жүктелді және тексерілді. Аяқтау үшін «Орнату» түймесін басыңыз.</string>
+    <string name="timing_mode_now">Қазір</string>
+    <string name="timing_mode_wait">Сәл кейін</string>
+    <string name="timing_mode_exact">Нақты уақыт</string>
+    <string name="timing_now_title">Дереу</string>
+    <string name="timing_now_hint">Төмендегі түймені басыңыз, бірден шырылдайды</string>
+    <string name="timing_swipe_hint">Ұзағырақ уақыт үшін бүйірге жылжытыңыз</string>
+    <string name="quick_card_title">Қолданбаны ашпай іске қосу</string>
+    <string name="quick_card_hint">Екеуі де жарайды</string>
+    <string name="quick_tile_title">Хабарлама тақташасы</string>
+    <string name="quick_tile_subtitle">Бір түрту қоңырау шалады, құлыпты ашу қажет емес</string>
+    <string name="quick_shortcut_title">Басты экран жарлығы</string>
+    <string name="quick_shortcut_subtitle">Алдын ала параметрді таңдау үшін белгішені ұзақ басыңыз</string>
+    <string name="quick_action_add">Қосу</string>
+    <string name="quick_state_added">Қосылды</string>
+    <string name="quick_state_ready">Дайын</string>
+    <string name="quick_state_need_preset">Алдымен алдын ала параметр орнатыңыз</string>
+    <string name="quick_tile_toast_manual">Хабарлама панелін төмен тартып, өңдеуді басып, QCall тақташасын сүйреңіз</string>
+    <string name="quick_shortcut_toast">Басты экрандағы QCall белгішесін ұзақ басып, алдын ала параметрді таңдаңыз</string>
 </resources>

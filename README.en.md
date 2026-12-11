@@ -31,11 +31,13 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 - **Quick triggers:** launch saved presets via shortcuts, quick settings tiles or accessibility controls.
 - **Virtual SMS:** create simulated conversations with a selectable received/sent direction and a custom timestamp (that exact time is written to the system database); written messages stay unread; edit or delete single messages, or delete a whole conversation.
 - **Contact picker:** pick a number from the system contacts; only the name and number are read, nothing is modified.
-- **35 languages:** the interface follows the system language; all 434 strings are translated.
+- **35 languages:** the interface follows the system language; all 452 strings are translated.
 - **Automation:** supports Tasker, MacroDroid and ADB broadcast integration.
 - **Consistent visual language** (v2.24): the brand colour is fixed to mint and no longer sampled from the wallpaper (Android 12+ used to recolour the whole app per wallpaper, so the same build looked different on every phone). A very light four-corner glow sits behind the content so white cards lift off the surface; corner radii follow one concentric scale of 28 / 22 / 18 / 14; the primary action and the bottom navigation carry a same-colour shadow. Light and dark mode are still followed.
 - **In-app updates** (v2.25): when a newer release is found the dialog downloads the APK itself, verifies package name and signing certificate, then hands it to the system installer. If the network stalls, one tap opens the Releases page instead, so you never have to hunt for the download in a browser.
 - **New icon** (v2.25): a Q ring, tail and handset engraved into a mint glow. All three adaptive layers are present (background, foreground, monochrome), and the Android 13 themed icon falls back to a clean Q silhouette.
+- **Three timing modes** (v2.26): the timing card is split into Now / In a bit / Set time. Now rings immediately with no duration to pick; In a bit is a single row of times from 10 seconds to 30 minutes that you drag sideways; Set time opens the custom panel.
+- **Trigger without opening the app** (v2.26): a new card on the dashboard surfaces the notification tile and the home-screen shortcut. On Android 13 and newer, "Add" opens the system confirmation dialog directly; when no preset exists the card first guides you to create one, because a tile runs a preset.
 
 ## Screenshots
 
@@ -79,6 +81,11 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
     - Card elevation raised from 2dp to 8dp and radii moved onto the 28 / 22 / 18 / 14 tokens.
     - New launcher icon: a Q ring, tail and handset engraved into a mint glow. Because the engravings sit inside the glow, painting them in the background colour reads as a cut-out without needing `evenOdd` or `clip-path`. All three adaptive layers are provided (dark background with residual glow / glow foreground / monochrome Q), and every legacy density PNG was redrawn, replacing the old iOS-blue icon.
     - In-app updates: `UpdateInstaller` downloads with progress, verifies package name and signing certificate, launches the system installer through FileProvider and routes to the "install unknown apps" permission page when needed. `UpdateDownloadDialog` drives download / install / retry as a state machine and always keeps an "Open download page" fallback; the startup banner opens the same dialog.
+- **Timing interaction and trigger entry points** (v2.26):
+    - The timing card was rebuilt around three modes (Now / In a bit / Set time). Previously "immediately" and "1 minute" sat in the same pill row, which read as "pick one or nothing happens". Now mode "Now" carries a single line of explanation and only "In a bit" shows the time row.
+    - Presets are one horizontally scrolling row instead of wrapping onto two or three lines, extended to 10s / 30s / 1m / 2m / 5m / 10m / 15m / 30m.
+    - The segmented control (manual number / pick contact, Now / In a bit / Set time) moved from a white pill to a solid brand-colour pill with a matching glow: the track is nearly white, so a white pill was only separated by a faint shadow and the selection was hard to see in light mode.
+    - New `QuickTriggerCard` exposes the notification tile and the home-screen shortcut. The tile uses Android 13+ `requestAddTileService` for one-tap adding and only records success from the callback, so the status is never a fake "Added"; Android 12 and below has no public API, so it explains the manual path instead.
 
 **Note on the in-app mode:** Android 14 and later block full-screen notifications for ordinary apps by default. After switching modes, Settings shows an "Allow full-screen notifications" entry; without it the call arrives as a heads-up banner instead of covering the lock screen. This mode also leaves no entry in the system call log.
 

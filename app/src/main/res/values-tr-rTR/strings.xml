@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Arama ne zaman gelsin</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Gerekli değil; uygulama içi tam ekran arama ekranı kullanımda</string>
     <string name="action_open_download_page">İndirme sayfasını aç</string>
     <string name="update_ready_to_install">İndirildi ve doğrulandı. Bitirmek için Yükle dokunun.</string>
+    <string name="timing_mode_now">Şimdi</string>
+    <string name="timing_mode_wait">Birazdan</string>
+    <string name="timing_mode_exact">Belirli saat</string>
+    <string name="timing_now_title">Hemen</string>
+    <string name="timing_now_hint">Aşağıdaki düğmeye basın, hemen çalsın</string>
+    <string name="timing_swipe_hint">Daha uzun süre için yana kaydırın</string>
+    <string name="quick_card_title">Uygulamayı açmadan başlat</string>
+    <string name="quick_card_hint">İkisi de olur</string>
+    <string name="quick_tile_title">Bildirim döşemesi</string>
+    <string name="quick_tile_subtitle">Tek dokunuşla arar, kilit açmak gerekmez</string>
+    <string name="quick_shortcut_title">Ana ekran kısayolu</string>
+    <string name="quick_shortcut_subtitle">Ön ayar seçmek için simgeye uzun basın</string>
+    <string name="quick_action_add">Ekle</string>
+    <string name="quick_state_added">Eklendi</string>
+    <string name="quick_state_ready">Hazır</string>
+    <string name="quick_state_need_preset">Önce bir ön ayar tanımlayın</string>
+    <string name="quick_tile_toast_manual">Bildirim panelini indirin, düzenle seçeneğine dokunun ve QCall döşemesini içine sürükleyin</string>
+    <string name="quick_shortcut_toast">Ön ayar seçmek için ana ekranda QCall simgesine uzun basın</string>
 </resources>

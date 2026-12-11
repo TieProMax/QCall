@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Mikor érkezzen a hívás</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Nem szükséges – az alkalmazáson belüli teljes képernyős hívásképernyő használatban van</string>
     <string name="action_open_download_page">Letöltési oldal megnyitása</string>
     <string name="update_ready_to_install">Letöltve és ellenőrizve. Befejezéshez koppintson a Telepítés gombra.</string>
+    <string name="timing_mode_now">Most</string>
+    <string name="timing_mode_wait">Kis idő múlva</string>
+    <string name="timing_mode_exact">Pontos idő</string>
+    <string name="timing_now_title">Azonnal</string>
+    <string name="timing_now_hint">Nyomd meg a lenti gombot, és azonnal csörög</string>
+    <string name="timing_swipe_hint">Hosszabb időhöz húzd oldalra</string>
+    <string name="quick_card_title">Indítás az alkalmazás megnyitása nélkül</string>
+    <string name="quick_card_hint">Mindkettő működik</string>
+    <string name="quick_tile_title">Értesítési csempe</string>
+    <string name="quick_tile_subtitle">Egy koppintás hív, feloldás nélkül</string>
+    <string name="quick_shortcut_title">Kezdőképernyő-gyorsparancs</string>
+    <string name="quick_shortcut_subtitle">Tartsd nyomva az ikont az előbeállítás kiválasztásához</string>
+    <string name="quick_action_add">Hozzáadás</string>
+    <string name="quick_state_added">Hozzáadva</string>
+    <string name="quick_state_ready">Kész</string>
+    <string name="quick_state_need_preset">Előbb állíts be egy előbeállítást</string>
+    <string name="quick_tile_toast_manual">Húzd le az értesítési panelt, koppints a szerkesztésre, és húzd be a QCall csempét</string>
+    <string name="quick_shortcut_toast">Tartsd nyomva a QCall ikont a kezdőképernyőn az előbeállítás kiválasztásához</string>
 </resources>

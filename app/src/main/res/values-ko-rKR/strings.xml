@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">언제 전화가 올까요</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">필요하지 않음 - 인앱 전체 화면 통화 화면이 사용 중입니다.</string>
     <string name="action_open_download_page">다운로드 페이지 열기</string>
     <string name="update_ready_to_install">다운로드 및 검증 완료. 설치를 눌러 마무리하세요.</string>
+    <string name="timing_mode_now">지금</string>
+    <string name="timing_mode_wait">잠시 후</string>
+    <string name="timing_mode_exact">시간 지정</string>
+    <string name="timing_now_title">바로 걸기</string>
+    <string name="timing_now_hint">아래 버튼을 누르면 바로 울립니다</string>
+    <string name="timing_swipe_hint">옆으로 밀어 더 긴 시간을 고르세요</string>
+    <string name="quick_card_title">앱을 열지 않고 실행</string>
+    <string name="quick_card_hint">둘 다 사용 가능</string>
+    <string name="quick_tile_title">알림 패널 타일</string>
+    <string name="quick_tile_subtitle">한 번 누르면 걸려요, 잠금 해제 필요 없음</string>
+    <string name="quick_shortcut_title">홈 화면 바로가기</string>
+    <string name="quick_shortcut_subtitle">아이콘을 길게 눌러 프리셋 선택</string>
+    <string name="quick_action_add">추가</string>
+    <string name="quick_state_added">추가됨</string>
+    <string name="quick_state_ready">사용 가능</string>
+    <string name="quick_state_need_preset">먼저 프리셋을 설정하세요</string>
+    <string name="quick_tile_toast_manual">알림 패널을 내리고 편집을 눌러 QCall 타일을 끌어다 놓으세요</string>
+    <string name="quick_shortcut_toast">홈 화면에서 QCall 아이콘을 길게 누르면 프리셋을 고를 수 있습니다</string>
 </resources>

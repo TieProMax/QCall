@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Коли має надійти виклик</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Не потрібно – використовується повноекранний екран виклику в програмі</string>
     <string name="action_open_download_page">Відкрити сторінку завантаження</string>
     <string name="update_ready_to_install">Завантажено й перевірено. Натисніть «Встановити».</string>
+    <string name="timing_mode_now">Зараз</string>
+    <string name="timing_mode_wait">За мить</string>
+    <string name="timing_mode_exact">Вказаний час</string>
+    <string name="timing_now_title">Одразу</string>
+    <string name="timing_now_hint">Натисніть кнопку нижче — дзвінок пролунає одразу</string>
+    <string name="timing_swipe_hint">Проведіть убік, щоб вибрати довше</string>
+    <string name="quick_card_title">Запуск без відкриття застосунку</string>
+    <string name="quick_card_hint">Підходить і те, і інше</string>
+    <string name="quick_tile_title">Плитка в шторці</string>
+    <string name="quick_tile_subtitle">Одне торкання — і дзвінок, розблоковувати не потрібно</string>
+    <string name="quick_shortcut_title">Ярлик на головному екрані</string>
+    <string name="quick_shortcut_subtitle">Утримуйте значок, щоб вибрати шаблон</string>
+    <string name="quick_action_add">Додати</string>
+    <string name="quick_state_added">Додано</string>
+    <string name="quick_state_ready">Готово</string>
+    <string name="quick_state_need_preset">Спершу задайте шаблон</string>
+    <string name="quick_tile_toast_manual">Відкрийте шторку сповіщень, натисніть «Редагувати» й перетягніть плитку QCall</string>
+    <string name="quick_shortcut_toast">Утримуйте значок QCall на головному екрані, щоб вибрати шаблон</string>
 </resources>

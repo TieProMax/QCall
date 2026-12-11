@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Quando deve arrivare la chiamata</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Non necessario: è in uso la schermata di chiamata a schermo intero in-app</string>
     <string name="action_open_download_page">Apri pagina di download</string>
     <string name="update_ready_to_install">Scaricato e verificato. Tocca Installa per completare.</string>
+    <string name="timing_mode_now">Adesso</string>
+    <string name="timing_mode_wait">Tra poco</string>
+    <string name="timing_mode_exact">Ora precisa</string>
+    <string name="timing_now_title">Subito</string>
+    <string name="timing_now_hint">Tocca il pulsante sotto e squilla subito</string>
+    <string name="timing_swipe_hint">Scorri di lato per più tempo</string>
+    <string name="quick_card_title">Attiva senza aprire l\'app</string>
+    <string name="quick_card_hint">Vanno bene entrambe</string>
+    <string name="quick_tile_title">Riquadro notifiche</string>
+    <string name="quick_tile_subtitle">Un tocco chiama, senza sbloccare</string>
+    <string name="quick_shortcut_title">Scorciatoia schermata home</string>
+    <string name="quick_shortcut_subtitle">Tieni premuta l\'icona per scegliere un preset</string>
+    <string name="quick_action_add">Aggiungi</string>
+    <string name="quick_state_added">Aggiunto</string>
+    <string name="quick_state_ready">Pronto</string>
+    <string name="quick_state_need_preset">Imposta prima un preset</string>
+    <string name="quick_tile_toast_manual">Abbassa il pannello notifiche, tocca modifica e trascina il riquadro QCall</string>
+    <string name="quick_shortcut_toast">Tieni premuta l\'icona QCall nella home per scegliere un preset</string>
 </resources>

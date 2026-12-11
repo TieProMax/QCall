@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Når skal samtalen komme</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Ikke nødvendig – samtaleskjermen i fullskjerm i appen er i bruk</string>
     <string name="action_open_download_page">Åpne nedlastingssiden</string>
     <string name="update_ready_to_install">Lastet ned og verifisert. Trykk Installer for å fullføre.</string>
+    <string name="timing_mode_now">Nå</string>
+    <string name="timing_mode_wait">Om litt</string>
+    <string name="timing_mode_exact">Bestemt tid</string>
+    <string name="timing_now_title">Med en gang</string>
+    <string name="timing_now_hint">Trykk på knappen nedenfor, så ringer det med en gang</string>
+    <string name="timing_swipe_hint">Sveip sidelengs for lengre tid</string>
+    <string name="quick_card_title">Utløs uten å åpne appen</string>
+    <string name="quick_card_hint">Begge fungerer</string>
+    <string name="quick_tile_title">Varselflate</string>
+    <string name="quick_tile_subtitle">Ett trykk ringer, uten å låse opp</string>
+    <string name="quick_shortcut_title">Snarvei på startskjermen</string>
+    <string name="quick_shortcut_subtitle">Hold ikonet inne for å velge en forhåndsinnstilling</string>
+    <string name="quick_action_add">Legg til</string>
+    <string name="quick_state_added">Lagt til</string>
+    <string name="quick_state_ready">Klar</string>
+    <string name="quick_state_need_preset">Angi en forhåndsinnstilling først</string>
+    <string name="quick_tile_toast_manual">Dra ned varselpanelet, trykk rediger og dra QCall-flaten inn</string>
+    <string name="quick_shortcut_toast">Hold QCall-ikonet inne på startskjermen for å velge en forhåndsinnstilling</string>
 </resources>

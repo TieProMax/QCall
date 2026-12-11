@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Quan ha d\'arribar la trucada</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">No cal: la pantalla de trucades a pantalla completa de l\'aplicació està en ús</string>
     <string name="action_open_download_page">Obre la pàgina de descàrrega</string>
     <string name="update_ready_to_install">Baixat i verificat. Toca Instal·la per acabar.</string>
+    <string name="timing_mode_now">Ara</string>
+    <string name="timing_mode_wait">D\'aquí una estona</string>
+    <string name="timing_mode_exact">Hora concreta</string>
+    <string name="timing_now_title">De seguida</string>
+    <string name="timing_now_hint">Toca el botó de sota i sona de seguida</string>
+    <string name="timing_swipe_hint">Llisca de costat per triar més temps</string>
+    <string name="quick_card_title">Activa-ho sense obrir l\'aplicació</string>
+    <string name="quick_card_hint">Totes dues opcions funcionen</string>
+    <string name="quick_tile_title">Rajol de notificacions</string>
+    <string name="quick_tile_subtitle">Un toc fa sonar la trucada, sense desbloquejar</string>
+    <string name="quick_shortcut_title">Drecera d\'inici</string>
+    <string name="quick_shortcut_subtitle">Mantén premuda la icona per triar una predefinició</string>
+    <string name="quick_action_add">Afegeix</string>
+    <string name="quick_state_added">Afegit</string>
+    <string name="quick_state_ready">A punt</string>
+    <string name="quick_state_need_preset">Defineix una predefinició primer</string>
+    <string name="quick_tile_toast_manual">Baixa la cortina de notificacions, toca edita i arrossega el rajol QCall</string>
+    <string name="quick_shortcut_toast">Mantén premuda la icona QCall de l\'inici per triar una predefinició</string>
 </resources>

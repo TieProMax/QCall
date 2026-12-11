@@ -169,7 +169,7 @@
     <string name="action_select_contact">Επιλογή επαφής</string>
     <string name="selected_short">Επιλεγμένη</string>
     <string name="hint_shown_on_incoming_call">Εμφανίζεται στην οθόνη εισερχόμενης κλήσης.</string>
-    <string name="timing_title">Χρονομέτρηση</string>
+    <string name="timing_title">Πότε να έρθει η κλήση</string>
     <string name="label_saved_presets">Αποθηκευμένες προρυθμίσεις</string>
     <string name="cd_remove_preset">Αφαίρεση προρύθμισης</string>
     <string name="audio_preview_title">Προεπισκόπηση ήχου</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Δεν χρειάζεται - χρησιμοποιείται η οθόνη κλήσεων πλήρους οθόνης εντός της εφαρμογής</string>
     <string name="action_open_download_page">Άνοιγμα σελίδας λήψης</string>
     <string name="update_ready_to_install">Λήφθηκε και επαληθεύτηκε. Πατήστε Εγκατάσταση.</string>
+    <string name="timing_mode_now">Τώρα</string>
+    <string name="timing_mode_wait">Σε λίγο</string>
+    <string name="timing_mode_exact">Ορισμένη ώρα</string>
+    <string name="timing_now_title">Αμέσως</string>
+    <string name="timing_now_hint">Πατήστε το κουμπί παρακάτω και χτυπά αμέσως</string>
+    <string name="timing_swipe_hint">Σύρετε στο πλάι για μεγαλύτερη καθυστέρηση</string>
+    <string name="quick_card_title">Ενεργοποίηση χωρίς άνοιγμα της εφαρμογής</string>
+    <string name="quick_card_hint">Και τα δύο δουλεύουν</string>
+    <string name="quick_tile_title">Πλακίδιο ειδοποιήσεων</string>
+    <string name="quick_tile_subtitle">Ένα άγγιγμα καλεί, χωρίς ξεκλείδωμα</string>
+    <string name="quick_shortcut_title">Συντόμευση αρχικής οθόνης</string>
+    <string name="quick_shortcut_subtitle">Κρατήστε το εικονίδιο για να επιλέξετε προρύθμιση</string>
+    <string name="quick_action_add">Προσθήκη</string>
+    <string name="quick_state_added">Προστέθηκε</string>
+    <string name="quick_state_ready">Έτοιμο</string>
+    <string name="quick_state_need_preset">Ορίστε πρώτα μια προρύθμιση</string>
+    <string name="quick_tile_toast_manual">Κατεβάστε την περιοχή ειδοποιήσεων, πατήστε επεξεργασία και σύρετε το πλακίδιο QCall</string>
+    <string name="quick_shortcut_toast">Κρατήστε πατημένο το εικονίδιο QCall στην αρχική οθόνη για να επιλέξετε προρύθμιση</string>
 </resources>

@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Wanneer moet het gesprek komen</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Niet nodig: het oproepscherm op volledig scherm van de app is in gebruik</string>
     <string name="action_open_download_page">Downloadpagina openen</string>
     <string name="update_ready_to_install">Gedownload en gecontroleerd. Tik op Installeren om te voltooien.</string>
+    <string name="timing_mode_now">Nu</string>
+    <string name="timing_mode_wait">Zo meteen</string>
+    <string name="timing_mode_exact">Vaste tijd</string>
+    <string name="timing_now_title">Meteen</string>
+    <string name="timing_now_hint">Tik op de knop hieronder, dan gaat het meteen over</string>
+    <string name="timing_swipe_hint">Veeg opzij voor een langere tijd</string>
+    <string name="quick_card_title">Starten zonder de app te openen</string>
+    <string name="quick_card_hint">Beide werken</string>
+    <string name="quick_tile_title">Meldingstegel</string>
+    <string name="quick_tile_subtitle">Eén tik laat het overgaan, zonder ontgrendelen</string>
+    <string name="quick_shortcut_title">Snelkoppeling op startscherm</string>
+    <string name="quick_shortcut_subtitle">Houd het pictogram ingedrukt om een voorinstelling te kiezen</string>
+    <string name="quick_action_add">Toevoegen</string>
+    <string name="quick_state_added">Toegevoegd</string>
+    <string name="quick_state_ready">Gereed</string>
+    <string name="quick_state_need_preset">Stel eerst een voorinstelling in</string>
+    <string name="quick_tile_toast_manual">Trek het meldingenpaneel omlaag, tik op bewerken en sleep de QCall-tegel erin</string>
+    <string name="quick_shortcut_toast">Houd het QCall-pictogram op het startscherm ingedrukt om een voorinstelling te kiezen</string>
 </resources>

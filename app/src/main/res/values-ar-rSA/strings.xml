@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">متى تريد وصول المكالمة</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">ليست هناك حاجة - شاشة الاتصال بملء الشاشة داخل التطبيق قيد الاستخدام</string>
     <string name="action_open_download_page">فتح صفحة التنزيل</string>
     <string name="update_ready_to_install">تم التنزيل والتحقق. اضغط تثبيت للإكمال.</string>
+    <string name="timing_mode_now">الآن</string>
+    <string name="timing_mode_wait">بعد قليل</string>
+    <string name="timing_mode_exact">وقت محدد</string>
+    <string name="timing_now_title">على الفور</string>
+    <string name="timing_now_hint">اضغط الزر أدناه وسيرن فورًا</string>
+    <string name="timing_swipe_hint">اسحب جانبيًا لاختيار مدة أطول</string>
+    <string name="quick_card_title">شغّل دون فتح التطبيق</string>
+    <string name="quick_card_hint">كلاهما يعمل</string>
+    <string name="quick_tile_title">بلاطة شريط الإشعارات</string>
+    <string name="quick_tile_subtitle">لمسة واحدة تُجري المكالمة دون فتح القفل</string>
+    <string name="quick_shortcut_title">اختصار الشاشة الرئيسية</string>
+    <string name="quick_shortcut_subtitle">اضغط مطولًا على الأيقونة لاختيار إعداد مسبق</string>
+    <string name="quick_action_add">إضافة</string>
+    <string name="quick_state_added">تمت الإضافة</string>
+    <string name="quick_state_ready">جاهز</string>
+    <string name="quick_state_need_preset">عيّن إعدادًا مسبقًا أولًا</string>
+    <string name="quick_tile_toast_manual">اسحب شريط الإشعارات، اضغط تعديل، ثم اسحب بلاطة QCall</string>
+    <string name="quick_shortcut_toast">اضغط مطولًا على أيقونة QCall في الشاشة الرئيسية لاختيار إعداد مسبق</string>
 </resources>

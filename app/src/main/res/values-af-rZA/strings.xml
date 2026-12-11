@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Wanneer moet die oproep kom</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Nie nodig nie - die inprogram-volskerm-oproepskerm is in gebruik</string>
     <string name="action_open_download_page">Open aflaai-bladsy</string>
     <string name="update_ready_to_install">Afgelaai en geverifieer. Tik Installeer om te voltooi.</string>
+    <string name="timing_mode_now">Nou</string>
+    <string name="timing_mode_wait">Oor \'n rukkie</string>
+    <string name="timing_mode_exact">Stel tyd</string>
+    <string name="timing_now_title">Dadelik</string>
+    <string name="timing_now_hint">Tik die knoppie hieronder en dit lui dadelik</string>
+    <string name="timing_swipe_hint">Swiep sywaarts vir langer vertragings</string>
+    <string name="quick_card_title">Aktiveer sonder om die app oop te maak</string>
+    <string name="quick_card_hint">Beide werk</string>
+    <string name="quick_tile_title">Kennisgewing-teel</string>
+    <string name="quick_tile_subtitle">Een tik laat dit lui, geen ontsluiting nodig</string>
+    <string name="quick_shortcut_title">Tuisblad-kortpad</string>
+    <string name="quick_shortcut_subtitle">Hou die ikoon ingedruk om \'n voorafinstelling te kies</string>
+    <string name="quick_action_add">Voeg by</string>
+    <string name="quick_state_added">Bygevoeg</string>
+    <string name="quick_state_ready">Gereed</string>
+    <string name="quick_state_need_preset">Stel eers \'n voorafinstelling</string>
+    <string name="quick_tile_toast_manual">Trek die kennisgewingpaneel af, tik wysig en sleep die QCall-teel in</string>
+    <string name="quick_shortcut_toast">Hou die QCall-ikoon op jou tuisblad ingedruk om \'n voorafinstelling te kies</string>
 </resources>

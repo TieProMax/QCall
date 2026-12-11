@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">कल कहिले आउनुपर्छ</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">आवश्यक छैन - इन-एप पूर्ण-स्क्रिन कल स्क्रिन प्रयोगमा छ</string>
     <string name="action_open_download_page">डाउनलोड पृष्ठ खोल्नुहोस्</string>
     <string name="update_ready_to_install">डाउनलोड र प्रमाणित भयो। सक्नका लागि इन्स्टल थिच्नुहोस्।</string>
+    <string name="timing_mode_now">अहिले</string>
+    <string name="timing_mode_wait">अलि पछि</string>
+    <string name="timing_mode_exact">तोकिएको समय</string>
+    <string name="timing_now_title">तुरुन्तै</string>
+    <string name="timing_now_hint">तलको बटन थिच्नुहोस्, तुरुन्तै घण्टी बज्छ</string>
+    <string name="timing_swipe_hint">लामो समयका लागि छेउतिर स्वाइप गर्नुहोस्</string>
+    <string name="quick_card_title">एप नखोली सुरु गर्नुहोस्</string>
+    <string name="quick_card_hint">दुवै चल्छ</string>
+    <string name="quick_tile_title">सूचना टाइल</string>
+    <string name="quick_tile_subtitle">एक ट्यापले कल बज्छ, अनलक गर्नु पर्दैन</string>
+    <string name="quick_shortcut_title">गृह स्क्रिन सर्टकट</string>
+    <string name="quick_shortcut_subtitle">प्रिसेट छान्न आइकन लामो समय थिच्नुहोस्</string>
+    <string name="quick_action_add">थप्नुहोस्</string>
+    <string name="quick_state_added">थपियो</string>
+    <string name="quick_state_ready">तयार</string>
+    <string name="quick_state_need_preset">पहिले प्रिसेट सेट गर्नुहोस्</string>
+    <string name="quick_tile_toast_manual">सूचना प्यानल तल तान्नुहोस्, सम्पादन थिच्नुहोस् र QCall टाइल तानेर राख्नुहोस्</string>
+    <string name="quick_shortcut_toast">गृह स्क्रिनमा QCall आइकन लामो समय थिचेर प्रिसेट छान्नुहोस्</string>
 </resources>

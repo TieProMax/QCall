@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Când să vină apelul</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Nu este necesar - ecranul de apel pe ecran complet din aplicație este în uz</string>
     <string name="action_open_download_page">Deschide pagina de descărcare</string>
     <string name="update_ready_to_install">Descărcat și verificat. Atingeți Instalare pentru a finaliza.</string>
+    <string name="timing_mode_now">Acum</string>
+    <string name="timing_mode_wait">În curând</string>
+    <string name="timing_mode_exact">Oră fixă</string>
+    <string name="timing_now_title">Imediat</string>
+    <string name="timing_now_hint">Apasă butonul de mai jos și sună imediat</string>
+    <string name="timing_swipe_hint">Glisează lateral pentru mai mult timp</string>
+    <string name="quick_card_title">Pornește fără a deschide aplicația</string>
+    <string name="quick_card_hint">Ambele funcționează</string>
+    <string name="quick_tile_title">Dală de notificări</string>
+    <string name="quick_tile_subtitle">O atingere sună, fără deblocare</string>
+    <string name="quick_shortcut_title">Scurtătură pe ecranul principal</string>
+    <string name="quick_shortcut_subtitle">Ține apăsată pictograma pentru a alege o presetare</string>
+    <string name="quick_action_add">Adaugă</string>
+    <string name="quick_state_added">Adăugat</string>
+    <string name="quick_state_ready">Pregătit</string>
+    <string name="quick_state_need_preset">Setează mai întâi o presetare</string>
+    <string name="quick_tile_toast_manual">Trage panoul de notificări, apasă editare și trage dala QCall</string>
+    <string name="quick_shortcut_toast">Ține apăsată pictograma QCall de pe ecranul principal pentru a alege o presetare</string>
 </resources>

@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">Milloin puhelun pitäisi tulla</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">Ei tarvita – sovelluksen koko näytön puhelunäyttö on käytössä</string>
     <string name="action_open_download_page">Avaa lataussivu</string>
     <string name="update_ready_to_install">Ladattu ja vahvistettu. Viimeistele napauttamalla Asenna.</string>
+    <string name="timing_mode_now">Nyt</string>
+    <string name="timing_mode_wait">Hetken päästä</string>
+    <string name="timing_mode_exact">Tietty aika</string>
+    <string name="timing_now_title">Heti</string>
+    <string name="timing_now_hint">Napauta alla olevaa painiketta, niin se soi heti</string>
+    <string name="timing_swipe_hint">Pyyhkäise sivulle valitaksesi pidemmän ajan</string>
+    <string name="quick_card_title">Käynnistä avaamatta sovellusta</string>
+    <string name="quick_card_hint">Molemmat toimivat</string>
+    <string name="quick_tile_title">Ilmoituslaatta</string>
+    <string name="quick_tile_subtitle">Yksi napautus soittaa, ei tarvitse avata lukitusta</string>
+    <string name="quick_shortcut_title">Aloitusnäytön pikakuvake</string>
+    <string name="quick_shortcut_subtitle">Valitse esiasetus painamalla kuvaketta pitkään</string>
+    <string name="quick_action_add">Lisää</string>
+    <string name="quick_state_added">Lisätty</string>
+    <string name="quick_state_ready">Valmis</string>
+    <string name="quick_state_need_preset">Aseta ensin esiasetus</string>
+    <string name="quick_tile_toast_manual">Vedä ilmoituspaneeli alas, napauta muokkaa ja vedä QCall-laatta sisään</string>
+    <string name="quick_shortcut_toast">Valitse esiasetus painamalla QCall-kuvaketta pitkään aloitusnäytöllä</string>
 </resources>

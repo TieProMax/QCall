@@ -169,7 +169,7 @@
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
-    <string name="timing_title">Timing</string>
+    <string name="timing_title">いつ電話を鳴らすか</string>
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
@@ -446,4 +446,22 @@
     <string name="settings_provider_not_needed_in_app">必要ありません - アプリ内の全画面通話画面が使用中です</string>
     <string name="action_open_download_page">ダウンロードページを開く</string>
     <string name="update_ready_to_install">ダウンロードと検証が完了しました。「インストール」をタップしてください。</string>
+    <string name="timing_mode_now">今すぐ</string>
+    <string name="timing_mode_wait">少し後</string>
+    <string name="timing_mode_exact">時刻指定</string>
+    <string name="timing_now_title">すぐに鳴らす</string>
+    <string name="timing_now_hint">下のボタンを押すとすぐに鳴ります</string>
+    <string name="timing_swipe_hint">横にスクロールして長い時間を選べます</string>
+    <string name="quick_card_title">アプリを開かずに実行</string>
+    <string name="quick_card_hint">どちらでも使えます</string>
+    <string name="quick_tile_title">通知パネルのタイル</string>
+    <string name="quick_tile_subtitle">1 タップで鳴らせて、ロック解除は不要</string>
+    <string name="quick_shortcut_title">ホーム画面のショートカット</string>
+    <string name="quick_shortcut_subtitle">アイコンを長押ししてプリセットを選択</string>
+    <string name="quick_action_add">追加</string>
+    <string name="quick_state_added">追加済み</string>
+    <string name="quick_state_ready">利用可能</string>
+    <string name="quick_state_need_preset">先にプリセットを設定</string>
+    <string name="quick_tile_toast_manual">通知パネルを開き、編集をタップして QCall タイルをドラッグします</string>
+    <string name="quick_shortcut_toast">ホーム画面で QCall アイコンを長押しするとプリセットを選べます</string>
 </resources>

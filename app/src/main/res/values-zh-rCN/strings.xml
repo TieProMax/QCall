@@ -177,7 +177,7 @@
     <string name="action_select_contact">选择联系人</string>
     <string name="selected_short">已选择</string>
     <string name="hint_shown_on_incoming_call">显示在来电界面上。</string>
-    <string name="timing_title">时间</string>
+    <string name="timing_title">什么时候来这通电话</string>
     <string name="label_saved_presets">已保存的预设</string>
     <string name="cd_remove_preset">移除预设</string>
     <string name="audio_preview_title">音频预览</string>
@@ -458,4 +458,22 @@
     <string name="settings_provider_not_needed_in_app">当前用应用内全屏界面，不需要启用通话账户</string>
     <string name="action_open_download_page">前往官网下载</string>
     <string name="update_ready_to_install">下载完成并通过校验，点「安装」继续。</string>
+    <string name="timing_mode_now">现在</string>
+    <string name="timing_mode_wait">等一会</string>
+    <string name="timing_mode_exact">指定时间</string>
+    <string name="timing_now_title">立刻来电</string>
+    <string name="timing_now_hint">不用等，点下方按钮马上响铃</string>
+    <string name="timing_swipe_hint">左右拖动可以选更长的时间</string>
+    <string name="quick_card_title">不用打开 App 也能触发</string>
+    <string name="quick_card_hint">两种都行</string>
+    <string name="quick_tile_title">下拉通知栏磁贴</string>
+    <string name="quick_tile_subtitle">点一下就来电，不用解锁</string>
+    <string name="quick_shortcut_title">桌面快捷方式</string>
+    <string name="quick_shortcut_subtitle">长按图标直接选快捷预设</string>
+    <string name="quick_action_add">去添加</string>
+    <string name="quick_state_added">已添加</string>
+    <string name="quick_state_ready">可用</string>
+    <string name="quick_state_need_preset">先设预设</string>
+    <string name="quick_tile_toast_manual">下拉通知栏，点编辑，把 QCall 磁贴拖进去</string>
+    <string name="quick_shortcut_toast">在桌面长按 QCall 图标，就能选一个快捷预设</string>
 </resources>
