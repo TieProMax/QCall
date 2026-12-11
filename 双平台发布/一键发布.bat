@@ -50,12 +50,14 @@ echo [0/5] 检查工作区状态...
 git -C "%PROJ%" status --short
 echo.
 
-echo [0.5/5] 把 Gitee 用户名写进 App 的双源配置...
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$p='%PROJ%\app\src\main\java\com\upnp\fakeCall\UpdateChecker.kt'; ^
-   $t=[IO.File]::ReadAllText($p,[Text.Encoding]::UTF8); ^
-   $t=$t -replace 'private const val GITEE_OWNER = ""', 'private const val GITEE_OWNER = "%GITEE_OWNER%"'; ^
-   [IO.File]::WriteAllText($p,$t,(New-Object Text.UTF8Encoding $false))"
+echo [0.5/5] 把 Gitee 用户名 + 版本号写进 App...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0注入版本信息.ps1" -Proj "%PROJ%" -Owner "%GITEE_OWNER%" -Version "%RELEASE_VERSION%"
+if errorlevel 1 (
+    echo [失败] 注入版本信息失败。
+    pause
+    exit /b 1
+)
+echo 已把版本号设为 %RELEASE_VERSION%，Gitee 用户名设为 %GITEE_OWNER%
 echo.
 
 echo [1/5] 编译 Release 包（约 2-3 分钟）...

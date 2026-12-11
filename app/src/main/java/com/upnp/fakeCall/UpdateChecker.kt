@@ -167,7 +167,7 @@ class UpdateChecker {
         // Gitee 源：把下面两个常量填成你自己的账号名和仓库名即可启用。
         // 留空时自动跳过 Gitee、只用 GitHub —— 所以现在编译、发布都不受影响。
         // 例：仓库地址 https://gitee.com/zhangsan/QCall → OWNER="zhangsan" REPO="QCall"
-        private const val GITEE_OWNER = ""
+        private const val GITEE_OWNER = "TieProMax"
         private const val GITEE_REPO = "QCall"
 
         private val GITEE_API: String
