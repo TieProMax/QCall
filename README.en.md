@@ -31,8 +31,9 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 - **Quick triggers:** launch saved presets via shortcuts, quick settings tiles or accessibility controls.
 - **Virtual SMS:** create simulated conversations with a selectable received/sent direction and a custom timestamp (that exact time is written to the system database); written messages stay unread; edit or delete single messages, or delete a whole conversation.
 - **Contact picker:** pick a number from the system contacts; only the name and number are read, nothing is modified.
-- **35 languages:** the interface follows the system language; all 428 strings are translated.
+- **35 languages:** the interface follows the system language; all 429 strings are translated.
 - **Automation:** supports Tasker, MacroDroid and ADB broadcast integration.
+- **Consistent visual language** (v2.24): the brand colour is fixed to mint and no longer sampled from the wallpaper (Android 12+ used to recolour the whole app per wallpaper, so the same build looked different on every phone). A very light four-corner glow sits behind the content so white cards lift off the surface; corner radii follow one concentric scale of 28 / 22 / 18 / 14; the primary action and the bottom navigation carry a same-colour shadow. Light and dark mode are still followed.
 
 ## Screenshots
 
@@ -55,7 +56,7 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
 
 ## QCall changes
 
-- Full localization of all 428 strings, expanded to 35 interface languages.
+- Full localization of all 429 strings, expanded to 35 interface languages.
 - Fixes for short-delay calls (2–50 seconds) not ringing, using an in-app timer.
 - Recovery of missed scheduled calls within five minutes when reopening the app, with a notification.
 - Fixes for startup crashes caused by damaged IVR configurations.
@@ -68,6 +69,7 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
 - **Call screen buttons and lock-screen fixes** (v2.21): the three in-call buttons now share the row by weight and their diameter is capped by the available slot, so the hang-up button is larger instead of being squeezed into a sliver; answering always stops the ringtone and releases every ringtone instance, so a duplicate start can no longer restart ringing; the call screen no longer dismisses the keyguard on its own and only unlocks after the user answers.
 - **Call mode on the setup screen** (v2.22): the first-run guide now asks for the call display mode. Choosing the in-app screen drops the calling-account requirement and hides the related ADB help; the primary action on the dashboard is no longer disabled when the account is off; battery-optimization and exact-alarm status are re-read every time the app returns to the foreground, so the warning disappears once the system setting is changed.
 - **In-app screen by default** (v2.23): a fresh install now starts on the in-app full-screen call screen, so calls work before the calling account is enabled. Switching to the system phone app registers the account and jumps straight to the system calling-accounts page; scheduling no longer hard-requires an enabled account, which used to block alarms and timers while the in-app screen was selected.
+- **Visual rework** (v2.24): wallpaper-based dynamic colour is off by default so the mint brand colour is identical on every device. New `appBackdrop` draws a very low-contrast four-corner glow; it is attached to the outermost box, so scrolling never repaints it. Corner radii were unified to 28 / 22 / 18 / 14 and the section-card title dropped from 30sp to 18sp. New `GlassCard` uses a 1dp highlight edge plus a soft same-colour shadow instead of a real blur (Compose needs API 31 for blur while this project supports API 23). The primary button and bottom navigation gained shadows, and the disabled primary button fades to 0.45 so it no longer looks tappable. Six Scaffold backgrounds were made transparent so the backdrop shows through. The dark in-call screen is intentionally unchanged.
 
 **Note on the in-app mode:** Android 14 and later block full-screen notifications for ordinary apps by default. After switching modes, Settings shows an "Allow full-screen notifications" entry; without it the call arrives as a heads-up banner instead of covering the lock screen. This mode also leaves no entry in the system call log.
 
