@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Доступно обновление</string>
     <string name="dialog_update_available_text">Версия %s доступна в GitHub Releases.</string>
     <string name="action_update_now">Обновить сейчас</string>
+    <string name="action_install_update">Установить</string>
+    <string name="update_download_failed">Не удалось скачать. Проверьте подключение и повторите попытку.</string>
+    <string name="update_package_invalid">Этот файл не является официальной сборкой QCall, поэтому он не был установлен.</string>
     <string name="action_later">Позже</string>
     <string name="settings_node_audio_title">Аудио узла</string>
     <string name="settings_no_audio_selected">Аудио не выбрано</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Входящий звонок</string>
     <string name="inapp_call_notification_ongoing">В ходе выполнения</string>
     <string name="settings_provider_not_needed_in_app">Не требуется — используется полноэкранный экран вызова в приложении.</string>
+    <string name="action_open_download_page">Открыть страницу загрузки</string>
+    <string name="update_ready_to_install">Загружено и проверено. Нажмите «Установить».</string>
 </resources>

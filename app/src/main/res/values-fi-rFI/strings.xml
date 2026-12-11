@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Asenna</string>
+    <string name="update_download_failed">Lataus epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="update_package_invalid">Tämä tiedosto ei ole virallinen QCall-versio, joten sitä ei asennettu.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Saapuva puhelu</string>
     <string name="inapp_call_notification_ongoing">Käynnissä</string>
     <string name="settings_provider_not_needed_in_app">Ei tarvita – sovelluksen koko näytön puhelunäyttö on käytössä</string>
+    <string name="action_open_download_page">Avaa lataussivu</string>
+    <string name="update_ready_to_install">Ladattu ja vahvistettu. Viimeistele napauttamalla Asenna.</string>
 </resources>

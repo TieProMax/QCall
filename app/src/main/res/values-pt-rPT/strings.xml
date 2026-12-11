@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Instalar</string>
+    <string name="update_download_failed">O download falhou. Verifique a sua ligação e tente novamente.</string>
+    <string name="update_package_invalid">Este ficheiro não é uma compilação oficial do QCall, pelo que não foi instalado.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Chamada recebida</string>
     <string name="inapp_call_notification_ongoing">Em andamento</string>
     <string name="settings_provider_not_needed_in_app">Não é necessário - a tela de chamada em tela cheia do aplicativo está em uso</string>
+    <string name="action_open_download_page">Abrir página de transferência</string>
+    <string name="update_ready_to_install">Transferido e verificado. Toque em Instalar para concluir.</string>
 </resources>

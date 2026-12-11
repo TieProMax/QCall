@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Instalovat</string>
+    <string name="update_download_failed">Stahování se nezdařilo. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="update_package_invalid">Tento soubor není oficiální build QCall, proto nebyl nainstalován.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Příchozí hovor</string>
     <string name="inapp_call_notification_ongoing">Probíhá</string>
     <string name="settings_provider_not_needed_in_app">Není potřeba – používá se obrazovka hovoru na celé obrazovce v aplikaci</string>
+    <string name="action_open_download_page">Otevřít stránku ke stažení</string>
+    <string name="update_ready_to_install">Staženo a ověřeno. Dokončete klepnutím na Instalovat.</string>
 </resources>

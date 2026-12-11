@@ -2,11 +2,8 @@ package com.upnp.fakeCall.ui
 
 import android.Manifest
 import android.os.Build
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -62,6 +59,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,6 +84,7 @@ import androidx.navigation.compose.rememberNavController
 import com.upnp.fakeCall.FakeCallViewModel
 import com.upnp.fakeCall.R
 import com.upnp.fakeCall.ReleaseInfo
+import com.upnp.fakeCall.ui.components.UpdateDownloadDialog
 import com.upnp.fakeCall.ui.screens.AlarmCreateScreen
 import com.upnp.fakeCall.ui.screens.AlarmOverviewScreen
 import com.upnp.fakeCall.ui.screens.DashboardScreen
@@ -144,7 +145,9 @@ fun FakeCallApp(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val context = navController.context
+    // 启动横幅点「下载」后走同一个应用内更新弹窗（带官网备用入口），
+    // 不再直接把用户甩到浏览器
+    var bannerUpdate by remember { mutableStateOf<ReleaseInfo?>(null) }
 
     val slideSpec = tween<IntOffset>(
         durationMillis = 380,
@@ -430,8 +433,16 @@ fun FakeCallApp(
                 val release = startupUpdate ?: return@AnimatedVisibility
                 UpdateBanner(
                     release = release,
-                    onDownload = { openUpdateUrl(context, release.htmlUrl) },
+                    onDownload = { bannerUpdate = release },
                     onDismiss = viewModel::dismissStartupUpdate
+                )
+            }
+
+            // 启动横幅与设置页共用同一个下载弹窗
+            bannerUpdate?.let { release ->
+                UpdateDownloadDialog(
+                    release = release,
+                    onDismiss = { bannerUpdate = null }
                 )
             }
         }
@@ -657,13 +668,3 @@ private fun hasAllPermissions(context: Context): Boolean {
     }
 }
 
-private fun openUpdateUrl(context: Context, url: String) {
-    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-    runCatching {
-        context.startActivity(intent)
-    }.onFailure {
-        if (it is ActivityNotFoundException) {
-            // Ignore silently if no browser app is available.
-        }
-    }
-}

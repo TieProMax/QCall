@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">설치</string>
+    <string name="update_download_failed">다운로드에 실패했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="update_package_invalid">이 파일은 공식 QCall 빌드가 아니므로 설치하지 않았습니다.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">전화 수신</string>
     <string name="inapp_call_notification_ongoing">진행 중</string>
     <string name="settings_provider_not_needed_in_app">필요하지 않음 - 인앱 전체 화면 통화 화면이 사용 중입니다.</string>
+    <string name="action_open_download_page">다운로드 페이지 열기</string>
+    <string name="update_ready_to_install">다운로드 및 검증 완료. 설치를 눌러 마무리하세요.</string>
 </resources>

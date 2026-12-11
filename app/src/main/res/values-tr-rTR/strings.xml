@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Yükle</string>
+    <string name="update_download_failed">İndirme başarısız. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="update_package_invalid">Bu dosya resmi bir QCall sürümü değil, bu yüzden yüklenmedi.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Gelen çağrı</string>
     <string name="inapp_call_notification_ongoing">Devam etmekte</string>
     <string name="settings_provider_not_needed_in_app">Gerekli değil; uygulama içi tam ekran arama ekranı kullanımda</string>
+    <string name="action_open_download_page">İndirme sayfasını aç</string>
+    <string name="update_ready_to_install">İndirildi ve doğrulandı. Bitirmek için Yükle dokunun.</string>
 </resources>

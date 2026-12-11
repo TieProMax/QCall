@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">इंस्टॉल करें</string>
+    <string name="update_download_failed">डाउनलोड विफल रहा। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="update_package_invalid">यह फ़ाइल आधिकारिक QCall बिल्ड नहीं है, इसलिए इसे इंस्टॉल नहीं किया गया।</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">एक फोन आ रहा है</string>
     <string name="inapp_call_notification_ongoing">प्रगति पर है</string>
     <string name="settings_provider_not_needed_in_app">आवश्यकता नहीं - इन-ऐप फ़ुल-स्क्रीन कॉल स्क्रीन उपयोग में है</string>
+    <string name="action_open_download_page">डाउनलोड पेज खोलें</string>
+    <string name="update_ready_to_install">डाउनलोड और सत्यापित। पूरा करने के लिए इंस्टॉल दबाएँ।</string>
 </resources>

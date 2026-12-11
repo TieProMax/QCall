@@ -156,7 +156,7 @@ fun AlarmOverviewScreen(
             if (state.alarmModeItems.isEmpty()) {
                 item {
                     Surface(
-                        shape = RoundedCornerShape(32.dp),
+                        shape = RoundedCornerShape(28.dp),
                         color = MaterialTheme.colorScheme.surfaceContainerHigh
                     ) {
                         Column(
@@ -253,7 +253,7 @@ private fun AlarmOverviewItem(
         label = "alarmCardAlpha"
     )
     Surface(
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(28.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         tonalElevation = 2.dp,
         modifier = Modifier

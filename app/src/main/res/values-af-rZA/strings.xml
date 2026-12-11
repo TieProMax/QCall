@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Installeer</string>
+    <string name="update_download_failed">Aflaai het misluk. Kyk jou verbinding en probeer weer.</string>
+    <string name="update_package_invalid">Hierdie lêer is nie \'n amptelike QCall-bou nie, dus is dit nie geïnstalleer nie.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Inkomende oproep</string>
     <string name="inapp_call_notification_ongoing">Aan die gang</string>
     <string name="settings_provider_not_needed_in_app">Nie nodig nie - die inprogram-volskerm-oproepskerm is in gebruik</string>
+    <string name="action_open_download_page">Open aflaai-bladsy</string>
+    <string name="update_ready_to_install">Afgelaai en geverifieer. Tik Installeer om te voltooi.</string>
 </resources>

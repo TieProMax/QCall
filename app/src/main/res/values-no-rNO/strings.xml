@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Installer</string>
+    <string name="update_download_failed">Nedlasting mislyktes. Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="update_package_invalid">Denne filen er ikke et offisielt QCall-bygg og ble derfor ikke installert.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Innkommende samtale</string>
     <string name="inapp_call_notification_ongoing">Pågår</string>
     <string name="settings_provider_not_needed_in_app">Ikke nødvendig – samtaleskjermen i fullskjerm i appen er i bruk</string>
+    <string name="action_open_download_page">Åpne nedlastingssiden</string>
+    <string name="update_ready_to_install">Lastet ned og verifisert. Trykk Installer for å fullføre.</string>
 </resources>

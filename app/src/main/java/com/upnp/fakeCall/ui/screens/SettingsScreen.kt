@@ -68,6 +68,7 @@ import androidx.compose.material.icons.automirrored.outlined.VolumeOff
 import androidx.compose.material.icons.rounded.RadioButtonChecked
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
@@ -119,14 +120,18 @@ import com.upnp.fakeCall.ReleaseInfo
 import com.upnp.fakeCall.R
 import com.upnp.fakeCall.SimProviderOption
 import com.upnp.fakeCall.UpdateCheckResult
+import com.upnp.fakeCall.UpdateInstaller
 import com.upnp.fakeCall.ivr.IvrNode
 import com.upnp.fakeCall.ui.components.AnimatedIcon
 import com.upnp.fakeCall.ui.components.ExpressiveTextField
 import com.upnp.fakeCall.ui.components.bounceClick
 import com.upnp.fakeCall.ui.components.LanguagePickerDialog
+import com.upnp.fakeCall.ui.components.UpdateDownloadDialog
 import com.upnp.fakeCall.ui.components.currentLanguageLabel
 import kotlinx.coroutines.CancellationException
+import java.io.File
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -217,11 +222,8 @@ fun SettingsScreen(
         SettingsSubmenu.MAILBOX -> stringResource(R.string.settings_category_mailbox)
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-    ) {
+    // 同样的坑：这层近白的不透明背景会把 appBackdrop 的柔光全盖掉
+    Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -990,11 +992,11 @@ fun SettingsScreen(
                     item {
                         ElevatedCard(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(32.dp),
+                            shape = RoundedCornerShape(28.dp),
                             colors = CardDefaults.elevatedCardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                             ),
-                            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+                            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 8.dp)
                         ) {
                             Column(
                                 modifier = Modifier
@@ -1129,33 +1131,12 @@ fun SettingsScreen(
         )
     }
 
-    val release = updateDialogRelease
-    if (release != null) {
-        AlertDialog(
-            onDismissRequest = { updateDialogRelease = null },
-            title = { Text(stringResource(R.string.dialog_update_available_title)) },
-            text = {
-                Text(stringResource(R.string.dialog_update_available_text, release.tagName))
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        openUrl(context, release.htmlUrl)
-                        updateDialogRelease = null
-                    },
-                    modifier = Modifier.bounceClick()
-                ) {
-                    Text(stringResource(R.string.action_update_now))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { updateDialogRelease = null },
-                    modifier = Modifier.bounceClick()
-                ) {
-                    Text(stringResource(R.string.action_later))
-                }
-            }
+    // 弹窗逻辑已抽到 ui/components/UpdateDialog.kt：应用内下载 + 官网备用入口，
+    // 启动横幅和设置页共用同一份实现，不再各写一套状态机。
+    updateDialogRelease?.let { release ->
+        UpdateDownloadDialog(
+            release = release,
+            onDismiss = { updateDialogRelease = null }
         )
     }
 
@@ -1447,9 +1428,9 @@ private fun PreferenceCard(
 
     ElevatedCard(
         modifier = cardModifier.fillMaxWidth(),
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.elevatedCardColors(containerColor = containerColor),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 8.dp)
     ) {
         Column(
             modifier = Modifier
@@ -1501,11 +1482,11 @@ private fun MailboxNodeCard(
 ) {
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.elevatedCardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
         ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 8.dp)
     ) {
         Column(
             modifier = Modifier

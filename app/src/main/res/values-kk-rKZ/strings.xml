@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Жаңарту қолжетімді</string>
     <string name="dialog_update_available_text">GitHub Releases-та %s нұсқасы қолжетімді.</string>
     <string name="action_update_now">Қазір жаңарту</string>
+    <string name="action_install_update">Орнату</string>
+    <string name="update_download_failed">Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайталап көріңіз.</string>
+    <string name="update_package_invalid">Бұл файл ресми QCall құрастырмасы емес, сондықтан орнатылмады.</string>
     <string name="action_later">Кейінірек</string>
     <string name="settings_node_audio_title">Түйін аудиосы</string>
     <string name="settings_no_audio_selected">Аудио таңдалмаған</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Кіріс қоңырау</string>
     <string name="inapp_call_notification_ongoing">Орындалуда</string>
     <string name="settings_provider_not_needed_in_app">Қажет емес - қолданбадағы толық экран қоңырау экраны қолданылуда</string>
+    <string name="action_open_download_page">Жүктеу бетін ашу</string>
+    <string name="update_ready_to_install">Жүктелді және тексерілді. Аяқтау үшін «Орнату» түймесін басыңыз.</string>
 </resources>

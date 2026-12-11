@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Διαθέσιμη ενημέρωση</string>
     <string name="dialog_update_available_text">Η έκδοση %s είναι διαθέσιμη στο GitHub Releases.</string>
     <string name="action_update_now">Ενημέρωση τώρα</string>
+    <string name="action_install_update">Εγκατάσταση</string>
+    <string name="update_download_failed">Η λήψη απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="update_package_invalid">Αυτό το αρχείο δεν είναι επίσημη έκδοση του QCall, επομένως δεν εγκαταστάθηκε.</string>
     <string name="action_later">Αργότερα</string>
     <string name="settings_node_audio_title">Ήχος κόμβου</string>
     <string name="settings_no_audio_selected">Κανένας ήχος δεν είναι επιλεγμένος</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Εισερχόμενη κλήση</string>
     <string name="inapp_call_notification_ongoing">Σε εξέλιξη</string>
     <string name="settings_provider_not_needed_in_app">Δεν χρειάζεται - χρησιμοποιείται η οθόνη κλήσεων πλήρους οθόνης εντός της εφαρμογής</string>
+    <string name="action_open_download_page">Άνοιγμα σελίδας λήψης</string>
+    <string name="update_ready_to_install">Λήφθηκε και επαληθεύτηκε. Πατήστε Εγκατάσταση.</string>
 </resources>

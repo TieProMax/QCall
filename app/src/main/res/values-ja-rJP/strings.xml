@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">インストール</string>
+    <string name="update_download_failed">ダウンロードに失敗しました。接続を確認して再試行してください。</string>
+    <string name="update_package_invalid">このファイルは公式の QCall ビルドではないため、インストールしませんでした。</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">着信</string>
     <string name="inapp_call_notification_ongoing">進行中</string>
     <string name="settings_provider_not_needed_in_app">必要ありません - アプリ内の全画面通話画面が使用中です</string>
+    <string name="action_open_download_page">ダウンロードページを開く</string>
+    <string name="update_ready_to_install">ダウンロードと検証が完了しました。「インストール」をタップしてください。</string>
 </resources>

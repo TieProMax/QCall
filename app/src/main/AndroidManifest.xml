@@ -21,6 +21,10 @@
         tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 应用内更新需要这个权限才能拉起系统安装器。
+         注意它只表示"有这个能力"，Android 8.0 起仍然要求用户先在本应用的
+         「安装未知应用」里手动允许，并且安装时还要在系统安装器上点一次「安装」。 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
@@ -60,6 +64,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Phony"
         tools:targetApi="31">
+
+        <!-- 应用内更新：把下载好的安装包以 content:// 交给系统安装器。
+             只暴露应用私有缓存下的 updates 目录，不申请任何存储权限。 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <service
             android:name=".FakeCallConnectionService"

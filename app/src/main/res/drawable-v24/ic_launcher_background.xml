@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  H1「光斑 Q · 暗刻」背景层。
+
+  只放两样东西：墨色底 + 一圈薄荷残光。
+  Q 的那一圈沟槽不在这里 —— 它在前景层，画在光斑内部，
+  所以尾巴和环都不会碰到画布边缘，任何形状的遮罩都切不到。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+
+    <path android:pathData="M0,0h1024v1024h-1024z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="921"
+                android:endY="1024">
+                <item android:offset="0" android:color="#FF1D2A38" />
+                <item android:offset="1" android:color="#FF0C141C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 残光：半径 430，缩到 48dp 时只剩一层很淡的绿雾，不会抢主体 -->
+    <path android:pathData="M512,512m-430,0a430,430 0 1,0 860,0a430,430 0 1,0 -860,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="512"
+                android:centerY="512"
+                android:gradientRadius="430">
+                <item android:offset="0" android:color="#4D5FE0B4" />
+                <item android:offset="0.66" android:color="#1F2FB98A" />
+                <item android:offset="1" android:color="#002FB98A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

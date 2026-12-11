@@ -31,9 +31,11 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 - **Quick triggers:** launch saved presets via shortcuts, quick settings tiles or accessibility controls.
 - **Virtual SMS:** create simulated conversations with a selectable received/sent direction and a custom timestamp (that exact time is written to the system database); written messages stay unread; edit or delete single messages, or delete a whole conversation.
 - **Contact picker:** pick a number from the system contacts; only the name and number are read, nothing is modified.
-- **35 languages:** the interface follows the system language; all 429 strings are translated.
+- **35 languages:** the interface follows the system language; all 434 strings are translated.
 - **Automation:** supports Tasker, MacroDroid and ADB broadcast integration.
 - **Consistent visual language** (v2.24): the brand colour is fixed to mint and no longer sampled from the wallpaper (Android 12+ used to recolour the whole app per wallpaper, so the same build looked different on every phone). A very light four-corner glow sits behind the content so white cards lift off the surface; corner radii follow one concentric scale of 28 / 22 / 18 / 14; the primary action and the bottom navigation carry a same-colour shadow. Light and dark mode are still followed.
+- **In-app updates** (v2.25): when a newer release is found the dialog downloads the APK itself, verifies package name and signing certificate, then hands it to the system installer. If the network stalls, one tap opens the Releases page instead, so you never have to hunt for the download in a browser.
+- **New icon** (v2.25): a Q ring, tail and handset engraved into a mint glow. All three adaptive layers are present (background, foreground, monochrome), and the Android 13 themed icon falls back to a clean Q silhouette.
 
 ## Screenshots
 
@@ -56,7 +58,7 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
 
 ## QCall changes
 
-- Full localization of all 429 strings, expanded to 35 interface languages.
+- Full localization of all 434 strings, expanded to 35 interface languages.
 - Fixes for short-delay calls (2–50 seconds) not ringing, using an in-app timer.
 - Recovery of missed scheduled calls within five minutes when reopening the app, with a notification.
 - Fixes for startup crashes caused by damaged IVR configurations.
@@ -70,6 +72,13 @@ The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameter
 - **Call mode on the setup screen** (v2.22): the first-run guide now asks for the call display mode. Choosing the in-app screen drops the calling-account requirement and hides the related ADB help; the primary action on the dashboard is no longer disabled when the account is off; battery-optimization and exact-alarm status are re-read every time the app returns to the foreground, so the warning disappears once the system setting is changed.
 - **In-app screen by default** (v2.23): a fresh install now starts on the in-app full-screen call screen, so calls work before the calling account is enabled. Switching to the system phone app registers the account and jumps straight to the system calling-accounts page; scheduling no longer hard-requires an enabled account, which used to block alarms and timers while the in-app screen was selected.
 - **Visual rework** (v2.24): wallpaper-based dynamic colour is off by default so the mint brand colour is identical on every device. New `appBackdrop` draws a very low-contrast four-corner glow; it is attached to the outermost box, so scrolling never repaints it. Corner radii were unified to 28 / 22 / 18 / 14 and the section-card title dropped from 30sp to 18sp. New `GlassCard` uses a 1dp highlight edge plus a soft same-colour shadow instead of a real blur (Compose needs API 31 for blur while this project supports API 23). The primary button and bottom navigation gained shadows, and the disabled primary button fades to 0.45 so it no longer looks tappable. Six Scaffold backgrounds were made transparent so the backdrop shows through. The dark in-call screen is intentionally unchanged.
+- **Redesigned screens, new icon, in-app updates** (v2.25):
+    - The caller card is now the hero card: mint gradient surface, 60dp avatar block, and a live preview of what the incoming-call screen will show, followed by a pill segmented control (manual number / pick contact) and filled text fields.
+    - Time presets changed from a horizontally scrolling segmented row to a three-column grid of pills, so all six options are visible without swiping.
+    - Fixed three leftovers from v2.24: the dashboard and Settings each painted an opaque `surfaceContainerLowest` layer that covered the whole `appBackdrop` glow; `GlassCard` was only used on some cards while the rest stayed flat white; and the dashboard `LazyColumn` added 120dp of bottom padding on top of the Scaffold inset that already accounted for the primary button, leaving a large empty band.
+    - Card elevation raised from 2dp to 8dp and radii moved onto the 28 / 22 / 18 / 14 tokens.
+    - New launcher icon: a Q ring, tail and handset engraved into a mint glow. Because the engravings sit inside the glow, painting them in the background colour reads as a cut-out without needing `evenOdd` or `clip-path`. All three adaptive layers are provided (dark background with residual glow / glow foreground / monochrome Q), and every legacy density PNG was redrawn, replacing the old iOS-blue icon.
+    - In-app updates: `UpdateInstaller` downloads with progress, verifies package name and signing certificate, launches the system installer through FileProvider and routes to the "install unknown apps" permission page when needed. `UpdateDownloadDialog` drives download / install / retry as a state machine and always keeps an "Open download page" fallback; the startup banner opens the same dialog.
 
 **Note on the in-app mode:** Android 14 and later block full-screen notifications for ordinary apps by default. After switching modes, Settings shows an "Allow full-screen notifications" entry; without it the call arrives as a heads-up banner instead of covering the lock screen. This mode also leaves no entry in the system call log.
 

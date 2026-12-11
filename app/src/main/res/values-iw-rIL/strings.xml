@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">התקן</string>
+    <string name="update_download_failed">ההורדה נכשלה. בדוק את החיבור ונסה שוב.</string>
+    <string name="update_package_invalid">הקובץ הזה אינו גרסת QCall רשמית, ולכן לא הותקן.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">שיחה נכנסת</string>
     <string name="inapp_call_notification_ongoing">בתהליך</string>
     <string name="settings_provider_not_needed_in_app">אין צורך - מסך השיחה בתוך האפליקציה במסך מלא נמצא בשימוש</string>
+    <string name="action_open_download_page">פתח דף הורדה</string>
+    <string name="update_ready_to_install">הורד ואומת. הקש התקן כדי לסיים.</string>
 </resources>

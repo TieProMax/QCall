@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Cài đặt</string>
+    <string name="update_download_failed">Tải xuống thất bại. Kiểm tra kết nối và thử lại.</string>
+    <string name="update_package_invalid">Tệp này không phải bản dựng QCall chính thức nên không được cài đặt.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Cuộc gọi đến</string>
     <string name="inapp_call_notification_ongoing">Đang tiến hành</string>
     <string name="settings_provider_not_needed_in_app">Không cần thiết - màn hình cuộc gọi toàn màn hình trong ứng dụng đang được sử dụng</string>
+    <string name="action_open_download_page">Mở trang tải xuống</string>
+    <string name="update_ready_to_install">Đã tải và xác minh. Nhấn Cài đặt để hoàn tất.</string>
 </resources>

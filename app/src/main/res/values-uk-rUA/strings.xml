@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Встановити</string>
+    <string name="update_download_failed">Не вдалося завантажити. Перевірте з\'єднання і спробуйте ще раз.</string>
+    <string name="update_package_invalid">Цей файл не є офіційною збіркою QCall, тому його не встановлено.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Вхідний дзвінок</string>
     <string name="inapp_call_notification_ongoing">В роботі</string>
     <string name="settings_provider_not_needed_in_app">Не потрібно – використовується повноекранний екран виклику в програмі</string>
+    <string name="action_open_download_page">Відкрити сторінку завантаження</string>
+    <string name="update_ready_to_install">Завантажено й перевірено. Натисніть «Встановити».</string>
 </resources>

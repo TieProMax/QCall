@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  应用内更新只把 cacheDir/updates 这一个目录暴露给系统安装器。
+  不要加 external-path 或 root-path：FileProvider 暴露的范围越大，
+  其他应用能通过 URI 读到的文件越多。
+-->
+<paths>
+    <cache-path
+        name="qcall_updates"
+        path="updates/" />
+</paths>

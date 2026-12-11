@@ -144,6 +144,9 @@
     <string name="dialog_update_available_title">Pembaruan Tersedia</string>
     <string name="dialog_update_available_text">Versi %s tersedia di GitHub Releases.</string>
     <string name="action_update_now">Perbarui Sekarang</string>
+    <string name="action_install_update">Pasang</string>
+    <string name="update_download_failed">Unduhan gagal. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="update_package_invalid">File ini bukan build QCall resmi, jadi tidak dipasang.</string>
     <string name="action_later">Nanti</string>
     <string name="settings_node_audio_title">Audio node</string>
     <string name="settings_no_audio_selected">Tidak ada audio dipilih</string>
@@ -451,4 +454,6 @@
     <string name="inapp_call_notification_incoming">Panggilan masuk</string>
     <string name="inapp_call_notification_ongoing">Sedang berlangsung</string>
     <string name="settings_provider_not_needed_in_app">Tidak diperlukan - layar panggilan layar penuh dalam aplikasi sedang digunakan</string>
+    <string name="action_open_download_page">Buka halaman unduhan</string>
+    <string name="update_ready_to_install">Terunduh dan terverifikasi. Ketuk Instal untuk menyelesaikan.</string>
 </resources>

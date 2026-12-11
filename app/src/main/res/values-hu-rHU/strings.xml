@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Telepítés</string>
+    <string name="update_download_failed">A letöltés nem sikerült. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
+    <string name="update_package_invalid">Ez a fájl nem hivatalos QCall-build, ezért nem lett telepítve.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Bejövő hívás</string>
     <string name="inapp_call_notification_ongoing">Folyamatban van</string>
     <string name="settings_provider_not_needed_in_app">Nem szükséges – az alkalmazáson belüli teljes képernyős hívásképernyő használatban van</string>
+    <string name="action_open_download_page">Letöltési oldal megnyitása</string>
+    <string name="update_ready_to_install">Letöltve és ellenőrizve. Befejezéshez koppintson a Telepítés gombra.</string>
 </resources>

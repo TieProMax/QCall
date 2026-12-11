@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  H1 的单色层（Android 13+ 主题图标）：系统只取 alpha 通道再自行着色，
+  所以这里不能有渐变、不能有暗刻——只有正形的环和尾巴。
+
+  笔画比彩色版更粗（82 → 92），因为主题图标会被压到 24dp 出现在快捷设置里，
+  细笔画在那个尺寸会直接消失。环心刻意不画听筒：48dp 以下它只会糊成一团。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+
+    <path
+        android:pathData="M512,500m-175,0a175,175 0 1,0 350,0a175,175 0 1,0 -350,0"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="92"
+        android:fillColor="#00000000" />
+
+    <path
+        android:pathData="M636,624 L714,702"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="92"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+</vector>

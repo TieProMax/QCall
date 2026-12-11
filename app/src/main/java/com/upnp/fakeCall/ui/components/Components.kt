@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -36,6 +37,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -56,6 +58,7 @@ import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.rounded.Phone
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -135,6 +138,10 @@ fun GlassCard(
     shape: Shape = ExpressiveCardShape,
     contentPadding: androidx.compose.foundation.layout.PaddingValues = androidx.compose.foundation.layout.PaddingValues(20.dp),
     verticalSpacing: Dp = 16.dp,
+    /** 不传就是白玻璃卡；传了就用它当底色 */
+    containerColor: Color? = null,
+    /** 主视觉卡用：薄荷→白的斜向渐变底，比整块实色薄荷更像"光从左上打过来" */
+    brush: Brush? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val isNight = MaterialTheme.colorScheme.background.luminance() < 0.5f
@@ -152,7 +159,15 @@ fun GlassCard(
                 spotColor = halo
             )
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .then(
+                // background(Color) 与 background(Brush) 是两个重载，
+                // 用 ?: 混着给会推成 Any，编译不过
+                if (brush != null) {
+                    Modifier.background(brush)
+                } else {
+                    Modifier.background(containerColor ?: MaterialTheme.colorScheme.surfaceContainerHigh)
+                }
+            )
             .border(
                 width = 1.dp,
                 brush = Brush.verticalGradient(listOf(edgeTop, edgeBottom)),
@@ -287,6 +302,138 @@ fun AnimatedIcon(
     }
 }
 
+/**
+ * 药丸分段器：底下一块浅槽，上面一块会滑的白药丸。
+ *
+ * 不用 M3 的 SegmentedButton —— 那个默认带描边和勾选图标，两个并排像两个按钮；
+ * 这里要的是"一个控件里的两个状态"，靠滑块位移表达，不用颜色对立。
+ */
+@Composable
+fun SegmentSwitch(
+    options: List<String>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val count = options.size.coerceAtLeast(1)
+    val outerShape = RoundedCornerShape(14.dp)
+    val innerShape = RoundedCornerShape(11.dp)
+
+    BoxWithConstraints(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .clip(outerShape)
+            .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.62f))
+    ) {
+        val itemWidth = maxWidth / count
+        val offset by animateDpAsState(
+            targetValue = itemWidth * selectedIndex.coerceIn(0, count - 1),
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioNoBouncy,
+                stiffness = Spring.StiffnessMediumLow
+            ),
+            label = "segmentOffset"
+        )
+
+        Box(
+            modifier = Modifier
+                .offset(x = offset)
+                .width(itemWidth)
+                .height(52.dp)
+                .padding(4.dp)
+                .shadow(
+                    elevation = 6.dp,
+                    shape = innerShape,
+                    clip = false,
+                    ambientColor = Color.Black.copy(alpha = 0.18f),
+                    spotColor = Color.Black.copy(alpha = 0.18f)
+                )
+                .clip(innerShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        )
+
+        Row(modifier = Modifier.fillMaxWidth()) {
+            options.forEachIndexed { index, label ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(52.dp)
+                        .clip(innerShape)
+                        .clickable { onSelect(index) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (index == selectedIndex) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 圆角胶囊：时间预设用。选中是实色主色 + 同色柔光，未选是浅玻璃面。
+ * 刻意不用 FilterChip —— 它自带 32dp 最小高度和内边距，六个排开会比卡片还高。
+ */
+@Composable
+fun PillChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(999.dp)
+    val container = if (selected) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.surfaceContainer
+    }
+    val content = if (selected) {
+        MaterialTheme.colorScheme.onPrimary
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    Box(
+        modifier = modifier
+            .height(44.dp)
+            .then(
+                if (selected) {
+                    Modifier.shadow(
+                        elevation = 10.dp,
+                        shape = shape,
+                        clip = false,
+                        ambientColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
+                        spotColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+                    )
+                } else {
+                    Modifier
+                }
+            )
+            .clip(shape)
+            .background(container)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = content,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
 @Composable
 fun ExpressiveTextField(
     value: String,
@@ -303,7 +450,16 @@ fun ExpressiveTextField(
         enabled = enabled,
         label = { Text(label) },
         singleLine = true,
-        shape = ExpressiveSoftShape,
+        shape = RoundedCornerShape(14.dp),
+        // 填充式输入框：描边款在玻璃卡上会多出一圈灰线，和"卡片里再贴一张卡"一样脏
+        colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+            disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.5f),
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            unfocusedBorderColor = Color.Transparent,
+            disabledBorderColor = Color.Transparent
+        ),
         keyboardOptions = KeyboardOptions.Default.copy(imeAction = imeAction)
     )
 }
@@ -432,27 +588,95 @@ fun CallerInputCard(
     // 这件事必须在对话框里讲明白，否则用户会以为联系人被真删了。
     var pendingRemoval by remember { mutableStateOf<CallContact?>(null) }
 
-    SectionCard(
-        title = stringResource(R.string.caller_details_title),
+    // 卡顶那一块是「这通电话打进来时会显示什么」的实时预览：
+    // 手动模式跟两个输入框走，联系人模式跟选中的联系人走，私密号码定成「未知来电」。
+    val heroName = when {
+        callerInputMode == CallerInputMode.CONTACT ->
+            selectedContact?.displayName.orEmpty().ifBlank { "\u2014" }
+
+        isPrivateNumber -> stringResource(R.string.settings_preset_unknown_caller)
+        else -> callerName.trim().ifBlank { "\u2014" }
+    }
+    val heroNumber = when {
+        callerInputMode == CallerInputMode.CONTACT -> selectedContact?.phoneNumber.orEmpty()
+        isPrivateNumber -> "\u00B7\u00B7\u00B7"
+        else -> callerNumber.trim()
+    }
+
+    GlassCard(
         modifier = modifier,
-        shape = ExpressiveCardShape
+        shape = ExpressiveCardShape,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(18.dp),
+        verticalSpacing = 14.dp,
+        // 主卡是全屏唯一一块带颜色倾向的卡片：白 → 薄荷，把"这是主角"讲清楚
+        brush = Brush.linearGradient(
+            listOf(
+                MaterialTheme.colorScheme.surfaceContainerHigh,
+                MaterialTheme.colorScheme.primaryContainer
+            )
+        )
     ) {
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-            SegmentedButton(
-                selected = callerInputMode == CallerInputMode.MANUAL,
-                onClick = { onCallerInputModeChange(CallerInputMode.MANUAL) },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                modifier = Modifier.bounceClick(),
-                label = { Text(stringResource(R.string.caller_mode_manual)) }
-            )
-            SegmentedButton(
-                selected = callerInputMode == CallerInputMode.CONTACT,
-                onClick = { onCallerInputModeChange(CallerInputMode.CONTACT) },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                modifier = Modifier.bounceClick(),
-                label = { Text(stringResource(R.string.caller_mode_contact)) }
-            )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            val avatarShape = RoundedCornerShape(22.dp)
+            val avatarHalo = Color(0xFF1E8E69)
+            Box(
+                modifier = Modifier
+                    .size(60.dp)
+                    .shadow(
+                        elevation = 12.dp,
+                        shape = avatarShape,
+                        clip = false,
+                        ambientColor = avatarHalo,
+                        spotColor = avatarHalo
+                    )
+                    .clip(avatarShape)
+                    .background(Brush.linearGradient(listOf(Color(0xFF4FC79B), Color(0xFF1E8E69)))),
+                contentAlignment = Alignment.Center
+            ) {
+                androidx.compose.material3.Icon(
+                    imageVector = Icons.Rounded.Phone,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(28.dp)
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = heroName,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (heroNumber.isNotBlank()) {
+                    Text(
+                        text = heroNumber,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 2.dp)
+                    )
+                }
+            }
         }
+
+        SegmentSwitch(
+            options = listOf(
+                stringResource(R.string.caller_mode_manual),
+                stringResource(R.string.caller_mode_contact)
+            ),
+            selectedIndex = if (callerInputMode == CallerInputMode.MANUAL) 0 else 1,
+            onSelect = { index ->
+                onCallerInputModeChange(
+                    if (index == 0) CallerInputMode.MANUAL else CallerInputMode.CONTACT
+                )
+            }
+        )
 
         if (callerInputMode == CallerInputMode.MANUAL) {
             ExpressiveTextField(
@@ -485,7 +709,11 @@ fun CallerInputCard(
             ) {
                 Checkbox(checked = isPrivateNumber, onCheckedChange = null)
                 Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.label_private_number))
+                Text(
+                    text = stringResource(R.string.label_private_number),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
             }
 
             Text(
@@ -812,7 +1040,6 @@ private fun sameContact(a: CallContact, b: CallContact): Boolean {
     return if (a.id > 0 && b.id > 0) a.id == b.id else a.phoneNumber == b.phoneNumber
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimingSelectionCard(
     scheduleTitle: String,
@@ -834,50 +1061,48 @@ fun TimingSelectionCard(
         title = stringResource(R.string.timing_title),
         modifier = modifier
     ) {
-        Text(
-            text = scheduleTitle,
-            style = MaterialTheme.typography.displayMedium,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Text(
-            text = scheduleSubtitle,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-
-        SingleChoiceSegmentedButtonRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
+        // 当前生效的时间：左边大数字，右边一句"这是一次性的还是到点重复的"
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            val count = presetOptions.size
-            presetOptions.forEachIndexed { index, option ->
-                SegmentedButton(
-                    selected = selectedDelaySeconds == option,
-                    onClick = { onPresetSelected(option) },
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = count),
-                    // 所有预设统一尺寸：原先 10/30 单独放大到 100x52，导致同一排按钮
-                    // 视觉重量不一致、选中项带勾后文字被挤压。这里统一 88x48，
-                    // 并去掉选中勾图标，靠深色底区分，内容宽度才和相邻项一致。
-                    modifier = Modifier
-                        .width(88.dp)
-                        .height(48.dp)
-                        .bounceClick(),
-                    colors = SegmentedButtonDefaults.colors(
-                        activeContainerColor = MaterialTheme.colorScheme.primary,
-                        activeContentColor = MaterialTheme.colorScheme.onPrimary
-                    ),
-                    icon = {},
-                    label = {
-                        Text(
-                            text = FakeCallViewModel.formatDelay(context, option),
-                            maxLines = 1,
-                            softWrap = false,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Clip,
-                            style = MaterialTheme.typography.labelLarge
+            Text(
+                text = scheduleTitle,
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+            Text(
+                text = scheduleSubtitle,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 4.dp)
+            )
+        }
+
+        // 预设：三列网格。不再横向滚动 —— 六个选项在 360dp 上正好排两行，
+        // 滚动条会把"还有更多"这件事藏起来，用户经常以为只有前三个能点。
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            presetOptions.chunked(3).forEach { rowOptions ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    rowOptions.forEach { option ->
+                        PillChip(
+                            label = FakeCallViewModel.formatDelay(context, option),
+                            selected = selectedDelaySeconds == option,
+                            onClick = { onPresetSelected(option) },
+                            modifier = Modifier.weight(1f)
                         )
                     }
-                )
+                    repeat(3 - rowOptions.size) {
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
+                }
             }
         }
 
@@ -886,13 +1111,12 @@ fun TimingSelectionCard(
                 .fillMaxWidth()
                 .bounceClick(onClick = onOpenCustom),
             color = MaterialTheme.colorScheme.surfaceContainer,
-            shape = ExpressiveCardShape,
-            tonalElevation = 1.dp
+            shape = ExpressiveInnerShape
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
+                    .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -906,11 +1130,11 @@ fun TimingSelectionCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = manualTimeLabel,
-                        style = MaterialTheme.typography.titleMedium
+                        style = MaterialTheme.typography.titleSmall
                     )
                     Text(
                         text = manualTimeHelper,
-                        style = MaterialTheme.typography.labelLarge,
+                        style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -939,13 +1163,13 @@ fun TimingSelectionCard(
                     Surface(
                         shape = RoundedCornerShape(999.dp),
                         color = MaterialTheme.colorScheme.surfaceContainer,
-                        tonalElevation = 1.dp,
+                        tonalElevation = 0.dp,
                         modifier = Modifier
                             .bounceClick(onClick = { onCustomPresetSelected(preset) })
                             .padding(horizontal = 2.dp)
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {

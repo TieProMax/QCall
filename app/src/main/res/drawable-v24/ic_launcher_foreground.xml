@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  H1「光斑 Q · 暗刻」前景层。
+
+  薄荷光斑本身是实心圆（半径 330），Q 的环、尾巴、听筒是三个「暗刻」形状，
+  A、B、C(=纵截、尾巴、听筒) 落在圆盘内部，所以直接填墨色就等于镂空——
+  和预览里用 mask 挖洞的效果完全一致，却不需要 evenOdd 或 clip-path：
+  VectorDrawable 没有 mask，硬做挖洞会踩到子路径方向反转的坑。
+
+  安全区：光斑半径 330 / 1024 = 32.2%，换算到 108dp 画布是 34.8dp，
+  小于系统 36dp 的圆形遮罩半径，任何桌面（圆形/方圆形/水滴）都不切边。
+  尾巴最远点 r≈318，仍在光斑以内。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+
+    <!-- 光斑：径向渐变，亮心偏左上（42% / 36%），边缘仍有 32% 不透明度，形成硬边光斑 -->
+    <path android:pathData="M512,512m-330,0a330,330 0 1,0 660,0a330,330 0 1,0 -660,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="459"
+                android:centerY="420"
+                android:gradientRadius="475">
+                <item android:offset="0" android:color="#F78AF0CD" />
+                <item android:offset="0.40" android:color="#EB3EC79E" />
+                <item android:offset="0.76" android:color="#C71E8E69" />
+                <item android:offset="1" android:color="#521E8E69" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Q 的环 -->
+    <path
+        android:pathData="M512,500m-175,0a175,175 0 1,0 350,0a175,175 0 1,0 -350,0"
+        android:strokeColor="#131D28"
+        android:strokeWidth="82"
+        android:fillColor="#00000000" />
+
+    <!-- Q 的尾巴：从环带穿出，落在光斑内 -->
+    <path
+        android:pathData="M636,624 L714,702"
+        android:strokeColor="#131D28"
+        android:strokeWidth="82"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- 环心暗刻的听筒 -->
+    <group
+        android:translateX="432"
+        android:translateY="413"
+        android:scaleX="7.5"
+        android:scaleY="7.5">
+        <path
+            android:pathData="M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z"
+            android:fillColor="#131D28" />
+    </group>
+</vector>

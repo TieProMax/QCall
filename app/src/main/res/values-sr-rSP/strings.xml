@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Инсталирај</string>
+    <string name="update_download_failed">Преузимање није успело. Проверите везу и покушајте поново.</string>
+    <string name="update_package_invalid">Ова датотека није званична QCall верзија, па није инсталирана.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Долазни позив</string>
     <string name="inapp_call_notification_ongoing">У току</string>
     <string name="settings_provider_not_needed_in_app">Није потребно - користи се екран позива у апликацији преко целог екрана</string>
+    <string name="action_open_download_page">Отвори страницу за преузимање</string>
+    <string name="update_ready_to_install">Преузето и проверено. Додирните Инсталирај да довршите.</string>
 </resources>

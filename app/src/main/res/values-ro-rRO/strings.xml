@@ -137,6 +137,9 @@
     <string name="dialog_update_available_title">Update Available</string>
     <string name="dialog_update_available_text">Version %s is available on GitHub Releases.</string>
     <string name="action_update_now">Update Now</string>
+    <string name="action_install_update">Instalează</string>
+    <string name="update_download_failed">Descărcarea a eșuat. Verifică conexiunea și încearcă din nou.</string>
+    <string name="update_package_invalid">Acest fișier nu este o versiune oficială QCall, așa că nu a fost instalat.</string>
     <string name="action_later">Later</string>
     <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
@@ -441,4 +444,6 @@
     <string name="inapp_call_notification_incoming">Apel primit</string>
     <string name="inapp_call_notification_ongoing">În curs</string>
     <string name="settings_provider_not_needed_in_app">Nu este necesar - ecranul de apel pe ecran complet din aplicație este în uz</string>
+    <string name="action_open_download_page">Deschide pagina de descărcare</string>
+    <string name="update_ready_to_install">Descărcat și verificat. Atingeți Instalare pentru a finaliza.</string>
 </resources>

@@ -144,7 +144,7 @@ fun OnboardingScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            // 交给外层 appBackdrop，别在这里铺死白底
     ) {
         LazyColumn(
             modifier = Modifier

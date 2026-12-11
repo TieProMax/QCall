@@ -8,7 +8,12 @@ import java.net.URL
 
 data class ReleaseInfo(
     val tagName: String,
-    val htmlUrl: String
+    val htmlUrl: String,
+    /** 第一个 .apk 资产；为空说明这版没有上传安装包，只能走网页 */
+    val apkUrl: String? = null,
+    val apkSizeBytes: Long = 0L,
+    /** Release 正文，用作更新说明 */
+    val notes: String = ""
 )
 
 sealed interface UpdateCheckResult {
@@ -45,8 +50,31 @@ class UpdateChecker {
                     } else {
                         val updateAvailable = isRemoteNewer(tag, currentVersionName)
                         if (updateAvailable) {
+                            // Releases 里可能有多个资产，取第一个 .apk；
+                            // 拿不到就走网页，不能假装能下载
+                            var apkUrl: String? = null
+                            var apkSize = 0L
+                            val assets = json.optJSONArray("assets")
+                            if (assets != null) {
+                                for (index in 0 until assets.length()) {
+                                    val asset = assets.optJSONObject(index) ?: continue
+                                    val name = asset.optString("name")
+                                    if (name.endsWith(".apk", ignoreCase = true)) {
+                                        apkUrl = asset.optString("browser_download_url")
+                                            .takeIf { it.isNotBlank() }
+                                        apkSize = asset.optLong("size")
+                                        break
+                                    }
+                                }
+                            }
                             UpdateCheckResult.UpdateAvailable(
-                                release = ReleaseInfo(tagName = tag, htmlUrl = htmlUrl)
+                                release = ReleaseInfo(
+                                    tagName = tag,
+                                    htmlUrl = htmlUrl,
+                                    apkUrl = apkUrl,
+                                    apkSizeBytes = apkSize,
+                                    notes = json.optString("body").orEmpty()
+                                )
                             )
                         } else {
                             UpdateCheckResult.UpToDate

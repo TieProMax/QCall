@@ -197,11 +197,10 @@ fun DashboardScreen(
         label = "actionContent"
     )
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-    ) {
+    // 这里曾经铺了一层 surfaceContainerLowest（近白），把外层 appBackdrop 的
+    // 四角柔光完全盖住了，所以真机看起来是一块死白底、卡片浮不起来。
+    // 背景交给最外层的 appBackdrop，这一层必须是透明的。
+    Box(modifier = Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -223,20 +222,29 @@ fun DashboardScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Column {
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = stringResource(R.string.app_title),
-                                style = MaterialTheme.typography.displayMedium,
+                                style = MaterialTheme.typography.headlineLarge,
                                 fontWeight = FontWeight.ExtraBold,
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                // 复用引导页那句副标题：已经在 36 个语种里翻好了，
+                                // 不用为一行说明再补一轮翻译
+                                text = stringResource(R.string.onboarding_subtitle),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                         }
                         AnimatedIcon(
                             imageVector = Icons.Outlined.Settings,
                             contentDescription = stringResource(R.string.cd_open_settings),
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(14.dp),
                             backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            tint = MaterialTheme.colorScheme.onSurface,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             onClick = onOpenSettings
                         )
                     }
@@ -285,10 +293,10 @@ fun DashboardScreen(
                         .padding(innerPadding)
                         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                         .padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                        top = 8.dp,
-                        bottom = 120.dp
+                        top = 6.dp,
+                        bottom = 24.dp
                     )
                 ) {
                     item {
@@ -326,7 +334,7 @@ fun DashboardScreen(
                         if (!state.isTimerRunning && !hasCallerNumber) {
                             Surface(
                                 tonalElevation = 1.dp,
-                                shape = RoundedCornerShape(24.dp),
+                                shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
                                 color = MaterialTheme.colorScheme.errorContainer
                             ) {
                                 Text(
@@ -396,7 +404,7 @@ fun DashboardScreen(
                         if (!viewModel.canScheduleExactAlarms()) {
                             Surface(
                                 tonalElevation = 1.dp,
-                                shape = RoundedCornerShape(32.dp),
+                                shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
                                 color = MaterialTheme.colorScheme.errorContainer
                             ) {
                                 Column(
@@ -451,7 +459,7 @@ fun DashboardScreen(
                         if (state.statusMessage.isNotBlank()) {
                             Surface(
                                 tonalElevation = 1.dp,
-                                shape = RoundedCornerShape(32.dp),
+                                shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
                                 color = MaterialTheme.colorScheme.surfaceContainer
                             ) {
                                 Text(
@@ -468,7 +476,7 @@ fun DashboardScreen(
                         if (!state.hasRequiredPermissions || !accountReady) {
                             Surface(
                                 tonalElevation = 1.dp,
-                                shape = RoundedCornerShape(32.dp),
+                                shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
                                 color = MaterialTheme.colorScheme.errorContainer
                             ) {
                                 Text(
@@ -801,7 +809,7 @@ private fun CountdownPicker(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(22.dp))
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(vertical = 16.dp, horizontal = 12.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
@@ -845,7 +853,7 @@ private fun ExactTimePicker(
         modifier = Modifier
             .fillMaxWidth()
             .bounceClick(onClick = { showDialog = true }),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(22.dp),
         color = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Row(
@@ -885,7 +893,7 @@ private fun ExactTimePicker(
         )
         Dialog(onDismissRequest = { showDialog = false }) {
             Surface(
-                shape = RoundedCornerShape(36.dp),
+                shape = RoundedCornerShape(30.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 tonalElevation = 6.dp
             ) {
