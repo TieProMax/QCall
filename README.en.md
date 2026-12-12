@@ -31,27 +31,26 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 - **In-app full-screen call** (v2.20): no calling account needed. Blurred wallpaper background, follows system dark mode, font scale and screen ratio, so no per-brand code is required. Background and lock-screen delivery uses a full-screen notification.
 - **Custom caller details:** choose a display name, number or private-number presentation; saved contacts can be removed from the quick list.
 - **Audio playback:** play a selected audio file after answering.
-- **Interactive voice menus (IVR):** assign audio to keypad digits, including nested menus.
 - **Alarm mode:** use a simulated call as a reminder, with snooze.
-- **Quick triggers:** launch saved presets via shortcuts, quick settings tiles or accessibility controls.
+- **Quick triggers:** launch saved presets via shortcuts and quick settings tiles.
 - **Virtual SMS:** create simulated conversations with a selectable received/sent direction and a custom timestamp (that exact time is written to the system database); written messages stay unread; edit or delete single messages, or delete a whole conversation.
 - **Contact picker:** pick a number from the system contacts; only the name and number are read, nothing is modified.
-- **35 languages:** the interface follows the system language; all 477 strings are translated.
-- **Automation:** supports Tasker, MacroDroid and ADB broadcast integration.
+- **35 languages:** the interface follows the system language; all strings are translated.
 - **Consistent visual language** (v2.24): the brand colour is fixed to mint and no longer sampled from the wallpaper (Android 12+ used to recolour the whole app per wallpaper, so the same build looked different on every phone). A very light four-corner glow sits behind the content so white cards lift off the surface; corner radii follow one concentric scale of 28 / 22 / 18 / 14; the primary action and the bottom navigation carry a same-colour shadow. Light and dark mode are still followed.
 - **In-app updates** (v2.25): when a newer release is found the dialog downloads the APK itself, verifies package name and signing certificate, then hands it to the system installer. If the network stalls, one tap opens the Releases page instead, so you never have to hunt for the download in a browser.
 - **New icon** (v2.25): a Q ring, tail and handset engraved into a mint glow. All three adaptive layers are present (background, foreground, monochrome), and the Android 13 themed icon falls back to a clean Q silhouette.
 - **Three timing modes** (v2.26): the timing card is split into Now / In a bit / Set time. Now rings immediately with no duration to pick; In a bit is a single row of times from 10 seconds to 30 minutes that you drag sideways; Set time opens the custom panel.
 - **Quick trigger entry points** (since v2.26): the notification tile and the home-screen shortcut. On Android 13 and newer the system confirmation dialog opens directly; when no preset exists QCall first guides you to create one, because a tile runs a preset.
 - **Dual-platform releases with automatic source selection** (v2.27 / v3.0): source and releases are mirrored to [GitHub](https://github.com/TieProMax/QCall) and [Gitee](https://gitee.com/TieProMax/qcall) with identical version numbers and APKs. Update checks query both platforms in parallel and take whichever answers first, so a slow mirror never costs the user a timeout. Before downloading, QCall pulls a short sample (about 384KB) from each route, measures the real throughput and downloads from the faster one, falling back to the other route automatically if it drops mid-transfer. The dialog shows which route is in use.
-- **Settings rebuilt** (v3.0): grouped as Calling / After answering / Messages / Language & appearance / About / Automation, one card per group with hairline dividers and the current value on the right (in-app full screen, silent, 45s, on...). One tap per row, no drill-down.
+- **Settings rebuilt** (v3.0): grouped as Calling / After answering / Messages / Language & appearance / About, one card per group with hairline dividers and the current value on the right (in-app full screen, silent, 45s, on...). One tap per row, no drill-down.
 - **Manual light/dark choice** (v3.0): follow system, day or night, plus a moon button next to the title that flips instantly without a restart.
 - **Centred primary action** (v3.0): the "Schedule call" label and the line under it (ring countdown or the scheduled time) are centred in the button, with the phone icon floating at the left.
 - **Compact contact card + pin icon** (v3.0.1): the dashboard contact card shrank from 162dp to 76dp and the round avatar is gone, so the timing question and the primary button fit on the first screen. The ambiguous star became a pushpin — outline = not pinned, filled = pinned to the dashboard.
 - **Two repository buttons** (v3.0.1): the repository row under Settings → About is now two equal-width buttons, GitHub and Gitee, instead of a row that only opened GitHub.
 - **Two build flavours** (v3.0.1): the same source produces a `direct` build (in-app updates) and a `store` build (no networking), both signed with the same key.
-- **Four-item navigation + direct audio entry** (v3.1.0, corrected in v3.1.1): the bottom navigation is now Calls / Alarms / SMS / Settings with the icon above the label; the top-right gear is removed so Settings has a single entry point. Tapping the audio card opens the "audio after answer" picker (silent / audio file / custom IVR keys) directly, without digging through Settings. v3.1.1 makes this a pop-up on the dashboard itself, so Settings is never opened at all.
+- **Four-item navigation + direct audio entry** (v3.1.0, corrected in v3.1.1): the bottom navigation is now Calls / Alarms / SMS / Settings with the icon above the label; the top-right gear is removed so Settings has a single entry point. Tapping the audio card opens the "audio after answer" picker directly, without digging through Settings. v3.1.1 makes this a pop-up on the dashboard itself, so Settings is never opened at all.
 - **Automatic install handoff** (v3.1.2): after an in-app update is downloaded and signature-verified, the system installer opens automatically. If "install unknown apps" permission is not yet granted, it first opens the permission page and resumes the install on return. Android's security model still requires you to confirm "Install" in the system dialog — fully silent installs are not possible.
+- **Keypad IVR / automation API / accessibility service removed** (v3.2.0): the answer-audio picker now offers only Silent / Audio file; the external broadcast trigger and the accessibility quick-trigger service are gone, and related wording no longer appears in the UI. Quick Settings tiles, home-screen shortcuts and preset management are kept; the former "Automation" sub-page is gone and its two cards moved into the main settings list. Users who had selected keypad IVR fall back automatically after upgrading.
 - **Full contact names** (v3.1.0): the remove and pin buttons moved to their own row at the top of the contact card, leaving the whole width below for the name across up to two lines — long names are no longer cut off with an ellipsis.
 
 ## Screenshots
@@ -74,10 +73,6 @@ Older device screenshots and the demo video are in [Screenshots/](Screenshots/).
 Compatibility varies by device and Android version. Some devices may require additional setup described in the app.
 
 **Virtual SMS:** writing simulated messages into the system Messages database requires QCall to be the default SMS app. Saving a message from the SMS tab opens the system confirmation dialog; one tap is enough. Alternatively choose QCall under Settings → Default apps → SMS. While QCall holds the role it relays real incoming texts (notification plus inbox delivery) — **switch the role back to your original Messages app before uninstalling, or texts will not arrive**. Known limits: MMS received during that period is only announced, its content is not saved; editing or deleting an existing system record only works while QCall still holds the role.
-
-## Automation
-
-The existing broadcast action is `com.upnp.fakeCall.TRIGGER`. Optional parameters are `caller_name` (String), `caller_number` (String), and `delay` (Int, seconds). The original application ID is retained for compatibility.
 
 ## QCall changes
 
