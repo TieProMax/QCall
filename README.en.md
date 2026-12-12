@@ -18,6 +18,8 @@ Since v2.20 there are **two ways to present a call**. Pick one in the first-run 
 - **In-app full screen** (default): QCall draws its own full-screen call screen (blurred wallpaper, dimmed, large white text) without registering a calling account, so it also works on devices that refuse to enable one. Sizes, font scale and dark mode adapt to the current phone. It works right after install; no calling account required.
 - **System phone app**: registers a Telecom calling account, so answering, declining and the call log behave exactly like a real call. Switching to it registers the account and opens the system calling-accounts page, where QCall just needs to be enabled.
 
+Since v3.0.1 there are **two builds**: the direct build (from GitHub / Gitee, with in-app updates) and the store build (for app marketplaces, with no network calls, declared as an offline app). Calls and SMS work identically in both; only the upgrade path differs — in-app for the direct build, through the store for the other.
+
 Since v2.11 it also includes a **virtual SMS** module: compose simulated messages with a chosen direction and timestamp, and write them into the system Messages database. Once QCall is set as the default SMS app, it also relays real incoming texts (notification plus normal delivery to the inbox).
 
 ## Features
@@ -42,10 +44,13 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 - **Settings rebuilt** (v3.0): grouped as Calling / After answering / Messages / Language & appearance / About / Automation, one card per group with hairline dividers and the current value on the right (in-app full screen, silent, 45s, on...). One tap per row, no drill-down.
 - **Manual light/dark choice** (v3.0): follow system, day or night, plus a moon button next to the title that flips instantly without a restart.
 - **Centred primary action** (v3.0): the "Schedule call" label and the line under it (ring countdown or the scheduled time) are centred in the button, with the phone icon floating at the left.
+- **Compact contact card + pin icon** (v3.0.1): the dashboard contact card shrank from 162dp to 76dp and the round avatar is gone, so the timing question and the primary button fit on the first screen. The ambiguous star became a pushpin — outline = not pinned, filled = pinned to the dashboard.
+- **Two repository buttons** (v3.0.1): the repository row under Settings → About is now two equal-width buttons, GitHub and Gitee, instead of a row that only opened GitHub.
+- **Two build flavours** (v3.0.1): the same source produces a `direct` build (in-app updates) and a `store` build (no networking), both signed with the same key.
 
 ## Screenshots
 
-Current interface (v3.0, rendered from the design source at 373x832):
+Interface rendered from the v3.0 design source (373x832); v3.0.1 further compacted the contact card and replaced the star with a pushpin:
 
 | Dashboard | Incoming call | Messages |
 | --- | --- | --- |
@@ -55,7 +60,7 @@ Older device screenshots and the demo video are in [Screenshots/](Screenshots/).
 
 ## Download and setup
 
-1. Download the latest APK from [GitHub Releases](https://github.com/TieProMax/QCall/releases/latest) or [Gitee Releases](https://gitee.com/TieProMax/qcall/releases) (faster in mainland China).
+1. Download the latest APK from [GitHub Releases](https://github.com/TieProMax/QCall/releases/latest) or [Gitee Releases](https://gitee.com/TieProMax/qcall/releases) (faster in mainland China). These are the direct builds with in-app updates; marketplace builds have no in-app updates and upgrade through the store instead. Both use the same signing key and can overwrite each other.
 2. Install on Android 6.0 or newer.
 3. Follow the in-app setup guide, grant the required permissions and enable the app's calling account in system settings.
 4. Create a call preset and test it on your device.
