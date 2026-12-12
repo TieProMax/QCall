@@ -6,7 +6,8 @@
 
 简体中文 · [English](README.en.md)
 
-[![下载 APK](https://img.shields.io/badge/下载-APK-brightgreen?style=for-the-badge)](https://github.com/TieProMax/QCall/releases/latest)
+[![GitHub 下载](https://img.shields.io/badge/GitHub-下载-brightgreen?style=for-the-badge)](https://github.com/TieProMax/QCall/releases/latest)
+[![Gitee 下载](https://img.shields.io/badge/Gitee-下载-orange?style=for-the-badge)](https://gitee.com/TieProMax/qcall/releases)
 [![GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue?style=for-the-badge)](LICENSE)
 
 </div>
@@ -154,4 +155,4 @@ adb shell am broadcast -a com.upnp.fakeCall.TRIGGER -p com.upnp.fakeCall --es ca
 
 ## 问题反馈
 
-遇到问题或有功能建议，请在 [GitHub Issues](https://github.com/TieProMax/QCall/issues) 提出。
+遇到问题或有功能建议，任选一个平台提出：[GitHub Issues](https://github.com/TieProMax/QCall/issues) 或 [Gitee Issues](https://gitee.com/TieProMax/qcall/issues)。两边的反馈都会看。

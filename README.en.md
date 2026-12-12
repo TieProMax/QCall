@@ -6,7 +6,8 @@
 
 [简体中文](README.md) · English
 
-[![Download APK](https://img.shields.io/badge/Download-APK-brightgreen?style=for-the-badge)](https://github.com/TieProMax/QCall/releases/latest)
+[![Download on GitHub](https://img.shields.io/badge/GitHub-Download-brightgreen?style=for-the-badge)](https://github.com/TieProMax/QCall/releases/latest)
+[![Download on Gitee](https://img.shields.io/badge/Gitee-Download-orange?style=for-the-badge)](https://gitee.com/TieProMax/qcall/releases)
 [![GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue?style=for-the-badge)](LICENSE)
 
 </div>
@@ -119,4 +120,4 @@ QCall is a modified version of [DDOneApps/Phony](https://github.com/DDOneApps/Ph
 
 The project is licensed under GNU GPL v3.0; see [LICENSE](LICENSE). Original copyright notices and licensing are retained. The application ID remains `com.upnp.fakeCall` for compatibility with calling accounts, shortcuts and automation.
 
-Report bugs or suggest features via [GitHub Issues](https://github.com/TieProMax/QCall/issues).
+Report bugs or suggest features via [GitHub Issues](https://github.com/TieProMax/QCall/issues) or [Gitee Issues](https://gitee.com/TieProMax/qcall/issues). Both are monitored.
