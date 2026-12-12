@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import java.time.DayOfWeek
+import java.time.LocalDate
 import java.time.ZonedDateTime
 
 object AlarmModeScheduler {
@@ -76,6 +77,14 @@ object AlarmModeScheduler {
     ): Long {
         val hour = alarm.hour.coerceIn(0, 23)
         val minute = alarm.minute.coerceIn(0, 59)
+
+        // 指定日期：只在这一天响一次，时间已经过去就返回 0（保存时会被拦下提示重选）。
+        if (alarm.oneShotDate.isNotBlank()) {
+            val date = runCatching { LocalDate.parse(alarm.oneShotDate.trim()) }.getOrNull() ?: return 0L
+            val candidate = date.atTime(hour, minute).atZone(now.zone)
+            return if (candidate.isAfter(now)) candidate.toInstant().toEpochMilli() else 0L
+        }
+
         val hasRepeat = alarm.repeatDays.isNotEmpty()
         var candidate = now
             .withHour(hour)
@@ -132,6 +141,7 @@ object AlarmModeScheduler {
             putExtra(AlarmModeAlarmReceiver.EXTRA_HOUR, alarm.hour)
             putExtra(AlarmModeAlarmReceiver.EXTRA_MINUTE, alarm.minute)
             putExtra(AlarmModeAlarmReceiver.EXTRA_REPEAT_DAYS, alarm.repeatDays.toIntArray())
+            putExtra(AlarmModeAlarmReceiver.EXTRA_ONESHOT_DATE, alarm.oneShotDate)
             putExtra(AlarmModeAlarmReceiver.EXTRA_MESSAGE_MODE, alarm.messageMode.name)
             putExtra(AlarmModeAlarmReceiver.EXTRA_TTS_MESSAGE, alarm.ttsMessage)
             putExtra(AlarmModeAlarmReceiver.EXTRA_REPEAT_TTS_MESSAGE, alarm.repeatTtsMessage)

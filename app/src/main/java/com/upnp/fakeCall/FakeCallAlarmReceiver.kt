@@ -49,12 +49,17 @@ class FakeCallAlarmReceiver : BroadcastReceiver() {
                 val providerName = intent?.getStringExtra(EXTRA_PROVIDER_NAME).orEmpty()
 
                 // 按用户选的"来电方式"分流：系统通话账户 or 应用内全屏界面。
-                CallTriggerRouter.trigger(
+                val triggered = CallTriggerRouter.trigger(
                     context = context,
                     callerName = callerName,
                     callerNumber = callerNumber,
                     providerName = providerName.ifBlank { context.getString(R.string.default_provider_name) }
                 )
+                if (!triggered) {
+                    // 没弹出来就得说一声：否则用户等到点什么都没发生，也没有任何线索。
+                    RuntimeAudioOverride.discardPending(context)
+                    CallFailureNotifier.notifyFailure(context)
+                }
             } finally {
                 if (wakeLock.isHeld) {
                     runCatching { wakeLock.release() }

@@ -35,4 +35,15 @@ object RuntimeAudioOverride {
             }
         }.apply()
     }
+
+    /**
+     * 丢弃还没被消费的一次性设置。
+     *
+     * 用在“这次没能谈成”的路径上：触发失败，或触发时已有通话在进行（新的一通被忽略）。
+     * 不清理的话，这批 key 会留到下一通普通来电，表现就是语音串了。
+     * 清空逻辑统一走 [InAppRuntimeConfig.consume]，避免两处 key 列表走偏。
+     */
+    fun discardPending(context: Context) {
+        InAppRuntimeConfig.consume(context.applicationContext)
+    }
 }

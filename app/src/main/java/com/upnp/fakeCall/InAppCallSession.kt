@@ -160,18 +160,22 @@ internal object AnswerPlaybackResolver {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val mode = prefs.getString(KEY_ANSWER_AUDIO_MODE, "").orEmpty()
         val uriString = prefs.getString(KEY_AUDIO_URI, "").orEmpty()
-        return when (mode) {
+
+        // mode 为空只可能是旧版本残留（升级前没写过这个键），按“有没有选过文件”推断。
+        // 只要已经是明确的静音档，就不能再因为还留着的 URI 播出声来——
+        // 用户从「音频文件」切回「静音」时，URI 是有意保留的（方便切回去），不能当成“还在播”。
+        val effectiveMode = if (mode.isBlank()) {
+            if (uriString.isNotBlank()) AnswerAudioMode.AUDIO_FILE.name else AnswerAudioMode.SILENT.name
+        } else {
+            mode
+        }
+        return when (effectiveMode) {
             AnswerAudioMode.AUDIO_FILE.name -> {
                 val uri = runCatching { Uri.parse(uriString) }.getOrNull()
                 if (uri != null && uriString.isNotBlank()) AnswerPlayback.Audio(uri) else AnswerPlayback.Silent
             }
 
-            else -> if (uriString.isNotBlank()) {
-                val uri = runCatching { Uri.parse(uriString) }.getOrNull()
-                if (uri != null) AnswerPlayback.Audio(uri) else AnswerPlayback.Silent
-            } else {
-                AnswerPlayback.Silent
-            }
+            else -> AnswerPlayback.Silent
         }
     }
 

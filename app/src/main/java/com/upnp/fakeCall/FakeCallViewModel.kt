@@ -20,6 +20,7 @@ import android.telecom.TelecomManager
 import android.util.Base64
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -169,6 +170,34 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
 
     init {
         _uiState.update { it.copy(callUiMode = CallUIModeSettings.load(application)) }
+
+        // 之前选过的录音可能已经被用户在文件管理器/相册里删掉了。
+        // 这里查一次：失效就降级成静音并提示重选——否则接听后只剩没声音，用户不知道为什么。
+        viewModelScope.launch(Dispatchers.IO) {
+            val state = uiState.value
+            if (state.answerAudioMode == AnswerAudioMode.AUDIO_FILE &&
+                state.selectedAudioUri.isNotBlank() &&
+                !isAudioUriReadable(state.selectedAudioUri)
+            ) {
+                prefs.edit().putString(KEY_ANSWER_AUDIO_MODE, AnswerAudioMode.SILENT.name).apply()
+                _uiState.update {
+                    it.copy(
+                        answerAudioMode = AnswerAudioMode.SILENT,
+                        statusMessage = str(R.string.status_audio_missing)
+                    )
+                }
+            }
+
+            // 后台触发失败时只发过通知；没给通知权限的机器发不出去，这里兜住。
+            val failedAt = CallFailureNotifier.consumePendingFailure(application)
+            if (failedAt > 0L) {
+                val clock = android.text.format.DateFormat.getTimeFormat(application)
+                    .format(java.util.Date(failedAt))
+                _uiState.update {
+                    it.copy(statusMessage = str(R.string.status_last_call_failed, clock))
+                }
+            }
+        }
         viewModelScope.launch {
             while (isActive) {
                 syncRunningTimerState()
@@ -237,6 +266,7 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             hour = now.hour,
             minute = now.minute,
             repeatDays = emptySet(),
+            oneShotDate = "",
             messageMode = if (state.selectedAudioUri.isBlank()) {
                 AlarmMessageMode.APP_VOICE_TTS
             } else {
@@ -260,6 +290,7 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             hour = alarm.hour,
             minute = alarm.minute,
             repeatDays = alarm.repeatDays,
+            oneShotDate = alarm.oneShotDate,
             messageMode = alarm.messageMode,
             ttsMessage = alarm.ttsMessage.ifBlank { str(R.string.alarm_tts_default_message) },
             repeatTtsMessage = alarm.repeatTtsMessage,
@@ -319,15 +350,23 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             hour = draft.hour.coerceIn(0, 23),
             minute = draft.minute.coerceIn(0, 59),
             snoozeMinutes = draft.snoozeMinutes.coerceIn(1, 30),
-            ttsMessage = draft.ttsMessage.trim()
+            ttsMessage = draft.ttsMessage.trim(),
+            oneShotDate = draft.oneShotDate.trim()
         )
+        val oneShot = normalizedDraft.oneShotDate
         return AlarmModeItem(
             id = alarmId,
             callerName = normalizedDraft.callerName,
             callerNumber = normalizedDraft.callerNumber,
             hour = normalizedDraft.hour,
             minute = normalizedDraft.minute,
-            repeatDays = normalizedDraft.repeatDays.filter { it in 1..7 }.toSet(),
+            // 指定日期与“每周重复”互斥：选了具体某天，就只响那一天。
+            repeatDays = if (oneShot.isNotBlank()) {
+                emptySet()
+            } else {
+                normalizedDraft.repeatDays.filter { it in 1..7 }.toSet()
+            },
+            oneShotDate = oneShot,
             messageMode = normalizedDraft.messageMode,
             ttsMessage = normalizedDraft.ttsMessage,
             repeatTtsMessage = normalizedDraft.repeatTtsMessage,
@@ -346,9 +385,51 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             return false
         }
 
+        // 已停用的条目只更新数据：不能因为编辑了一个关着的闹钟，就往系统里塞一个
+        // 界面显示“已关闭”、到点却会响的调度。
+        if (!item.enabled) {
+            AlarmModeScheduler.cancel(getApplication(), item.id)
+            val updated = AlarmModeRepository.upsert(
+                getApplication(),
+                item.copy(nextTriggerAtMillis = 0L)
+            )
+            _uiState.update {
+                it.copy(
+                    alarmModeItems = updated,
+                    statusMessage = str(
+                        R.string.status_alarm_saved_for,
+                        formatAlarmClockTime(item.hour, item.minute),
+                        formatAlarmRepeatDays(getApplication(), item.repeatDays)
+                    )
+                )
+            }
+            return true
+        }
+
+        // 先纯计算一遍：指定的日期/时间已经过去，在这里就能发现，此时还没碰旧闹钟。
+        if (AlarmModeScheduler.computeNextTriggerAtMillis(item) <= 0L) {
+            _uiState.update {
+                it.copy(
+                    statusMessage = str(
+                        if (item.oneShotDate.isNotBlank()) {
+                            R.string.status_alarm_time_passed
+                        } else {
+                            R.string.status_alarm_schedule_failed
+                        }
+                    )
+                )
+            }
+            return false
+        }
+
+        // 以下才有副作用。取消与重设之间若失败，必须把原来那份装回去：
+        // 否则结果就是“旧的被取消了、新的没设上”，而列表还显示着旧的下次时间。
         AlarmModeScheduler.cancel(getApplication(), item.id)
-        val triggerAtMillis = AlarmModeScheduler.schedule(getApplication(), item)
+        val triggerAtMillis = runCatching {
+            AlarmModeScheduler.schedule(getApplication(), item)
+        }.getOrDefault(0L)
         if (triggerAtMillis <= 0L) {
+            restorePreviousSchedule(item.id)
             _uiState.update { it.copy(statusMessage = str(R.string.status_alarm_schedule_failed)) }
             return false
         }
@@ -365,6 +446,13 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             )
         }
         return true
+    }
+
+    /** 保存闹钟中途失败时，把改动前的那份调度恢复回去，避免“旧闹钟被取消、新的没建上”。 */
+    private fun restorePreviousSchedule(alarmId: Long) {
+        val previous = AlarmModeRepository.find(getApplication(), alarmId) ?: return
+        if (!previous.enabled) return
+        runCatching { AlarmModeScheduler.schedule(getApplication(), previous) }
     }
 
     fun onAlarmModeEnabledChanged(alarmId: Long, enabled: Boolean) {
@@ -393,7 +481,17 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         val enabledItem = current.copy(enabled = true)
         val triggerAtMillis = AlarmModeScheduler.schedule(getApplication(), enabledItem)
         if (triggerAtMillis <= 0L) {
-            _uiState.update { it.copy(statusMessage = str(R.string.status_alarm_schedule_failed)) }
+            _uiState.update {
+                it.copy(
+                    statusMessage = str(
+                        if (enabledItem.oneShotDate.isNotBlank()) {
+                            R.string.status_alarm_time_passed
+                        } else {
+                            R.string.status_alarm_schedule_failed
+                        }
+                    )
+                )
+            }
             return
         }
         val updated = AlarmModeRepository.upsert(
@@ -659,6 +757,13 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
 
     fun onAudioFileSelected(uri: Uri?) {
         if (uri == null) {
+            return
+        }
+
+        // 选中的文件必须先能真的打开：有的文档提供方返回的 URI 出了选择器就失效，
+        // 存下去只会变成“接通后没声音、用户不知道为什么”。
+        if (!isAudioUriReadable(uri.toString())) {
+            _uiState.update { it.copy(statusMessage = str(R.string.status_audio_missing)) }
             return
         }
 
@@ -1069,11 +1174,18 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                 }
             } else if (alarm.nextTriggerAtMillis <= now + 1_000L) {
                 val next = AlarmModeScheduler.computeNextTriggerAtMillis(alarm)
-                if (next > 0L && next != alarm.nextTriggerAtMillis) {
-                    changed = true
-                    alarm.copy(nextTriggerAtMillis = next)
-                } else {
-                    alarm
+                when {
+                    next > 0L && next != alarm.nextTriggerAtMillis -> {
+                        changed = true
+                        alarm.copy(nextTriggerAtMillis = next)
+                    }
+                    // 指定日期的一次性闹钟错过了（关机、系统丢了广播）就收尾：
+                    // 否则列表会一直挂着“下次响铃 昨天 08:00”。
+                    next <= 0L && alarm.repeatDays.isEmpty() -> {
+                        changed = true
+                        alarm.copy(enabled = false, nextTriggerAtMillis = 0L)
+                    }
+                    else -> alarm
                 }
             } else {
                 alarm
@@ -1149,6 +1261,14 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         val minutes = state.customCountdownMinutes.coerceAtLeast(0)
         val seconds = state.customCountdownSeconds.coerceAtLeast(0)
         return minutes * 60 + seconds
+    }
+
+    /** 这个 URI 现在还能读吗（文件被删、授权失效都算不能读）。 */
+    private fun isAudioUriReadable(uriString: String): Boolean {
+        val uri = runCatching { Uri.parse(uriString) }.getOrNull() ?: return false
+        return runCatching {
+            getApplication<Application>().contentResolver.openAssetFileDescriptor(uri, "r")?.use { true } ?: false
+        }.getOrDefault(false)
     }
 
     private fun loadAnswerAudioMode(context: Context): AnswerAudioMode {

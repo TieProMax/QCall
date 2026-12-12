@@ -372,4 +372,18 @@
     <string name="privacy_dialog_link">Zobrazit celé zásady</string>
     <string name="privacy_dialog_agree">Souhlasím a pokračovat</string>
     <string name="privacy_dialog_disagree">Odmítnout a ukončit</string>
+    <string name="call_failed_channel_name">Call alerts</string>
+    <string name="call_failed_channel_description">Tells you when a scheduled call could not be shown.</string>
+    <string name="call_failed_title">Call didn\'t appear</string>
+    <string name="call_failed_text">This scheduled call was not shown. Check the calling account and notification permission, then try again.</string>
+    <string name="alarm_one_shot_date_label">Specific date</string>
+    <string name="alarm_one_shot_date_none">Not set (use repeat days)</string>
+    <string name="alarm_one_shot_date_helper">Rings once on that day only, no repeat.</string>
+    <string name="alarm_one_shot_on">Only %1$s</string>
+    <string name="status_alarm_time_passed">That date and time have passed. Pick a new one.</string>
+    <string name="status_audio_missing">The selected clip can no longer be found. Pick it again.</string>
+    <string name="cd_clear_date">Clear date</string>
+    <string name="contact_tag_pinned">Pinned</string>
+    <string name="contact_tag_recent">Recent</string>
+    <string name="status_last_call_failed">Last scheduled call (%1$s) did not appear. Check the calling account and notification permission.</string>
 </resources>

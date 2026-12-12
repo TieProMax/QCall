@@ -34,7 +34,9 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.AudioFile
 import androidx.compose.material.icons.outlined.Call
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Schedule
@@ -42,6 +44,8 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Snooze
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -52,6 +56,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -80,6 +85,7 @@ import com.upnp.fakeCall.ui.components.ExpressiveTextField
 import com.upnp.fakeCall.ui.components.SectionCard
 import com.upnp.fakeCall.ui.components.bounceClick
 import java.time.DayOfWeek
+import java.time.LocalDate
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -346,6 +352,7 @@ fun AlarmCreateScreen(
     }
     var draft by remember(editAlarmId) { mutableStateOf(initialDraft) }
     var showTimePicker by remember { mutableStateOf(false) }
+    var showDatePicker by remember { mutableStateOf(false) }
     val canSaveAlarm = draft.callerNumber.trim().isNotBlank()
 
     val audioPickerLauncher = rememberLauncherForActivityResult(
@@ -512,18 +519,83 @@ fun AlarmCreateScreen(
                             }
                         }
                     }
-                    WeekdaySelector(
-                        selectedDays = draft.repeatDays,
-                        onToggle = { day ->
-                            draft = draft.copy(
-                                repeatDays = if (draft.repeatDays.contains(day)) {
-                                    draft.repeatDays - day
-                                } else {
-                                    draft.repeatDays + day
-                                }
-                            )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.alarm_one_shot_date_label),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        if (draft.oneShotDate.isNotBlank()) {
+                            IconButton(
+                                onClick = { draft = draft.copy(oneShotDate = "") },
+                                modifier = Modifier.bounceClick()
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Close,
+                                    contentDescription = stringResource(R.string.cd_clear_date),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
-                    )
+                    }
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .bounceClick(onClick = { showDatePicker = true }),
+                        shape = RoundedCornerShape(22.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainer
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            AnimatedIcon(
+                                imageVector = Icons.Outlined.Event,
+                                contentDescription = null,
+                                shape = CircleShape,
+                                backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
+                                tint = MaterialTheme.colorScheme.onTertiaryContainer
+                            )
+                            Column {
+                                Text(
+                                    text = if (draft.oneShotDate.isBlank()) {
+                                        stringResource(R.string.alarm_one_shot_date_none)
+                                    } else {
+                                        formatOneShotDate(draft.oneShotDate)
+                                    },
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    text = stringResource(R.string.alarm_one_shot_date_helper),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                    // 指定日期与「每周重复」互斥：选了具体某天，就不必再选星期，直接收起来。
+                    if (draft.oneShotDate.isBlank()) {
+                        WeekdaySelector(
+                            selectedDays = draft.repeatDays,
+                            onToggle = { day ->
+                                draft = draft.copy(
+                                    repeatDays = if (draft.repeatDays.contains(day)) {
+                                        draft.repeatDays - day
+                                    } else {
+                                        draft.repeatDays + day
+                                    }
+                                )
+                            }
+                        )
+                    }
                 }
             }
 
@@ -705,6 +777,41 @@ fun AlarmCreateScreen(
             }
         }
     }
+    if (showDatePicker) {
+        val initialSelectedMillis = remember(draft.oneShotDate) {
+            runCatching {
+                LocalDate.parse(draft.oneShotDate).atStartOfDay(java.time.ZoneOffset.UTC).toInstant()
+                    .toEpochMilli()
+            }.getOrNull()
+        }
+        val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialSelectedMillis)
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerState.selectedDateMillis?.let { millis ->
+                            // DatePicker 给的是当天 UTC 零点，按 UTC 反解才能拿回用户点的那一天。
+                            val picked = Instant.ofEpochMilli(millis)
+                                .atZone(java.time.ZoneOffset.UTC)
+                                .toLocalDate()
+                            draft = draft.copy(oneShotDate = picked.toString(), repeatDays = emptySet())
+                        }
+                        showDatePicker = false
+                    }
+                ) {
+                    Text(stringResource(R.string.action_apply))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
 }
 
 @Composable
@@ -754,12 +861,25 @@ private fun formatAlarmTime(hour: Int, minute: Int, is24Hour: Boolean): String {
 }
 
 private fun alarmRepeatSummary(context: android.content.Context, alarm: AlarmModeItem): String {
+    if (alarm.oneShotDate.isNotBlank()) {
+        return context.getString(R.string.alarm_one_shot_on, formatOneShotDate(alarm.oneShotDate))
+    }
     if (alarm.repeatDays.isEmpty()) return context.getString(R.string.alarm_repeat_once)
     val locale = Locale.getDefault()
     val labels = alarm.repeatDays.sorted().map {
         DayOfWeek.of(it).getDisplayName(java.time.format.TextStyle.SHORT, locale)
     }
     return labels.joinToString(", ")
+}
+
+/** 把 "2026-12-20" 按当前语言写成「2026年12月20日」这种形式。 */
+private fun formatOneShotDate(value: String): String {
+    val date = runCatching { LocalDate.parse(value.trim()) }.getOrNull() ?: return value
+    val locale = Locale.getDefault()
+    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "yMMMd")
+    return runCatching {
+        date.format(DateTimeFormatter.ofPattern(pattern, locale))
+    }.getOrDefault(date.toString())
 }
 
 private fun formatNextTrigger(triggerAtMillis: Long): String {

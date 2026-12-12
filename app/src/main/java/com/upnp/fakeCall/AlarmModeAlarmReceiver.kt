@@ -44,6 +44,7 @@ class AlarmModeAlarmReceiver : BroadcastReceiver() {
                 val repeatTtsMessage = intent.getBooleanExtra(EXTRA_REPEAT_TTS_MESSAGE, false)
                 val customAudioUri = intent.getStringExtra(EXTRA_CUSTOM_AUDIO_URI).orEmpty()
                 val customAudioName = intent.getStringExtra(EXTRA_CUSTOM_AUDIO_NAME).orEmpty()
+                val oneShotDate = intent.getStringExtra(EXTRA_ONESHOT_DATE).orEmpty()
                 val snoozeEnabled = intent.getBooleanExtra(EXTRA_SNOOZE_ENABLED, false)
                 val snoozeMinutes = intent.getIntExtra(EXTRA_SNOOZE_MINUTES, 5).coerceIn(1, 30)
                 val speakerDefault = runCatching {
@@ -68,13 +69,18 @@ class AlarmModeAlarmReceiver : BroadcastReceiver() {
                     providerName = providerName
                 )
 
-                CallTriggerRouter.trigger(
+                val triggered = CallTriggerRouter.trigger(
                     context = context,
                     callerName = callerName,
                     callerNumber = callerNumber,
                     providerName = providerName.ifBlank { context.getString(R.string.default_provider_name) },
                     source = IncomingCallSource.ALARM
                 )
+                if (!triggered) {
+                    // 这次没能弹出（账户未启用、服务启动失败……）：清掉一次性语音，避免串到下一次来电。
+                    RuntimeAudioOverride.discardPending(context)
+                    CallFailureNotifier.notifyFailure(context)
+                }
 
                 val repeatDays = (intent.getIntArrayExtra(EXTRA_REPEAT_DAYS) ?: intArrayOf())
                     .toSet()
@@ -93,6 +99,7 @@ class AlarmModeAlarmReceiver : BroadcastReceiver() {
                     hour = intent.getIntExtra(EXTRA_HOUR, 8).coerceIn(0, 23),
                     minute = intent.getIntExtra(EXTRA_MINUTE, 0).coerceIn(0, 59),
                     repeatDays = repeatDays,
+                    oneShotDate = oneShotDate,
                     messageMode = messageMode,
                     ttsMessage = ttsMessage,
                     repeatTtsMessage = repeatTtsMessage,
@@ -186,6 +193,7 @@ class AlarmModeAlarmReceiver : BroadcastReceiver() {
         const val EXTRA_HOUR = "extra_alarm_hour"
         const val EXTRA_MINUTE = "extra_alarm_minute"
         const val EXTRA_REPEAT_DAYS = "extra_alarm_repeat_days"
+        const val EXTRA_ONESHOT_DATE = "extra_alarm_one_shot_date"
         const val EXTRA_MESSAGE_MODE = "extra_alarm_message_mode"
         const val EXTRA_TTS_MESSAGE = "extra_alarm_tts_message"
         const val EXTRA_REPEAT_TTS_MESSAGE = "extra_alarm_repeat_tts_message"

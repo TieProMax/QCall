@@ -85,6 +85,7 @@ object AlarmModeRepository {
                     put("hour", item.hour)
                     put("minute", item.minute)
                     put("repeatDays", JSONArray(item.repeatDays.sorted()))
+                    put("oneShotDate", item.oneShotDate)
                     put("messageMode", item.messageMode.name)
                     put("ttsMessage", item.ttsMessage)
                     put("repeatTtsMessage", item.repeatTtsMessage)
@@ -125,6 +126,7 @@ object AlarmModeRepository {
             hour = obj.optInt("hour", 8).coerceIn(0, 23),
             minute = obj.optInt("minute", 0).coerceIn(0, 59),
             repeatDays = repeatDays,
+            oneShotDate = obj.optString("oneShotDate").orEmpty().trim(),
             messageMode = messageMode,
             ttsMessage = obj.optString("ttsMessage").orEmpty(),
             repeatTtsMessage = obj.optBoolean("repeatTtsMessage", false),

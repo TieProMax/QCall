@@ -75,6 +75,10 @@ class InAppCallService : Service(), InAppCallSession.CommandHandler {
                 // 只把界面顶到最前，绝不能重启铃声或把接通状态打回来电态——
                 // 以前这里会重建状态并再开一个铃声，表现出来就是"接了以后铃声一直在响"。
                 if (InAppCallSession.current().active) {
+                    // 这一通被正在进行的通话吞掉了，界面不会重新弹。
+                    // 但它触发前已经写好了一次性语音设置（闹钟专用音频 / TTS），
+                    // 必须在这里丢弃，否则会留到下一通普通来电——用户听到的就是两通的语音串了。
+                    RuntimeAudioOverride.discardPending(this)
                     Log.i(TAG, "Duplicate start ignored; bringing the call screen forward")
                     openCallScreen()
                     return START_NOT_STICKY
@@ -532,11 +536,13 @@ class InAppCallService : Service(), InAppCallSession.CommandHandler {
             source: IncomingCallSource = IncomingCallSource.CALL
         ): Boolean {
             val anonymous = callerNumber.trim().isEmpty() && callerName.trim().isEmpty()
+            val prefs = context.getSharedPreferences("fake_call_prefs", Context.MODE_PRIVATE)
+            // 闹钟模式有自己的响铃时长（设置页「闹钟响铃时长」，0 = 不限时，与默认行为一致）。
+            // 之前这里对闹钟固定传 0，导致设置里的时长在应用内模式下根本不生效，只能手动挂断。
             val timeout = if (source == IncomingCallSource.ALARM) {
-                0
+                prefs.getInt("alarm_ring_timeout_seconds", 0)
             } else {
-                context.getSharedPreferences("fake_call_prefs", Context.MODE_PRIVATE)
-                    .getInt("call_ring_timeout_seconds", 45)
+                prefs.getInt("call_ring_timeout_seconds", 45)
             }
             val intent = Intent(context, InAppCallService::class.java).apply {
                 action = ACTION_START

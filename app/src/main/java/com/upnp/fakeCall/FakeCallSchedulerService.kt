@@ -97,11 +97,8 @@ class FakeCallSchedulerService : Service() {
                             providerName = providerName.ifBlank { getString(R.string.default_provider_name) }
                         )
                         if (!triggered) {
-                            RuntimeAudioOverride.configureRuntimeAudioOverride(
-                                applicationContext,
-                                null,
-                                null
-                            )
+                            RuntimeAudioOverride.discardPending(applicationContext)
+                            CallFailureNotifier.notifyFailure(applicationContext)
                         }
                     } finally {
                         applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
