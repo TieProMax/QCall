@@ -94,6 +94,7 @@ import com.upnp.fakeCall.R
 import com.upnp.fakeCall.ScheduleKind
 import com.upnp.fakeCall.showAndroid6Dialog
 import com.upnp.fakeCall.ui.components.AnimatedIcon
+import com.upnp.fakeCall.ui.components.AnswerAudioPickerDialog
 import com.upnp.fakeCall.ui.components.AudioPreviewCard
 import com.upnp.fakeCall.ui.components.CallerInputCard
 import com.upnp.fakeCall.ui.components.ExpressiveCardShape
@@ -115,9 +116,6 @@ import kotlin.math.absoluteValue
 @Composable
 fun DashboardScreen(
     viewModel: FakeCallViewModel,
-    // 主页音频卡的「设置音频」入口：直接进设置页并定位到「接通之后」那一段，
-    // 不再让用户自己在一长串设置里翻找。
-    onOpenAudioSettings: () -> Unit,
     bottomFloatingInset: androidx.compose.ui.unit.Dp = 0.dp,
     modeNavigationBar: (@Composable () -> Unit)? = null
 ) {
@@ -126,6 +124,8 @@ fun DashboardScreen(
     val haptics = LocalHapticFeedback.current
 
     var showCustomSheet by rememberSaveable { mutableStateOf(false) }
+    // 主页音频卡点「选择音频」直接弹「接通后音频」选择框，不再跳设置页。
+    var showAnswerAudioPicker by rememberSaveable { mutableStateOf(false) }
     var sheetMode by rememberSaveable {
         mutableStateOf(
             if (state.scheduleKind == ScheduleKind.CUSTOM_EXACT) {
@@ -168,6 +168,15 @@ fun DashboardScreen(
         if (granted) {
             val intent = Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI)
             contactPickerLauncher.launch(intent)
+        }
+    }
+    // 「接通后音频」里选音频文件用；选完回到弹窗关闭。
+    val answerAudioPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            viewModel.onAudioFileSelected(uri)
+            showAnswerAudioPicker = false
         }
     }
     val actionLabel = if (state.isTimerRunning) stringResource(R.string.action_cancel_call) else stringResource(R.string.action_schedule_call)
@@ -225,7 +234,7 @@ fun DashboardScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         // 右上角齿轮已去掉：设置改走底部导航第 4 档，跟设计预览一致，
-                        // 也避免两处入口重复。音频卡另走 onOpenAudioSettings 直达音频区。
+                        // 也避免两处入口重复。音频卡点「选择音频」直接在本页弹选择框。
                         Column(modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 text = stringResource(R.string.app_title),
@@ -447,7 +456,8 @@ fun DashboardScreen(
                             helperText = audioPreview.helperText,
                             previewUri = audioPreview.previewUri,
                             primaryActionLabel = audioPreview.primaryActionLabel,
-                            onPrimaryAction = onOpenAudioSettings,
+                            // 直接弹「接通后音频」选择框，不跳设置页
+                            onPrimaryAction = { showAnswerAudioPicker = true },
                             secondaryActionLabel = audioPreview.secondaryActionLabel,
                             onSecondaryAction = audioPreview.secondaryAction
                         )
@@ -514,6 +524,32 @@ fun DashboardScreen(
             },
             onDismiss = { showCustomSheet = false }
         )
+
+        if (showAnswerAudioPicker) {
+            AnswerAudioPickerDialog(
+                currentMode = state.answerAudioMode,
+                selectedAudioName = state.selectedAudioName,
+                hasAudioFile = state.selectedAudioUri.isNotBlank(),
+                onSelectSilent = {
+                    viewModel.onAnswerAudioModeChange(AnswerAudioMode.SILENT)
+                    showAnswerAudioPicker = false
+                },
+                onSelectFileMode = {
+                    if (state.selectedAudioUri.isBlank()) {
+                        answerAudioPickerLauncher.launch(arrayOf("audio/*"))
+                    } else {
+                        viewModel.onAnswerAudioModeChange(AnswerAudioMode.AUDIO_FILE)
+                        showAnswerAudioPicker = false
+                    }
+                },
+                onPickFile = { answerAudioPickerLauncher.launch(arrayOf("audio/*")) },
+                onSelectCustomIvr = {
+                    viewModel.onAnswerAudioModeChange(AnswerAudioMode.CUSTOM_IVR)
+                    showAnswerAudioPicker = false
+                },
+                onDismiss = { showAnswerAudioPicker = false }
+            )
+        }
     }
 }
 

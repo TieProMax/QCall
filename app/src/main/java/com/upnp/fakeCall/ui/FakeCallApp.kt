@@ -297,8 +297,6 @@ fun FakeCallApp(
                 composable(route = ROUTE_DASHBOARD) {
                     DashboardScreen(
                         viewModel = viewModel,
-                        // 音频卡直达设置页并定位到「接通之后」音频区
-                        onOpenAudioSettings = { navController.navigate(settingsRoute(SETTINGS_FOCUS_AUDIO)) },
                         bottomFloatingInset = homeModeBarInset(),
                         modeNavigationBar = null
                     )
