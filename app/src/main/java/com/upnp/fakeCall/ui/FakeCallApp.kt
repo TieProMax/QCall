@@ -23,6 +23,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -47,6 +48,7 @@ import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Phone
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -100,6 +102,11 @@ private const val ROUTE_SMS = "sms"
 private const val ROUTE_ALARM_CREATE = "alarm_create"
 private const val ROUTE_ALARM_EDIT = "alarm_edit/{alarmId}"
 private const val ROUTE_SETTINGS = "settings"
+// 音频卡点进来时带 focus=audio，设置页据此自动滚到「接通之后」音频区
+private const val ARG_FOCUS = "focus"
+private const val SETTINGS_FOCUS_AUDIO = "audio"
+private fun settingsRoute(focus: String? = null): String =
+    if (focus == null) ROUTE_SETTINGS else "$ROUTE_SETTINGS?$ARG_FOCUS=$focus"
 private const val ARG_ALARM_ID = "alarmId"
 
 private fun alarmEditRoute(alarmId: Long): String = "alarm_edit/$alarmId"
@@ -290,8 +297,9 @@ fun FakeCallApp(
                 composable(route = ROUTE_DASHBOARD) {
                     DashboardScreen(
                         viewModel = viewModel,
-                        onOpenSettings = { navController.navigate(ROUTE_SETTINGS) },
-                        bottomFloatingInset = 76.dp,
+                        // 音频卡直达设置页并定位到「接通之后」音频区
+                        onOpenAudioSettings = { navController.navigate(settingsRoute(SETTINGS_FOCUS_AUDIO)) },
+                        bottomFloatingInset = homeModeBarInset(),
                         modeNavigationBar = null
                     )
                 }
@@ -347,9 +355,19 @@ fun FakeCallApp(
                     )
                 }
 
-                composable(route = ROUTE_SETTINGS) {
+                composable(
+                    route = ROUTE_SETTINGS,
+                    arguments = listOf(
+                        navArgument(ARG_FOCUS) {
+                            type = NavType.StringType
+                            defaultValue = ""
+                        }
+                    )
+                ) { entry ->
+                    val focus = entry.arguments?.getString(ARG_FOCUS).orEmpty()
                     SettingsScreen(
                         viewModel = viewModel,
+                        focusSection = focus,
                         onBack = {
                             if (!navController.popBackStack()) {
                                 navController.navigate(ROUTE_DASHBOARD) {
@@ -409,6 +427,13 @@ fun FakeCallApp(
                         if (currentRoute != ROUTE_SMS) {
                             navController.navigate(ROUTE_SMS) {
                                 popUpTo(ROUTE_DASHBOARD)
+                                launchSingleTop = true
+                            }
+                        }
+                    },
+                    onSelectSettings = {
+                        if (currentRoute != ROUTE_SETTINGS) {
+                            navController.navigate(ROUTE_SETTINGS) {
                                 launchSingleTop = true
                             }
                         }
@@ -516,7 +541,7 @@ private fun UpdateBanner(
  */
 @Composable
 private fun homeModeBarInset(): Dp =
-    12.dp + 12.dp + 46.dp +
+    12.dp + 12.dp + 56.dp +
         WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
 
 @Composable
@@ -524,11 +549,15 @@ private fun HomeModeNavigationBar(
     selectedRoute: String,
     onSelectDashboard: () -> Unit,
     onSelectAlarm: () -> Unit,
-    onSelectSms: () -> Unit
+    onSelectSms: () -> Unit,
+    onSelectSettings: () -> Unit
 ) {
+    // 底部四档：来电 / 闹钟 / 信息 / 设置，跟设计预览一致。
+    // 设置页本身不显示这条导航（它有返回箭头），所以第 4 档基本是"未选中"态。
     val selectedIndex = when (selectedRoute) {
         ROUTE_ALARM -> 1
         ROUTE_SMS -> 2
+        ROUTE_SETTINGS -> 3
         else -> 0
     }
 
@@ -559,7 +588,7 @@ private fun HomeModeNavigationBar(
                     .fillMaxWidth()
                     .padding(horizontal = 6.dp, vertical = 6.dp)
             ) {
-                val selectorWidth = maxWidth / 3
+                val selectorWidth = maxWidth / 4
                 val selectorOffsetTarget = selectorWidth * selectedIndex
                 val selectorOffset by animateDpAsState(
                     targetValue = selectorOffsetTarget,
@@ -574,8 +603,8 @@ private fun HomeModeNavigationBar(
                     modifier = Modifier
                         .offset(x = selectorOffset)
                         .width(selectorWidth)
-                        .height(46.dp),
-                    shape = RoundedCornerShape(22.dp),
+                        .height(56.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {}
 
@@ -600,6 +629,14 @@ private fun HomeModeNavigationBar(
                         icon = Icons.Outlined.Sms,
                         selected = selectedIndex == 2,
                         onClick = onSelectSms
+                    )
+                    ModeSwitchItem(
+                        modifier = Modifier.weight(1f),
+                        // 复用设置页标题词条，35 个语种都已有，不用再补翻译
+                        label = stringResource(R.string.settings_title),
+                        icon = Icons.Outlined.Settings,
+                        selected = selectedIndex == 3,
+                        onClick = onSelectSettings
                     )
                 }
             }
@@ -628,25 +665,28 @@ private fun ModeSwitchItem(
         label = "modeSwitchContent"
     )
 
-    Row(
+    // 设计预览是「图标在上、文字在下」，四项并排时竖排才放得下，
+    // 横排在窄屏上四项会被挤成一团。选中态整体高度 56dp。
+    Column(
         modifier = modifier
-            .height(46.dp)
-            .clip(RoundedCornerShape(22.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+            .height(56.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = contentColor
+            tint = contentColor,
+            modifier = Modifier.size(22.dp)
         )
         Text(
             text = label,
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.labelSmall,
             color = contentColor,
-            modifier = Modifier.padding(start = 8.dp)
+            maxLines = 1,
+            modifier = Modifier.padding(top = 3.dp)
         )
     }
 }

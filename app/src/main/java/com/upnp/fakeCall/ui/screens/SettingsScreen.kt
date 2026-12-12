@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -97,6 +98,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Button
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -151,12 +153,25 @@ fun SettingsScreen(
     viewModel: FakeCallViewModel,
     onBack: () -> Unit,
     onRequestPermissions: () -> Unit,
-    onOpenSetup: () -> Unit
+    onOpenSetup: () -> Unit,
+    // 从主页音频卡跳进来时传 "audio"，进入后自动滚到「接通之后」音频区；
+    // 底部导航进设置页时是空串，停在最上面。
+    focusSection: String = ""
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
+    // 主页音频卡跳进来时，进屏后滚到「接通之后」音频区。
+    // 这个版本的 animateScrollToItem 只认 index：音频 header 前面固定是
+    // 「权限提示（可能有）+ 通话服务 header + 通话服务 group」三项。
+    val listState = rememberLazyListState()
+    LaunchedEffect(focusSection) {
+        if (focusSection == "audio") {
+            val audioHeaderIndex = (if (state.hasRequiredPermissions) 0 else 1) + 3
+            listState.animateScrollToItem(index = audioHeaderIndex)
+        }
+    }
 
     val ivrConfig = state.ivrConfig
     val ivrNodes = ivrConfig?.nodes?.values?.sortedBy { it.title } ?: emptyList()
@@ -180,6 +195,13 @@ fun SettingsScreen(
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showProviderDialog by remember { mutableStateOf(false) }
     var showAnswerAudioDialog by remember { mutableStateOf(false) }
+    // 主页音频卡跳进来时，直接弹出「接通后音频」对话框，跟在设置页点那一行完全一样，
+    // 不用用户再自己找音频那一行。用户关掉弹窗后仍停留在设置页。
+    LaunchedEffect(focusSection) {
+        if (focusSection == "audio") {
+            showAnswerAudioDialog = true
+        }
+    }
     var showCallRingDialog by remember { mutableStateOf(false) }
     var showAlarmRingDialog by remember { mutableStateOf(false) }
     var showThemeDialog by remember { mutableStateOf(false) }
@@ -347,6 +369,7 @@ fun SettingsScreen(
                 label = "settingsSubmenuTransition"
             ) { submenu ->
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
@@ -454,7 +477,8 @@ fun SettingsScreen(
                     }
 
                     // ---------- 接通之后 ----------
-                    item {
+                    // key 供主页音频卡跳转后定位（animateScrollToItem(key=...)）
+                    item(key = "audio_section_header") {
                         SettingsSectionHeader(
                             title = stringResource(R.string.settings_section_after_call),
                             status = audioShort

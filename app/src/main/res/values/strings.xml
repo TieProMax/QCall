@@ -186,6 +186,8 @@
     <string name="label_caller_number">Caller number</string>
     <string name="action_select_contact">Select contact</string>
     <string name="selected_short">Selected</string>
+    <string name="contact_tag_pinned">Pinned</string>
+    <string name="contact_tag_recent">Recent</string>
     <string name="hint_shown_on_incoming_call">Shown on the incoming call screen.</string>
     <string name="timing_title">When should the call arrive</string>
     <string name="label_saved_presets">Saved presets</string>

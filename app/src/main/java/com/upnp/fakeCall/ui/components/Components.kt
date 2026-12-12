@@ -902,8 +902,8 @@ private fun ContactChip(
         tonalElevation = if (isSelected) 2.dp else 1.dp,
         modifier = modifier
             // 原来卡片里有个 58dp 的圆形头像，两列排下来整块 162dp，
-            // 把「什么时候来电话」和主按钮都挤到首屏外面去了；头像去掉后改 76dp 横条。
-            .height(76.dp)
+            // 把「什么时候来电话」和主按钮都挤到首屏外面去了；头像去掉后改横条。
+            .height(80.dp)
             .clip(RoundedCornerShape(22.dp))
             .graphicsLayer {
                 scaleX = scale
@@ -911,21 +911,23 @@ private fun ContactChip(
             }
             .clickable { onSelect(contact) }
     ) {
-        Box(
+        // 改成上下排布：按钮独占顶部一行靠右，名字放下面整行，
+        // 这样名字能用满整张卡的宽度，长名字不会再被按钮挤到省略号。
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 8.dp, vertical = 8.dp)
+                .padding(horizontal = 10.dp, vertical = 6.dp)
         ) {
             Row(
-                modifier = Modifier.align(Alignment.TopEnd),
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(2.dp)
+                horizontalArrangement = Arrangement.End
             ) {
                 // 这里用 Box + clickable 而不是 IconButton：M3 的 IconButton 会强制把
                 // 触控盒撑到 48dp，两个并排就是 96dp，比卡片内容区还宽，图标会被挤歪。
                 Box(
                     modifier = Modifier
-                        .size(24.dp)
+                        .size(20.dp)
                         .clip(CircleShape)
                         .clickable { onRequestRemove(contact) },
                     contentAlignment = Alignment.Center
@@ -933,13 +935,13 @@ private fun ContactChip(
                     androidx.compose.material3.Icon(
                         imageVector = Icons.Outlined.Close,
                         contentDescription = stringResource(R.string.cd_remove_contact),
-                        modifier = Modifier.size(16.dp),
+                        modifier = Modifier.size(14.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 Box(
                     modifier = Modifier
-                        .size(24.dp)
+                        .size(20.dp)
                         .clip(CircleShape)
                         .clickable { onTogglePinned(contact) },
                     contentAlignment = Alignment.Center
@@ -965,28 +967,32 @@ private fun ContactChip(
 
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    // 右上角两个 24dp 按钮是常驻的，文字要提前让开，
-                    // 否则名字长一点就钻到图标底下
-                    .padding(end = 52.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+                    .fillMaxWidth()
+                    .weight(1f),
+                verticalArrangement = Arrangement.Bottom,
                 horizontalAlignment = Alignment.Start
             ) {
                 Text(
                     text = contact.displayName,
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (isSelected) {
-                    Text(
-                        text = stringResource(R.string.selected_short),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        maxLines = 1
-                    )
-                }
+                // 设计预览里联系人卡是「名字 + 固定/最近」两行，比原来的「已选择」更简洁好懂。
+                // 选中的反馈交给卡片边框和底色，不再单独占一行文字。
+                Text(
+                    text = stringResource(
+                        if (isPinned) R.string.contact_tag_pinned else R.string.contact_tag_recent
+                    ),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    maxLines = 1
+                )
             }
         }
     }

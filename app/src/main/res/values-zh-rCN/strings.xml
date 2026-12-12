@@ -176,6 +176,8 @@
     <string name="label_caller_number">来电号码</string>
     <string name="action_select_contact">选择联系人</string>
     <string name="selected_short">已选择</string>
+    <string name="contact_tag_pinned">固定</string>
+    <string name="contact_tag_recent">最近</string>
     <string name="hint_shown_on_incoming_call">显示在来电界面上。</string>
     <string name="timing_title">什么时候来这通电话</string>
     <string name="label_saved_presets">已保存的预设</string>

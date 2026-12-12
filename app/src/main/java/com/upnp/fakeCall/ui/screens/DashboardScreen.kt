@@ -115,7 +115,9 @@ import kotlin.math.absoluteValue
 @Composable
 fun DashboardScreen(
     viewModel: FakeCallViewModel,
-    onOpenSettings: () -> Unit,
+    // 主页音频卡的「设置音频」入口：直接进设置页并定位到「接通之后」那一段，
+    // 不再让用户自己在一长串设置里翻找。
+    onOpenAudioSettings: () -> Unit,
     bottomFloatingInset: androidx.compose.ui.unit.Dp = 0.dp,
     modeNavigationBar: (@Composable () -> Unit)? = null
 ) {
@@ -222,7 +224,9 @@ fun DashboardScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        // 右上角齿轮已去掉：设置改走底部导航第 4 档，跟设计预览一致，
+                        // 也避免两处入口重复。音频卡另走 onOpenAudioSettings 直达音频区。
+                        Column(modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 text = stringResource(R.string.app_title),
                                 style = MaterialTheme.typography.headlineLarge,
@@ -239,14 +243,6 @@ fun DashboardScreen(
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                         }
-                        AnimatedIcon(
-                            imageVector = Icons.Outlined.Settings,
-                            contentDescription = stringResource(R.string.cd_open_settings),
-                            shape = RoundedCornerShape(14.dp),
-                            backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            onClick = onOpenSettings
-                        )
                     }
                 },
                 bottomBar = {
@@ -451,7 +447,7 @@ fun DashboardScreen(
                             helperText = audioPreview.helperText,
                             previewUri = audioPreview.previewUri,
                             primaryActionLabel = audioPreview.primaryActionLabel,
-                            onPrimaryAction = onOpenSettings,
+                            onPrimaryAction = onOpenAudioSettings,
                             secondaryActionLabel = audioPreview.secondaryActionLabel,
                             onSecondaryAction = audioPreview.secondaryAction
                         )
