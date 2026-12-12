@@ -20,9 +20,6 @@ import android.telecom.TelecomManager
 import android.util.Base64
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.upnp.fakeCall.ivr.IvrConfig
-import com.upnp.fakeCall.ivr.IvrConfigStore
-import com.upnp.fakeCall.ivr.IvrNode
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -77,8 +74,7 @@ data class SimProviderOption(
 
 enum class AnswerAudioMode {
     SILENT,
-    AUDIO_FILE,
-    CUSTOM_IVR
+    AUDIO_FILE
 }
 
 data class FakeCallUiState(
@@ -100,7 +96,6 @@ data class FakeCallUiState(
     val customExactHour: Int = 14,
     val customExactMinute: Int = 45,
     val customPresets: List<CustomPreset> = emptyList(),
-    val ivrConfig: IvrConfig? = null,
     val answerAudioMode: AnswerAudioMode = AnswerAudioMode.SILENT,
     val selectedAudioUri: String = "",
     val selectedAudioName: String = "",
@@ -118,7 +113,6 @@ data class FakeCallUiState(
     val callRingTimeoutSeconds: Int = 45,
     val alarmRingTimeoutSeconds: Int = 0,
     val alarmModeItems: List<AlarmModeItem> = emptyList(),
-    val ivrKeyBroadcastKeys: Set<Char> = emptySet(),
     val startupUpdate: ReleaseInfo? = null
 )
 
@@ -129,8 +123,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
 
     private val telecomHelper = TelecomHelper(application)
     private val prefs = application.getSharedPreferences(PREFS_NAME, 0)
-    private val ivrStore = IvrConfigStore()
-    private val initialIvrKeyBroadcastKeys = IvrKeyPressBroadcastSettings.load(application)
     private val updateChecker = UpdateChecker()
     private val quickTriggerDefaults = QuickTriggerManager.loadDefaults(application)
     private val quickTriggerPresets = QuickTriggerManager.loadPresets(application)
@@ -167,7 +159,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             customExactHour = prefs.getInt(KEY_CUSTOM_EXACT_HOUR, 14),
             customExactMinute = prefs.getInt(KEY_CUSTOM_EXACT_MINUTE, 45),
             customPresets = parseCustomPresets(prefs.getString(KEY_CUSTOM_PRESETS, "").orEmpty()),
-            ivrConfig = ivrStore.load(application),
             answerAudioMode = loadAnswerAudioMode(application),
             selectedAudioUri = prefs.getString(KEY_AUDIO_URI, "").orEmpty(),
             selectedAudioName = prefs.getString(KEY_AUDIO_NAME, application.getString(R.string.default_audio_name)).orEmpty(),
@@ -182,8 +173,7 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                 .coerceAtLeast(0),
             alarmRingTimeoutSeconds = prefs.getInt(KEY_ALARM_RING_TIMEOUT_SECONDS, DEFAULT_ALARM_RING_TIMEOUT_SECONDS)
                 .coerceAtLeast(0),
-            alarmModeItems = initialAlarmModeItems,
-            ivrKeyBroadcastKeys = initialIvrKeyBroadcastKeys
+            alarmModeItems = initialAlarmModeItems
         )
     )
     val uiState: StateFlow<FakeCallUiState> = _uiState.asStateFlow()
@@ -869,110 +859,10 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                     when (mode) {
                         AnswerAudioMode.SILENT -> R.string.status_answer_audio_silent
                         AnswerAudioMode.AUDIO_FILE -> R.string.status_answer_audio_file
-                        AnswerAudioMode.CUSTOM_IVR -> R.string.status_answer_audio_custom_ivr
                     }
                 )
             )
         }
-    }
-
-
-    fun addIvrNode(title: String) {
-        val safeTitle = title.trim().ifBlank { str(R.string.default_ivr_node_title) }
-        updateIvrConfig { config ->
-            val id = UUID.randomUUID().toString()
-            val node = IvrNode(id = id, title = safeTitle)
-            val nodes = config?.nodes?.toMutableMap() ?: mutableMapOf()
-            nodes[id] = node
-            val root = config?.rootId ?: id
-            IvrConfig(rootId = root, nodes = nodes)
-        }
-    }
-
-    fun setIvrRoot(nodeId: String) {
-        updateIvrConfig { config ->
-            val nodes = config?.nodes ?: return@updateIvrConfig config
-            if (!nodes.containsKey(nodeId)) return@updateIvrConfig config
-            config.copy(rootId = nodeId)
-        }
-    }
-
-    fun removeIvrNode(nodeId: String) {
-        updateIvrConfig { config ->
-            val current = config ?: return@updateIvrConfig null
-            if (!current.nodes.containsKey(nodeId)) return@updateIvrConfig current
-
-            val remaining = current.nodes.toMutableMap().apply { remove(nodeId) }
-            val cleaned = remaining.mapValues { (_, node) ->
-                node.copy(routes = node.routes.filterValues { it != nodeId })
-            }
-
-            val newRoot = if (current.rootId == nodeId) {
-                cleaned.keys.firstOrNull().orEmpty()
-            } else {
-                current.rootId
-            }
-
-            if (cleaned.isEmpty() || newRoot.isBlank()) null else IvrConfig(newRoot, cleaned)
-        }
-    }
-
-    fun onIvrNodeAudioSelected(nodeId: String, uri: Uri?) {
-        if (uri == null) return
-        val app = getApplication<Application>()
-        val resolver = app.contentResolver
-
-        runCatching {
-            resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-
-        val label = resolveDisplayName(uri)
-
-        updateIvrConfig { config ->
-            val current = config ?: return@updateIvrConfig config
-            val node = current.nodes[nodeId] ?: return@updateIvrConfig current
-            val updated = node.copy(audioUri = uri.toString(), audioLabel = label)
-            val nodes = current.nodes.toMutableMap().apply { put(nodeId, updated) }
-            current.copy(nodes = nodes)
-        }
-    }
-
-    fun clearIvrNodeAudio(nodeId: String) {
-        updateIvrConfig { config ->
-            val current = config ?: return@updateIvrConfig config
-            val node = current.nodes[nodeId] ?: return@updateIvrConfig current
-            val updated = node.copy(audioUri = "", audioLabel = "")
-            val nodes = current.nodes.toMutableMap().apply { put(nodeId, updated) }
-            current.copy(nodes = nodes)
-        }
-    }
-
-    fun addIvrRoute(parentId: String, digit: Char, childId: String) {
-        if (digit == '0') return
-        updateIvrConfig { config ->
-            val current = config ?: return@updateIvrConfig config
-            val parent = current.nodes[parentId] ?: return@updateIvrConfig current
-            if (!current.nodes.containsKey(childId)) return@updateIvrConfig current
-            val updated = parent.copy(routes = parent.routes.toMutableMap().apply { put(digit, childId) })
-            val nodes = current.nodes.toMutableMap().apply { put(parentId, updated) }
-            current.copy(nodes = nodes)
-        }
-    }
-
-    fun removeIvrRoute(parentId: String, digit: Char) {
-        updateIvrConfig { config ->
-            val current = config ?: return@updateIvrConfig config
-            val parent = current.nodes[parentId] ?: return@updateIvrConfig current
-            if (!parent.routes.containsKey(digit)) return@updateIvrConfig current
-            val updated = parent.copy(routes = parent.routes.toMutableMap().apply { remove(digit) })
-            val nodes = current.nodes.toMutableMap().apply { put(parentId, updated) }
-            current.copy(nodes = nodes)
-        }
-    }
-
-    fun onIvrKeyBroadcastEnabledChange(key: Char, enabled: Boolean) {
-        val updated = IvrKeyPressBroadcastSettings.setEnabled(getApplication(), key, enabled)
-        _uiState.update { it.copy(ivrKeyBroadcastKeys = updated) }
     }
 
     fun saveProvider() {
@@ -1396,12 +1286,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    private fun updateIvrConfig(transform: (IvrConfig?) -> IvrConfig?) {
-        val updated = transform(uiState.value.ivrConfig)
-        ivrStore.save(getApplication(), updated)
-        _uiState.update { it.copy(ivrConfig = updated) }
-    }
-
     private fun saveQuickTriggerDefaults(state: FakeCallUiState) {
         val existingDefaults = QuickTriggerManager.loadDefaults(getApplication())
         QuickTriggerManager.saveDefaults(
@@ -1444,18 +1328,11 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
     private fun loadAnswerAudioMode(context: Context): AnswerAudioMode {
         val selectedAudioUri = prefs.getString(KEY_AUDIO_URI, "").orEmpty()
         val storedMode = prefs.getString(KEY_ANSWER_AUDIO_MODE, "").orEmpty()
+        // 旧版本可能存过 CUSTOM_IVR（该模式已移除）：valueOf 失败就按"有没有选过音频"回退
         val parsedMode = runCatching { AnswerAudioMode.valueOf(storedMode) }.getOrNull()
-        val legacyMode = if (parsedMode == null) {
-            val ivrConfig = ivrStore.load(context)
-            val rootNode = ivrConfig?.nodes?.get(ivrConfig.rootId)
-            when {
-                rootNode?.audioUri?.isNotBlank() == true -> AnswerAudioMode.CUSTOM_IVR
-                selectedAudioUri.isNotBlank() -> AnswerAudioMode.AUDIO_FILE
-                ivrConfig?.nodes?.isNotEmpty() == true -> AnswerAudioMode.CUSTOM_IVR
-                else -> AnswerAudioMode.SILENT
-            }
-        } else {
-            parsedMode
+        val legacyMode = parsedMode ?: when {
+            selectedAudioUri.isNotBlank() -> AnswerAudioMode.AUDIO_FILE
+            else -> AnswerAudioMode.SILENT
         }
 
         val normalized = when (legacyMode) {

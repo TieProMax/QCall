@@ -79,17 +79,13 @@
     <string name="settings_answer_audio_title">Answer audio</string>
     <string name="settings_answer_audio_summary_silent">Silent after answer</string>
     <string name="settings_answer_audio_summary_file">Audio file: %s</string>
-    <string name="settings_answer_audio_summary_custom_ivr">Custom keymap IVR</string>
     <string name="settings_answer_audio_mode_silent_title">Silent</string>
     <string name="settings_answer_audio_mode_silent_subtitle">Nothing plays after the call is answered.</string>
     <string name="settings_answer_audio_mode_file_title">Audio file</string>
     <string name="settings_answer_audio_mode_file_subtitle">Current file: %s</string>
     <string name="settings_answer_audio_mode_file_missing">Choose a file to use this mode.</string>
-    <string name="settings_answer_audio_mode_custom_ivr_title">Custom keymap (IVR)</string>
-    <string name="settings_answer_audio_mode_custom_ivr_subtitle">Use your manual keypad routing and node audio.</string>
     <string name="settings_answer_audio_silent_note">This mode avoids conflicts by ignoring selected files and IVR sources.</string>
     <string name="settings_answer_audio_choose_file">Choose file</string>
-    <string name="settings_answer_audio_configure_keymap">Configure keymap</string>
     <string name="settings_call_ring_timeout_title">Call ring timeout</string>
     <string name="settings_call_ring_timeout_subtitle">How long normal fake calls should ring before ending when unanswered.</string>
     <string name="settings_call_ring_timeout_label">Normal fake call</string>
@@ -97,18 +93,11 @@
     <string name="settings_alarm_ring_timeout_subtitle">How long alarm-mode calls should ring before ending when unanswered.</string>
     <string name="settings_alarm_ring_timeout_label">Alarm-mode call</string>
     <string name="settings_ring_timeout_unlimited">Unlimited (keep ringing)</string>
-    <string name="settings_category_automation">Automation</string>
-    <string name="settings_automation_title">Automation &amp; Quick Trigger Defaults</string>
-    <string name="settings_automation_subtitle">Used by external intents and the accessibility shortcut.</string>
-    <string name="settings_automation_hub_subtitle">Manage external triggers, accessibility shortcut and defaults in one place.</string>
     <string name="settings_automation_defaults_title">Quick Trigger Defaults</string>
-    <string name="settings_automation_api_title">Automation API</string>
     <string name="settings_default_caller_name_label">Default caller name</string>
     <string name="settings_default_caller_number_label">Default caller number</string>
     <string name="settings_default_delay_label">Default delay</string>
     <string name="settings_quick_triggers_audio_note_with_preset">Quick triggers use the Audio section by default. You can enable a custom audio file per saved preset below.</string>
-    <string name="settings_open_accessibility_settings">Open Accessibility Settings</string>
-    <string name="settings_accessibility_note">Enable the QCall accessibility service there to use the system accessibility button or shortcut for instant scheduling.</string>
     <string name="settings_preset_name_label">Preset name (optional)</string>
     <string name="settings_save_preset_button">Save Current Defaults As Preset (%1$d/%2$d)</string>
     <string name="settings_no_quick_trigger_presets">No quick trigger presets yet. Save one to expose it as launcher app action and Quick Settings tile.</string>
@@ -116,16 +105,7 @@
     <string name="settings_preset_unknown_caller">Unknown Caller</string>
     <string name="settings_preset_custom_audio_toggle">Use custom audio for this preset</string>
     <string name="settings_preset_custom_audio_current">Preset audio: %1$s</string>
-    <string name="settings_default_for_accessibility">Default for accessibility shortcut</string>
-    <string name="settings_set_as_default_for_accessibility">Set as accessibility default</string>
-    <string name="settings_default_preset_selected">Accessibility default</string>
     <string name="settings_apply_to_defaults">Apply To Defaults</string>
-    <string name="settings_presets_note">Presets appear as app actions on launcher long-press and as Quick Settings tiles (Preset 1-5).</string>
-    <string name="settings_automation_action_note">Action: `com.upnp.fakeCall.TRIGGER` with extras `caller_name`, `caller_number`, and `delay`.</string>
-    <string name="settings_category_mailbox">Custom keybinds (IVR)</string>
-    <string name="settings_add_node_title">Add menu node</string>
-    <string name="settings_add_node_subtitle">Create a new IVR menu.</string>
-    <string name="settings_no_mailbox_nodes">No IVR nodes yet.</string>
     <string name="settings_about_title">About &amp; Updates</string>
     <string name="settings_current_version">Current Version: %s</string>
     <string name="settings_github_repo">GitHub Repository</string>
@@ -141,25 +121,7 @@
     <string name="update_download_failed">Download mislukt. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="update_package_invalid">Dit bestand is geen officiële QCall-build en is daarom niet geïnstalleerd.</string>
     <string name="action_later">Later</string>
-    <string name="settings_node_audio_title">Node audio</string>
     <string name="settings_no_audio_selected">No audio selected</string>
-    <string name="cd_delete_node">Delete node</string>
-    <string name="cd_select_audio">Select audio</string>
-    <string name="cd_clear_audio">Clear audio</string>
-    <string name="settings_digit_mappings">Digit mappings (0 = back)</string>
-    <string name="settings_no_mappings">No mappings yet.</string>
-    <string name="settings_set_as_root">Set as root</string>
-    <string name="settings_root_menu">Root menu</string>
-    <string name="cd_remove_mapping">Remove mapping</string>
-    <string name="action_add_mapping">Add mapping</string>
-    <string name="dialog_new_node_title">New mailbox node</string>
-    <string name="dialog_node_title_label">Node title</string>
-    <string name="action_create">Create</string>
-    <string name="dialog_add_mapping_title">Add mapping</string>
-    <string name="dialog_digit_label">Digit</string>
-    <string name="dialog_target_node_label">Target node</string>
-    <string name="dialog_add_another_node">Add another node to create mappings.</string>
-    <string name="action_add">Add</string>
     <!-- Components -->
     <string name="caller_details_title">Caller Details</string>
     <string name="caller_mode_manual">Name + number</string>
@@ -173,13 +135,10 @@
     <string name="label_saved_presets">Saved presets</string>
     <string name="cd_remove_preset">Remove preset</string>
     <string name="audio_preview_title">Audio Preview</string>
-    <string name="audio_preview_mode_custom_ivr">Custom IVR</string>
     <string name="audio_preview_mode_selected_audio">Selected audio</string>
     <string name="audio_preview_mode_silent">No answer audio</string>
     <string name="audio_preview_selected_audio_fallback">Selected audio</string>
     <string name="audio_preview_silent_after_answer">Silent after answer</string>
-    <string name="audio_preview_custom_ivr_helper">The IVR root node audio plays first. Keypad choices can switch to other IVR nodes.</string>
-    <string name="audio_preview_custom_ivr_missing_root_helper">Custom IVR mode is active, but the root node has no audio yet. Keypad routes can still play node audio after answer.</string>
     <string name="audio_preview_selected_audio_helper">This selected audio plays when the call is answered.</string>
     <string name="audio_preview_selected_audio_missing_helper">Audio file mode is active, but no file is selected. Choose a file in settings.</string>
     <string name="audio_preview_silent_helper">No audio, TTS, or IVR menu will play after the call is answered.</string>
@@ -188,7 +147,6 @@
     <string name="action_clear_audio">Clear audio</string>
     <string name="action_change_audio">Change audio</string>
     <string name="action_choose_audio">Choose audio</string>
-    <string name="action_configure_ivr">Configure IVR</string>
     <!-- Common actions -->
     <string name="action_cancel">Cancel</string>
     <string name="action_remove">Remove</string>
@@ -202,7 +160,6 @@
     <!-- Default values -->
     <string name="default_audio_name">Default</string>
     <string name="default_provider_name">QCall Provider</string>
-    <string name="default_ivr_node_title">Menu</string>
     <string name="default_selected_audio">Selected audio</string>
     <!-- Notifications -->
     <string name="notification_channel_scheduler">QCall Scheduler</string>
@@ -230,7 +187,6 @@
     <!-- Misc labels -->
     <string name="label_unknown">Unknown</string>
     <string name="delay_now">Now</string>
-    <string name="settings_mapping_chip_label">%1$s → %2$s</string>
     <!-- Status messages -->
     <string name="status_grant_permissions">Grant phone permissions to continue.</string>
     <string name="status_grant_permissions_first">Grant phone permissions first.</string>
@@ -244,7 +200,6 @@
     <string name="status_quick_trigger_preset_audio_disabled">Preset now uses the default audio settings.</string>
     <string name="status_quick_trigger_preset_audio_selected">Preset audio selected: %1$s</string>
     <string name="status_quick_trigger_preset_audio_cleared">Preset audio removed.</string>
-    <string name="status_quick_trigger_default_preset_set">Preset %1$d is now the accessibility default.</string>
     <string name="status_preset_already_saved">Preset already saved.</string>
     <string name="status_custom_preset_saved">Custom preset saved.</string>
     <string name="status_preset_removed">Preset removed.</string>
@@ -263,7 +218,6 @@
     <string name="status_select_audio_file_first">Choose an audio file to use this mode.</string>
     <string name="status_answer_audio_silent">Answer audio set to silent.</string>
     <string name="status_answer_audio_file">Answer audio set to the selected file.</string>
-    <string name="status_answer_audio_custom_ivr">Answer audio set to custom IVR.</string>
     <string name="status_timer_cancelled">Timer cancelled.</string>
     <string name="status_call_scheduled_for">Call scheduled for %s.</string>
     <string name="status_timer_started_for">Timer started for %s.</string>
@@ -330,8 +284,6 @@
     <string name="settings_category_setup">Setup</string>
     <string name="settings_restart_setup_title">Run setup again</string>
     <string name="settings_restart_setup_subtitle">Review permissions, calling account, SIM name, and battery steps.</string>
-    <string name="settings_ivr_keypress_broadcast_title">Keypress broadcasts</string>
-    <string name="settings_ivr_keypress_broadcast_subtitle">Choose the keys that send automation broadcasts. Selected keys work on their own or with normal IVR actions.</string>
     <string name="label_private_number">Private number/No caller ID</string>
     <string name="settings_language_title">App language</string>
     <string name="settings_language_subtitle">Change the display language of the app.</string>
@@ -480,8 +432,6 @@
     <string name="settings_state_on">Aan</string>
     <string name="settings_state_off">Uit</string>
     <string name="settings_operator_empty">Niet ingesteld</string>
-    <string name="settings_ivr_unconfigured">Niet ingesteld</string>
-    <string name="settings_ivr_ready">Gereed</string>
     <string name="settings_legal_title">Alleen rechtmatig gebruik</string>
     <string name="settings_legal_subtitle">Voor weglopen, herinneringen en demo\'s - nooit om iemand na te doen.</string>
     <string name="settings_version_row_title">Versie</string>

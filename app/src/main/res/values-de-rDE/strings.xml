@@ -83,17 +83,13 @@
     <string name="settings_answer_audio_title">Audio beim Annehmen</string>
     <string name="settings_answer_audio_summary_silent">Stumm nach dem Annehmen</string>
     <string name="settings_answer_audio_summary_file">Audiodatei: %s</string>
-    <string name="settings_answer_audio_summary_custom_ivr">Benutzerdefinierte Keymap-IVR</string>
     <string name="settings_answer_audio_mode_silent_title">Stumm</string>
     <string name="settings_answer_audio_mode_silent_subtitle">Nach dem Annehmen wird nichts abgespielt.</string>
     <string name="settings_answer_audio_mode_file_title">Audiodatei</string>
     <string name="settings_answer_audio_mode_file_subtitle">Aktuelle Datei: %s</string>
     <string name="settings_answer_audio_mode_file_missing">Wähle eine Datei, um diesen Modus zu nutzen.</string>
-    <string name="settings_answer_audio_mode_custom_ivr_title">Benutzerdefinierte Keymap (IVR)</string>
-    <string name="settings_answer_audio_mode_custom_ivr_subtitle">Nutze manuelle Tasten-Routen und Knoten-Audio.</string>
     <string name="settings_answer_audio_silent_note">Dieser Modus vermeidet Konflikte, indem ausgewählte Dateien und IVR-Quellen ignoriert werden.</string>
     <string name="settings_answer_audio_choose_file">Datei wählen</string>
-    <string name="settings_answer_audio_configure_keymap">Keymap konfigurieren</string>
     <string name="settings_call_ring_timeout_title">Klingeldauer (Anruf)</string>
     <string name="settings_call_ring_timeout_subtitle">Wie lange normale Fake-Anrufe klingeln sollen, bevor sie ohne Antwort beendet werden.</string>
     <string name="settings_call_ring_timeout_label">Normaler Fake-Anruf</string>
@@ -101,18 +97,11 @@
     <string name="settings_alarm_ring_timeout_subtitle">Wie lange Alarm-Anrufe klingeln sollen, bevor sie ohne Antwort beendet werden.</string>
     <string name="settings_alarm_ring_timeout_label">Alarm-Anruf</string>
     <string name="settings_ring_timeout_unlimited">Unbegrenzt (klingelt weiter)</string>
-    <string name="settings_category_automation">Benutzerdefinierte Presets und Automatisierung</string>
-    <string name="settings_automation_title">Benutzerdefinierte Presets und Automatisierung</string>
-    <string name="settings_automation_subtitle">Wird für Schnelleinstellungen-Kacheln, Homescreen-Shortcuts, Bedienungshilfen-Kurzbefehl und externe API-Intents verwendet.</string>
-    <string name="settings_automation_hub_subtitle">Verwalte Presets, Shortcuts, Bedienungshilfen-Trigger und API-Standardwerte an einem Ort.</string>
     <string name="settings_automation_defaults_title">Quick-Trigger-Standardwerte</string>
-    <string name="settings_automation_api_title">Automatisierungs-API</string>
     <string name="settings_default_caller_name_label">Standard-Anrufername</string>
     <string name="settings_default_caller_number_label">Standard-Anrufernummer</string>
     <string name="settings_default_delay_label">Standardverzögerung</string>
     <string name="settings_quick_triggers_audio_note_with_preset">Quick Trigger nutzen standardmäßig die Audio-Einstellung oben. Für jedes gespeicherte Preset kannst du unten optional eine eigene Audio-Datei aktivieren.</string>
-    <string name="settings_open_accessibility_settings">Bedienungshilfen-Einstellungen öffnen</string>
-    <string name="settings_accessibility_note">Aktiviere dort den QCall-Bedienungshilfen-Dienst, um die Systemtaste oder den Kurzbefehl für sofortige Planung zu nutzen.</string>
     <string name="settings_preset_name_label">Name der Voreinstellung (optional)</string>
     <string name="settings_save_preset_button">Aktuelle Standardwerte als Voreinstellung speichern (%1$d/%2$d)</string>
     <string name="settings_no_quick_trigger_presets">Noch keine Quick-Trigger-Voreinstellungen. Speichere eine, um sie als App-Aktion und Schnelleinstellungen-Kachel bereitzustellen.</string>
@@ -120,16 +109,7 @@
     <string name="settings_preset_unknown_caller">Unbekannter Anrufer</string>
     <string name="settings_preset_custom_audio_toggle">Eigene Audio-Datei für dieses Preset nutzen</string>
     <string name="settings_preset_custom_audio_current">Preset-Audio: %1$s</string>
-    <string name="settings_default_for_accessibility">Standard für Bedienungshilfen-Kurzbefehl</string>
-    <string name="settings_set_as_default_for_accessibility">Als Bedienungshilfen-Standard setzen</string>
-    <string name="settings_default_preset_selected">Bedienungshilfen-Standard</string>
     <string name="settings_apply_to_defaults">Auf Standardwerte anwenden</string>
-    <string name="settings_presets_note">Presets werden für Launcher-Shortcuts, Schnelleinstellungen-Kacheln, Standardverhalten im Bedienungshilfen-Kurzbefehl und API-Fallback-Werte verwendet.</string>
-    <string name="settings_automation_action_note">Aktion: `com.upnp.fakeCall.TRIGGER` mit Extras `caller_name`, `caller_number` und `delay`.</string>
-    <string name="settings_category_mailbox">Benutzerdefinierte Tastenbelegung (IVR)</string>
-    <string name="settings_add_node_title">Menüknoten hinzufügen</string>
-    <string name="settings_add_node_subtitle">Ein neues IVR-Menü erstellen.</string>
-    <string name="settings_no_mailbox_nodes">Noch keine IVR-Knoten.</string>
     <string name="settings_about_title">Über &amp; Updates</string>
     <string name="settings_current_version">Aktuelle Version: %s</string>
     <string name="settings_github_repo">GitHub-Repository</string>
@@ -145,25 +125,7 @@
     <string name="update_download_failed">Download fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="update_package_invalid">Diese Datei ist kein offizieller QCall-Build und wurde deshalb nicht installiert.</string>
     <string name="action_later">Später</string>
-    <string name="settings_node_audio_title">Knoten-Audio</string>
     <string name="settings_no_audio_selected">Kein Audio ausgewählt</string>
-    <string name="cd_delete_node">Knoten löschen</string>
-    <string name="cd_select_audio">Audio auswählen</string>
-    <string name="cd_clear_audio">Audio löschen</string>
-    <string name="settings_digit_mappings">Tasten-Zuordnungen (0 = zurück)</string>
-    <string name="settings_no_mappings">Noch keine Zuordnungen.</string>
-    <string name="settings_set_as_root">Als Root setzen</string>
-    <string name="settings_root_menu">Root-Menü</string>
-    <string name="cd_remove_mapping">Zuordnung entfernen</string>
-    <string name="action_add_mapping">Zuordnung hinzufügen</string>
-    <string name="dialog_new_node_title">Neuer Mailbox-Knoten</string>
-    <string name="dialog_node_title_label">Knotentitel</string>
-    <string name="action_create">Erstellen</string>
-    <string name="dialog_add_mapping_title">Zuordnung hinzufügen</string>
-    <string name="dialog_digit_label">Taste</string>
-    <string name="dialog_target_node_label">Zielknoten</string>
-    <string name="dialog_add_another_node">Füge einen weiteren Knoten hinzu, um Zuordnungen zu erstellen.</string>
-    <string name="action_add">Hinzufügen</string>
     <!-- Components -->
     <string name="caller_details_title">Anruferdetails</string>
     <string name="caller_mode_manual">Name + Nummer</string>
@@ -177,13 +139,10 @@
     <string name="label_saved_presets">Gespeicherte Voreinstellungen</string>
     <string name="cd_remove_preset">Voreinstellung entfernen</string>
     <string name="audio_preview_title">Audio beim Annehmen</string>
-    <string name="audio_preview_mode_custom_ivr">Benutzerdefinierte IVR</string>
     <string name="audio_preview_mode_selected_audio">Ausgewähltes Audio</string>
     <string name="audio_preview_mode_silent">Kein Audio beim Annehmen</string>
     <string name="audio_preview_selected_audio_fallback">Ausgewähltes Audio</string>
     <string name="audio_preview_silent_after_answer">Stumm nach dem Annehmen</string>
-    <string name="audio_preview_custom_ivr_helper">Das Audio des IVR-Startknotens wird zuerst abgespielt. Tasteneingaben können zu anderen IVR-Knoten wechseln.</string>
-    <string name="audio_preview_custom_ivr_missing_root_helper">Benutzerdefinierte IVR ist aktiv, aber der Startknoten hat noch kein Audio. Tasten-Routen können nach dem Annehmen trotzdem Knoten-Audio abspielen.</string>
     <string name="audio_preview_selected_audio_helper">Dieses ausgewählte Audio wird beim Annehmen des Anrufs abgespielt.</string>
     <string name="audio_preview_selected_audio_missing_helper">Audiodatei-Modus ist aktiv, aber es ist keine Datei ausgewählt. Wähle eine Datei in den Einstellungen.</string>
     <string name="audio_preview_silent_helper">Nach dem Annehmen wird kein Audio, TTS und kein IVR-Menü abgespielt.</string>
@@ -192,7 +151,6 @@
     <string name="action_clear_audio">Audio löschen</string>
     <string name="action_change_audio">Audio ändern</string>
     <string name="action_choose_audio">Audio auswählen</string>
-    <string name="action_configure_ivr">IVR konfigurieren</string>
     <!-- Common actions -->
     <string name="action_cancel">Abbrechen</string>
     <string name="action_remove">Entfernen</string>
@@ -206,7 +164,6 @@
     <!-- Default values -->
     <string name="default_audio_name">Standard</string>
     <string name="default_provider_name">QCall Anbieter</string>
-    <string name="default_ivr_node_title">Menü</string>
     <string name="default_selected_audio">Ausgewähltes Audio</string>
     <!-- Notifications -->
     <string name="notification_channel_scheduler">Fake-Call-Planung</string>
@@ -234,7 +191,6 @@
     <!-- Misc labels -->
     <string name="label_unknown">Unbekannt</string>
     <string name="delay_now">Jetzt</string>
-    <string name="settings_mapping_chip_label">%1$s → %2$s</string>
     <!-- Status messages -->
     <string name="status_grant_permissions">Erteile Telefonberechtigungen, um fortzufahren.</string>
     <string name="status_grant_permissions_first">Erteile zuerst Telefonberechtigungen.</string>
@@ -248,7 +204,6 @@
     <string name="status_quick_trigger_preset_audio_disabled">Dieses Preset nutzt jetzt die Standard-Audio-Einstellung.</string>
     <string name="status_quick_trigger_preset_audio_selected">Preset-Audio ausgewählt: %1$s</string>
     <string name="status_quick_trigger_preset_audio_cleared">Preset-Audio entfernt.</string>
-    <string name="status_quick_trigger_default_preset_set">Preset %1$d ist jetzt der Bedienungshilfen-Standard.</string>
     <string name="status_preset_already_saved">Preset bereits gespeichert.</string>
     <string name="status_custom_preset_saved">Benutzerdefiniertes Preset gespeichert.</string>
     <string name="status_preset_removed">Preset entfernt.</string>
@@ -267,7 +222,6 @@
     <string name="status_select_audio_file_first">Wähle eine Audiodatei aus, um diesen Modus zu nutzen.</string>
     <string name="status_answer_audio_silent">Audio beim Annehmen auf stumm gesetzt.</string>
     <string name="status_answer_audio_file">Audio beim Annehmen auf ausgewählte Datei gesetzt.</string>
-    <string name="status_answer_audio_custom_ivr">Audio beim Annehmen auf benutzerdefinierte IVR gesetzt.</string>
     <string name="status_timer_cancelled">Timer abgebrochen.</string>
     <string name="status_call_scheduled_for">Anruf geplant für %s.</string>
     <string name="status_timer_started_for">Timer gestartet für %s.</string>
@@ -330,8 +284,6 @@
     <string name="onboarding_adb_enable_subtitle">If the switch is missing or the calling account stays off, open QCall once, connect the phone to a computer with USB debugging on, then run this command.</string>
     <string name="onboarding_adb_share">Send command to computer</string>
     <string name="onboarding_adb_share_chooser">Send command</string>
-    <string name="settings_ivr_keypress_broadcast_title">Keypress broadcasts</string>
-    <string name="settings_ivr_keypress_broadcast_subtitle">Choose the keys that send automation broadcasts. Selected keys work on their own or with normal IVR actions.</string>
     <string name="label_private_number">Private number/No caller ID</string>
     <string name="settings_language_title">App language</string>
     <string name="settings_language_subtitle">Change the display language of the app.</string>
@@ -480,8 +432,6 @@
     <string name="settings_state_on">Ein</string>
     <string name="settings_state_off">Aus</string>
     <string name="settings_operator_empty">Nicht gesetzt</string>
-    <string name="settings_ivr_unconfigured">Nicht eingerichtet</string>
-    <string name="settings_ivr_ready">Bereit</string>
     <string name="settings_legal_title">Nur rechtmäßige Nutzung</string>
     <string name="settings_legal_subtitle">Zum Aussteigen, für Erinnerungen und Demos - nie zur Nachahmung anderer.</string>
     <string name="settings_version_row_title">Version</string>

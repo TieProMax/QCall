@@ -27,7 +27,7 @@ import com.upnp.fakeCall.AnswerAudioMode
 import com.upnp.fakeCall.R
 
 /**
- * 「接通后音频」选择框：静音 / 音频文件 / 自定义按键(IVR) 三个选项。
+ * 「接通后音频」选择框：静音 / 音频文件 两个选项。
  * 主页音频卡与设置页共用这一套，保证两处看到的内容和交互完全一致。
  *
  * 主页直接弹出这个框，不再先跳进设置页——用户点「选择音频」要的就是这一步。
@@ -40,7 +40,6 @@ fun AnswerAudioPickerDialog(
     onSelectSilent: () -> Unit,
     onSelectFileMode: () -> Unit,
     onPickFile: () -> Unit,
-    onSelectCustomIvr: () -> Unit,
     onDismiss: () -> Unit
 ) {
     AlertDialog(
@@ -65,13 +64,6 @@ fun AnswerAudioPickerDialog(
                     icon = Icons.Outlined.MusicNote,
                     selected = currentMode == AnswerAudioMode.AUDIO_FILE,
                     onClick = onSelectFileMode
-                )
-                PickerOption(
-                    title = stringResource(R.string.settings_answer_audio_mode_custom_ivr_title),
-                    subtitle = stringResource(R.string.settings_answer_audio_mode_custom_ivr_subtitle),
-                    icon = Icons.Outlined.Settings,
-                    selected = currentMode == AnswerAudioMode.CUSTOM_IVR,
-                    onClick = onSelectCustomIvr
                 )
                 if (currentMode == AnswerAudioMode.AUDIO_FILE) {
                     Row(

@@ -543,10 +543,6 @@ fun DashboardScreen(
                     }
                 },
                 onPickFile = { answerAudioPickerLauncher.launch(arrayOf("audio/*")) },
-                onSelectCustomIvr = {
-                    viewModel.onAnswerAudioModeChange(AnswerAudioMode.CUSTOM_IVR)
-                    showAnswerAudioPicker = false
-                },
                 onDismiss = { showAnswerAudioPicker = false }
             )
         }
@@ -1078,28 +1074,8 @@ private fun answerPlaybackPreview(
     val selectedAudioLabel = state.selectedAudioName.ifBlank {
         stringResource(R.string.audio_preview_selected_audio_fallback)
     }
-    val rootNode = state.ivrConfig?.let { it.nodes[it.rootId] }
 
     return when (state.answerAudioMode) {
-        AnswerAudioMode.CUSTOM_IVR -> {
-            val rootLabel = rootNode?.audioLabel.orEmpty()
-                .ifBlank { rootNode?.title.orEmpty() }
-                .ifBlank { stringResource(R.string.default_ivr_node_title) }
-                .ifBlank { stringResource(R.string.audio_preview_silent_after_answer) }
-            val helperText = if (rootNode?.audioUri?.isNotBlank() == true) {
-                stringResource(R.string.audio_preview_custom_ivr_helper)
-            } else {
-                stringResource(R.string.audio_preview_custom_ivr_missing_root_helper)
-            }
-            AnswerPlaybackPreview(
-                modeLabel = stringResource(R.string.audio_preview_mode_custom_ivr),
-                audioLabel = rootLabel,
-                helperText = helperText,
-                previewUri = rootNode?.audioUri.orEmpty(),
-                primaryActionLabel = stringResource(R.string.action_configure_ivr)
-            )
-        }
-
         AnswerAudioMode.AUDIO_FILE -> AnswerPlaybackPreview(
             modeLabel = stringResource(R.string.audio_preview_mode_selected_audio),
             audioLabel = if (state.selectedAudioUri.isBlank()) {

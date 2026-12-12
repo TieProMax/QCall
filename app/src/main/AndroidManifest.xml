@@ -92,22 +92,6 @@
             android:exported="false"
             android:foregroundServiceType="shortService" />
 
-
-        <service
-            android:name=".QuickTriggerAccessibilityService"
-            android:enabled="true"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
-
         <service
             android:name=".QuickTriggerTile1Service"
             android:enabled="true"
@@ -182,16 +166,6 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-        </receiver>
-
-        <receiver
-            android:name=".ExternalTriggerReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.upnp.fakeCall.TRIGGER" />
-                <action android:name="com.ddone.fakecall.TRIGGER" />
-                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </receiver>
 

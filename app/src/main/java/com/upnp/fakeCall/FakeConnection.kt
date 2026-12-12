@@ -21,8 +21,6 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.telephony.PhoneNumberUtils
 import android.util.Log
-import com.upnp.fakeCall.ivr.IvrConfigStore
-import com.upnp.fakeCall.ivr.IvrStateMachine
 import java.util.Locale
 
 class FakeConnection(
@@ -35,9 +33,6 @@ class FakeConnection(
     private var mediaPlayer: MediaPlayer? = null
     private var audioFocusRequest: AudioFocusRequest? = null
     private val audioManager: AudioManager = context.getSystemService(AudioManager::class.java)
-    private val ivrStore = IvrConfigStore()
-    private var ivrStateMachine: IvrStateMachine? = null
-    private var ivrAudioAttributes: AudioAttributes? = null
     private var ttsEngine: TextToSpeech? = null
     private var pendingTtsRequest: TtsRequest? = null
     private var repeatingTtsMessage: String? = null
@@ -155,42 +150,9 @@ class FakeConnection(
 
     override fun onPlayDtmfTone(c: Char) {
         super.onPlayDtmfTone(c)
-        val isKeyBroadcastEnabled = c in IvrKeyPressBroadcastSettings.load(context)
-        Log.d(TAG, "DTMF key '$c' received; keypress broadcast enabled=$isKeyBroadcastEnabled")
-        if (isKeyBroadcastEnabled) {
-            broadcastIvrKeyPress(c)
-        }
         if (c == '1' && runtimeOverrides.snoozeEnabled) {
             triggerSnooze()
             disconnectWithCause(DisconnectCause.LOCAL)
-            return
-        }
-        val machine = ivrStateMachine ?: return
-        val next = machine.handleDtmf(c) ?: return
-        val uriString = next.audioUri
-        if (uriString.isBlank()) {
-            stopAndReleasePlayer()
-            return
-        }
-        val uri = runCatching { Uri.parse(uriString) }.getOrNull() ?: return
-        val attrs = ivrAudioAttributes ?: buildVoiceAudioAttributes()
-        switchToAudio(uri, attrs)
-    }
-
-    private fun broadcastIvrKeyPress(key: Char) {
-        runCatching {
-            Log.i(TAG, "Sending keypress broadcast for '$key': $ACTION_IVR_KEY_PRESSED")
-            context.sendBroadcast(
-                Intent(ACTION_IVR_KEY_PRESSED)
-                    .putExtra(EXTRA_IVR_KEY_VALUE, key.toString())
-            )
-            context.sendBroadcast(
-                Intent(ACTION_IVR_KEY_PRESSED_LEGACY)
-                    .putExtra(EXTRA_IVR_KEY_VALUE, key.toString())
-            )
-            Log.i(TAG, "Keypress broadcasts sent for '$key'")
-        }.onFailure {
-            Log.w(TAG, "Unable to broadcast IVR key press", it)
         }
     }
 
@@ -237,7 +199,6 @@ class FakeConnection(
         requestAudioFocus()
 
         val audioAttributes = buildVoiceAudioAttributes()
-        ivrAudioAttributes = audioAttributes
         if (runtimeOverrides.messageMode == RuntimeMessageMode.TTS) {
             val message = runtimeOverrides.ttsMessage.ifBlank {
                 if (callerName.isNotBlank()) {
@@ -277,30 +238,6 @@ class FakeConnection(
                     Log.e(TAG, "Failed to start call playback for uri=$selectedUri")
                 }
             }
-            AnswerAudioMode.CUSTOM_IVR -> {
-                startCustomIvrMode(audioAttributes)
-            }
-        }
-    }
-
-    private fun startCustomIvrMode(audioAttributes: AudioAttributes) {
-        val ivrConfig = ivrStore.load(context)
-        ivrStateMachine = ivrConfig?.let { IvrStateMachine(it) }
-
-        val ivrAudio = ivrStateMachine
-            ?.currentNode()
-            ?.audioUri
-            ?.takeIf { it.isNotBlank() }
-            ?.let { runCatching { Uri.parse(it) }.getOrNull() }
-
-        if (ivrAudio == null) {
-            Log.i(TAG, "Custom IVR mode is selected, but the root node has no audio.")
-            return
-        }
-
-        val started = startPlayerFromUri(ivrAudio, audioAttributes)
-        if (!started) {
-            Log.e(TAG, "Failed to start custom IVR root audio for uri=$ivrAudio")
         }
     }
 
@@ -595,9 +532,7 @@ class FakeConnection(
     }
 
     companion object {
-        const val ACTION_IVR_KEY_PRESSED = "com.upnp.fakeCall.KEY_PRESSED"
-        const val ACTION_IVR_KEY_PRESSED_LEGACY = "com.ddone.phony.KEY_PRESSED"
-        const val EXTRA_IVR_KEY_VALUE = "key_value"
+
 
         private const val TAG = "FakeConnection"
         private const val PREFS_NAME = "fake_call_prefs"

@@ -144,13 +144,11 @@ internal data class InAppRuntimeConfig(
     }
 }
 
-/** 接听后播什么：设置里的"应答语音"三档，与系统模式共用同一份偏好。 */
+/** 接听后播什么：设置里的"应答语音"档位，与系统模式共用同一份偏好。 */
 internal sealed interface AnswerPlayback {
     data object Silent : AnswerPlayback
 
     data class Audio(val uri: Uri) : AnswerPlayback
-
-    data object CustomIvr : AnswerPlayback
 }
 
 internal object AnswerPlaybackResolver {
@@ -168,7 +166,6 @@ internal object AnswerPlaybackResolver {
                 if (uri != null && uriString.isNotBlank()) AnswerPlayback.Audio(uri) else AnswerPlayback.Silent
             }
 
-            AnswerAudioMode.CUSTOM_IVR.name -> AnswerPlayback.CustomIvr
             else -> if (uriString.isNotBlank()) {
                 val uri = runCatching { Uri.parse(uriString) }.getOrNull()
                 if (uri != null) AnswerPlayback.Audio(uri) else AnswerPlayback.Silent

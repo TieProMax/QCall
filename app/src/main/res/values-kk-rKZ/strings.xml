@@ -79,17 +79,13 @@
     <string name="settings_answer_audio_title">Answer audio</string>
     <string name="settings_answer_audio_summary_silent">Silent after answer</string>
     <string name="settings_answer_audio_summary_file">Audio file: %s</string>
-    <string name="settings_answer_audio_summary_custom_ivr">Custom keymap IVR</string>
     <string name="settings_answer_audio_mode_silent_title">Silent</string>
     <string name="settings_answer_audio_mode_silent_subtitle">Nothing plays after the call is answered.</string>
     <string name="settings_answer_audio_mode_file_title">Audio file</string>
     <string name="settings_answer_audio_mode_file_subtitle">Current file: %s</string>
     <string name="settings_answer_audio_mode_file_missing">Choose a file to use this mode.</string>
-    <string name="settings_answer_audio_mode_custom_ivr_title">Custom keymap (IVR)</string>
-    <string name="settings_answer_audio_mode_custom_ivr_subtitle">Use your manual keypad routing and node audio.</string>
     <string name="settings_answer_audio_silent_note">This mode avoids conflicts by ignoring selected files and IVR sources.</string>
     <string name="settings_answer_audio_choose_file">Choose file</string>
-    <string name="settings_answer_audio_configure_keymap">Configure keymap</string>
     <string name="settings_call_ring_timeout_title">Call ring timeout</string>
     <string name="settings_call_ring_timeout_subtitle">How long normal fake calls should ring before ending when unanswered.</string>
     <string name="settings_call_ring_timeout_label">Normal fake call</string>
@@ -97,18 +93,11 @@
     <string name="settings_alarm_ring_timeout_subtitle">How long alarm-mode calls should ring before ending when unanswered.</string>
     <string name="settings_alarm_ring_timeout_label">Alarm-mode call</string>
     <string name="settings_ring_timeout_unlimited">Unlimited (keep ringing)</string>
-    <string name="settings_category_automation">Автоматтандыру</string>
-    <string name="settings_automation_title">Автоматтандыру және жылдам іске қосу әдепкілері</string>
-    <string name="settings_automation_subtitle">Сыртқы интенттер және арнайы мүмкіндіктер таңбашасы пайдаланады.</string>
-    <string name="settings_automation_hub_subtitle">Сыртқы триггерлерді, арнайы мүмкіндіктер таңбашасын және әдепкі мәндерді бір жерден басқарыңыз.</string>
     <string name="settings_automation_defaults_title">Quick Trigger әдепкілері</string>
-    <string name="settings_automation_api_title">Automation API</string>
     <string name="settings_default_caller_name_label">Әдепкі қоңырау шалушы атауы</string>
     <string name="settings_default_caller_number_label">Әдепкі қоңырау шалушы нөмірі</string>
     <string name="settings_default_delay_label">Әдепкі кешігу</string>
     <string name="settings_quick_triggers_audio_note_with_preset">Quick triggers use the Audio section by default. You can enable a custom audio file per saved preset below.</string>
-    <string name="settings_open_accessibility_settings">Арнайы мүмкіндіктер параметрлерін ашу</string>
-    <string name="settings_accessibility_note">Жедел жоспарлау үшін жүйелік арнайы мүмкіндіктер түймесін немесе таңбашасын пайдалану үшін QCall арнайы мүмкіндіктер қызметін сонда қосыңыз.</string>
     <string name="settings_preset_name_label">Алдын ала орнату атауы (міндетті емес)</string>
     <string name="settings_save_preset_button">Ағымдағы әдепкілерді алдын ала орнату ретінде сақтау (%1$d/%2$d)</string>
     <string name="settings_no_quick_trigger_presets">Жылдам іске қосу алдын ала орнатулары әлі жоқ. Іске қосқышты қолданба әрекеті және жылдам параметрлер тақтасы ретінде қосу үшін бірін сақтаңыз.</string>
@@ -116,16 +105,7 @@
     <string name="settings_preset_unknown_caller">Белгісіз қоңырау шалушы</string>
     <string name="settings_preset_custom_audio_toggle">Use custom audio for this preset</string>
     <string name="settings_preset_custom_audio_current">Preset audio: %1$s</string>
-    <string name="settings_default_for_accessibility">Default for accessibility shortcut</string>
-    <string name="settings_set_as_default_for_accessibility">Set as accessibility default</string>
-    <string name="settings_default_preset_selected">Accessibility default</string>
     <string name="settings_apply_to_defaults">Әдепкілерге қолдану</string>
-    <string name="settings_presets_note">Алдын ала орнатулар іске қосқышты ұзақ басқанда қолданба әрекеттері және жылдам параметрлер тақтасы (1-5 алдын ала орнату) ретінде пайда болады.</string>
-    <string name="settings_automation_action_note">Әрекет: `com.upnp.fakeCall.TRIGGER` және `caller_name`, `caller_number`, `delay` қосымшалары.</string>
-    <string name="settings_category_mailbox">Custom keybinds (IVR)</string>
-    <string name="settings_add_node_title">Мәзір түйінін қосу</string>
-    <string name="settings_add_node_subtitle">Жаңа IVR мәзірін жасау.</string>
-    <string name="settings_no_mailbox_nodes">No IVR nodes yet.</string>
     <string name="settings_about_title">Туралы және жаңартулар</string>
     <string name="settings_current_version">Ағымдағы нұсқа: %s</string>
     <string name="settings_github_repo">GitHub репозиторийі</string>
@@ -141,25 +121,7 @@
     <string name="update_download_failed">Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайталап көріңіз.</string>
     <string name="update_package_invalid">Бұл файл ресми QCall құрастырмасы емес, сондықтан орнатылмады.</string>
     <string name="action_later">Кейінірек</string>
-    <string name="settings_node_audio_title">Түйін аудиосы</string>
     <string name="settings_no_audio_selected">Аудио таңдалмаған</string>
-    <string name="cd_delete_node">Түйінді жою</string>
-    <string name="cd_select_audio">Аудиоды таңдау</string>
-    <string name="cd_clear_audio">Аудиоды тазалау</string>
-    <string name="settings_digit_mappings">Цифр бейнелеулері (0 = артқа)</string>
-    <string name="settings_no_mappings">Бейнелеулер әлі жоқ.</string>
-    <string name="settings_set_as_root">Тамыр ретінде орнату</string>
-    <string name="settings_root_menu">Тамыр мәзірі</string>
-    <string name="cd_remove_mapping">Бейнелеуді жою</string>
-    <string name="action_add_mapping">Бейнелеу қосу</string>
-    <string name="dialog_new_node_title">Жаңа пошта жәшігі түйіні</string>
-    <string name="dialog_node_title_label">Түйін тақырыбы</string>
-    <string name="action_create">Жасау</string>
-    <string name="dialog_add_mapping_title">Бейнелеу қосу</string>
-    <string name="dialog_digit_label">Цифр</string>
-    <string name="dialog_target_node_label">Мақсатты түйін</string>
-    <string name="dialog_add_another_node">Бейнелеулер жасау үшін басқа түйін қосыңыз.</string>
-    <string name="action_add">Қосу</string>
     <!-- Components -->
     <string name="caller_details_title">Қоңырау шалушы мәліметтері</string>
     <string name="caller_mode_manual">Name + number</string>
@@ -173,13 +135,10 @@
     <string name="label_saved_presets">Сақталған алдын ала орнатулар</string>
     <string name="cd_remove_preset">Алдын ала орнатуды жою</string>
     <string name="audio_preview_title">Аудио алдын ала қарау</string>
-    <string name="audio_preview_mode_custom_ivr">Custom IVR</string>
     <string name="audio_preview_mode_selected_audio">Selected audio</string>
     <string name="audio_preview_mode_silent">No answer audio</string>
     <string name="audio_preview_selected_audio_fallback">Selected audio</string>
     <string name="audio_preview_silent_after_answer">Silent after answer</string>
-    <string name="audio_preview_custom_ivr_helper">The IVR root node audio plays first. Keypad choices can switch to other IVR nodes.</string>
-    <string name="audio_preview_custom_ivr_missing_root_helper">Custom IVR mode is active, but the root node has no audio yet. Keypad routes can still play node audio after answer.</string>
     <string name="audio_preview_selected_audio_helper">This selected audio plays when the call is answered.</string>
     <string name="audio_preview_selected_audio_missing_helper">Audio file mode is active, but no file is selected. Choose a file in settings.</string>
     <string name="audio_preview_silent_helper">No audio, TTS, or IVR menu will play after the call is answered.</string>
@@ -188,7 +147,6 @@
     <string name="action_clear_audio">Аудиоды тазалау</string>
     <string name="action_change_audio">Change audio</string>
     <string name="action_choose_audio">Choose audio</string>
-    <string name="action_configure_ivr">Configure IVR</string>
     <!-- Common actions -->
     <string name="action_cancel">Болдырмау</string>
     <string name="action_remove">Жою</string>
@@ -202,7 +160,6 @@
     <!-- Default values -->
     <string name="default_audio_name">Әдепкі</string>
     <string name="default_provider_name">Жалған қоңырау провайдері</string>
-    <string name="default_ivr_node_title">Мәзір</string>
     <string name="default_selected_audio">Таңдалған аудио</string>
     <!-- Notifications -->
     <string name="notification_channel_scheduler">Жалған қоңырау жоспарлаушысы</string>
@@ -230,7 +187,6 @@
     <!-- Misc labels -->
     <string name="label_unknown">Белгісіз</string>
     <string name="delay_now">Қазір</string>
-    <string name="settings_mapping_chip_label">%1$s → %2$s</string>
     <!-- Status messages -->
     <string name="status_grant_permissions">Жалғастыру үшін телефон рұқсаттарын беріңіз.</string>
     <string name="status_grant_permissions_first">Алдымен телефон рұқсаттарын беріңіз.</string>
@@ -244,7 +200,6 @@
     <string name="status_quick_trigger_preset_audio_disabled">Preset now uses the default audio settings.</string>
     <string name="status_quick_trigger_preset_audio_selected">Preset audio selected: %1$s</string>
     <string name="status_quick_trigger_preset_audio_cleared">Preset audio removed.</string>
-    <string name="status_quick_trigger_default_preset_set">Preset %1$d is now the accessibility default.</string>
     <string name="status_preset_already_saved">Алдын ала орнату бұрыннан сақталған.</string>
     <string name="status_custom_preset_saved">Теңшелген алдын ала орнату сақталды.</string>
     <string name="status_preset_removed">Алдын ала орнату жойылды.</string>
@@ -263,7 +218,6 @@
     <string name="status_select_audio_file_first">Choose an audio file to use this mode.</string>
     <string name="status_answer_audio_silent">Answer audio set to silent.</string>
     <string name="status_answer_audio_file">Answer audio set to the selected file.</string>
-    <string name="status_answer_audio_custom_ivr">Answer audio set to custom IVR.</string>
     <string name="status_timer_cancelled">Таймер тоқтатылды.</string>
     <string name="status_call_scheduled_for">Қоңырау %s уақытына жоспарланды.</string>
     <string name="status_timer_started_for">%s уақытына таймер іске қосылды.</string>
@@ -330,8 +284,6 @@
     <string name="settings_category_setup">Setup</string>
     <string name="settings_restart_setup_title">Run setup again</string>
     <string name="settings_restart_setup_subtitle">Review permissions, calling account, SIM name, and battery steps.</string>
-    <string name="settings_ivr_keypress_broadcast_title">Keypress broadcasts</string>
-    <string name="settings_ivr_keypress_broadcast_subtitle">Choose the keys that send automation broadcasts. Selected keys work on their own or with normal IVR actions.</string>
     <string name="label_private_number">Private number/No caller ID</string>
     <string name="settings_language_title">App language</string>
     <string name="settings_language_subtitle">Change the display language of the app.</string>
@@ -480,8 +432,6 @@
     <string name="settings_state_on">Қосулы</string>
     <string name="settings_state_off">Өшірулі</string>
     <string name="settings_operator_empty">Орнатылмаған</string>
-    <string name="settings_ivr_unconfigured">Реттелмеген</string>
-    <string name="settings_ivr_ready">Дайын</string>
     <string name="settings_legal_title">Тек заңды пайдалану</string>
     <string name="settings_legal_subtitle">Шығып кету, еске салғыштар және демо үшін - ешкімге ұқсау үшін емес.</string>
     <string name="settings_version_row_title">Нұсқа</string>

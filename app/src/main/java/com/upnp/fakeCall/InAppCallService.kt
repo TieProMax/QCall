@@ -273,9 +273,6 @@ class InAppCallService : Service(), InAppCallSession.CommandHandler {
         when (val playback = AnswerPlaybackResolver.resolve(this)) {
             is AnswerPlayback.Silent -> Unit
             is AnswerPlayback.Audio -> playVoice(playback.uri)
-            // 语音信箱（按键菜单）依赖 Telecom 发按键事件，应用内界面拿不到，
-            // 这里退化成静音，避免用户以为按了没反应。
-            is AnswerPlayback.CustomIvr -> Log.i(TAG, "Custom IVR is not available in the in-app call screen")
         }
     }
 

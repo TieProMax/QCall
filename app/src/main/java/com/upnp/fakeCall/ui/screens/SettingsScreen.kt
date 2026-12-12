@@ -123,7 +123,6 @@ import com.upnp.fakeCall.BuildConfig
 import com.upnp.fakeCall.CallUIMode
 import com.upnp.fakeCall.CallUIModeSettings
 import com.upnp.fakeCall.FakeCallViewModel
-import com.upnp.fakeCall.IvrKeyPressBroadcastSettings
 import com.upnp.fakeCall.QuickTriggerManager
 import com.upnp.fakeCall.ReleaseInfo
 import com.upnp.fakeCall.R
@@ -133,7 +132,6 @@ import com.upnp.fakeCall.ThemeModeSettings
 import com.upnp.fakeCall.UpdateCheckResult
 import com.upnp.fakeCall.UpdateInstaller
 import com.upnp.fakeCall.sms.SmsSettings
-import com.upnp.fakeCall.ivr.IvrNode
 import com.upnp.fakeCall.ui.components.AnimatedIcon
 import com.upnp.fakeCall.ui.components.ExpressiveTextField
 import com.upnp.fakeCall.ui.components.GlassCard
@@ -173,12 +171,6 @@ fun SettingsScreen(
         }
     }
 
-    val ivrConfig = state.ivrConfig
-    val ivrNodes = ivrConfig?.nodes?.values?.sortedBy { it.title } ?: emptyList()
-
-    var showAddNodeDialog by rememberSaveable { mutableStateOf(false) }
-    var mappingNodeId by rememberSaveable { mutableStateOf<String?>(null) }
-    var pendingAudioNodeId by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingQuickPresetAudioSlot by rememberSaveable { mutableStateOf<Int?>(null) }
     var isCheckingUpdates by rememberSaveable { mutableStateOf(false) }
     var quickTriggerDelayExpanded by rememberSaveable { mutableStateOf(false) }
@@ -213,16 +205,6 @@ fun SettingsScreen(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         viewModel.onAudioFileSelected(uri)
-    }
-
-    val ivrAudioPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        val nodeId = pendingAudioNodeId
-        if (nodeId != null) {
-            viewModel.onIvrNodeAudioSelected(nodeId, uri)
-        }
-        pendingAudioNodeId = null
     }
 
     val quickPresetAudioPickerLauncher = rememberLauncherForActivityResult(
@@ -260,7 +242,6 @@ fun SettingsScreen(
     val audioShort = when (state.answerAudioMode) {
         AnswerAudioMode.SILENT -> stringResource(R.string.settings_answer_audio_mode_silent_title)
         AnswerAudioMode.AUDIO_FILE -> stringResource(R.string.settings_answer_audio_mode_file_title)
-        AnswerAudioMode.CUSTOM_IVR -> stringResource(R.string.settings_answer_audio_mode_custom_ivr_title)
     }
     val fullScreenOk = CallUIModeSettings.canUseFullScreenIntent(context)
     // 短信开关：改了就写偏好，不经过 ViewModel
@@ -270,8 +251,6 @@ fun SettingsScreen(
 
     val settingsTitle = when (activeSubmenu) {
         SettingsSubmenu.MAIN -> stringResource(R.string.settings_title)
-        SettingsSubmenu.AUTOMATION -> stringResource(R.string.settings_automation_title)
-        SettingsSubmenu.MAILBOX -> stringResource(R.string.settings_category_mailbox)
     }
 
     // 同样的坑：这层近白的不透明背景会把 appBackdrop 的柔光全盖掉
@@ -509,18 +488,6 @@ fun SettingsScreen(
                                 value = FakeCallViewModel.formatRingTimeout(context, state.alarmRingTimeoutSeconds),
                                 onClick = { showAlarmRingDialog = true }
                             )
-                            SettingsRowDivider()
-                            SettingsRow(
-                                icon = Icons.Outlined.MusicNote,
-                                title = stringResource(R.string.settings_category_mailbox),
-                                subtitle = stringResource(R.string.settings_answer_audio_mode_custom_ivr_subtitle),
-                                value = if (ivrNodes.isEmpty()) {
-                                    stringResource(R.string.settings_ivr_unconfigured)
-                                } else {
-                                    stringResource(R.string.settings_ivr_ready)
-                                },
-                                onClick = { activeSubmenu = SettingsSubmenu.MAILBOX }
-                            )
                         }
                     }
 
@@ -704,24 +671,9 @@ fun SettingsScreen(
                         }
                     }
 
-                    // ---------- 自动化 ----------
+                    // ---------- 快捷触发 ----------
                     item {
-                        SettingsSectionHeader(title = stringResource(R.string.settings_category_automation))
-                    }
-                    item {
-                        SettingsGroup {
-                            SettingsRow(
-                                icon = Icons.Outlined.AccessTime,
-                                title = stringResource(R.string.settings_automation_title),
-                                subtitle = stringResource(R.string.settings_automation_hub_subtitle),
-                                onClick = { activeSubmenu = SettingsSubmenu.AUTOMATION }
-                            )
-                        }
-                    }
-                }
-                if (submenu == SettingsSubmenu.AUTOMATION) {
-                    item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_automation))
+                        SettingsSectionHeader(title = stringResource(R.string.settings_automation_defaults_title))
                     }
                     item {
                         PreferenceCard(
@@ -960,72 +912,6 @@ fun SettingsScreen(
                             }
                         }
                     }
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Default.Code,
-                            title = stringResource(R.string.settings_automation_api_title),
-                            subtitle = stringResource(R.string.settings_automation_action_note),
-                            onClick = null,
-                            trailingContent = null
-                        )
-                    }
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Settings,
-                            title = stringResource(R.string.settings_open_accessibility_settings),
-                            subtitle = stringResource(R.string.settings_accessibility_note),
-                            onClick = { openAccessibilitySettings(context) }
-                        )
-                    }
-                }
-
-                if (submenu == SettingsSubmenu.MAILBOX) {
-                    item {
-                        PreferenceCategoryHeader(stringResource(R.string.settings_category_mailbox))
-                    }
-                        item {
-                            PreferenceCard(
-                                icon = Icons.Outlined.Add,
-                                title = stringResource(R.string.settings_add_node_title),
-                                subtitle = stringResource(R.string.settings_add_node_subtitle),
-                                onClick = { showAddNodeDialog = true }
-                            )
-                        }
-
-                        if (ivrNodes.isEmpty()) {
-                            item {
-                                Text(
-                                    text = stringResource(R.string.settings_no_mailbox_nodes),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                                )
-                            }
-                        } else {
-                            items(ivrNodes) { node ->
-                                MailboxNodeCard(
-                                    node = node,
-                                    nodes = ivrNodes,
-                                    isRoot = ivrConfig?.rootId == node.id,
-                                    onSetRoot = { viewModel.setIvrRoot(node.id) },
-                                    onSelectAudio = {
-                                        pendingAudioNodeId = node.id
-                                        ivrAudioPicker.launch(arrayOf("audio/*"))
-                                    },
-                                    onClearAudio = { viewModel.clearIvrNodeAudio(node.id) },
-                                    onAddMapping = { mappingNodeId = node.id },
-                                    onRemoveMapping = { digit -> viewModel.removeIvrRoute(node.id, digit) },
-                                    onDelete = { viewModel.removeIvrNode(node.id) }
-                                )
-                            }
-                        }
-
-                    item {
-                        IvrKeypressBroadcastCard(
-                            enabledKeys = state.ivrKeyBroadcastKeys,
-                            onKeyEnabledChange = viewModel::onIvrKeyBroadcastEnabledChange
-                        )
-                    }
                 }
 
                 item {
@@ -1054,29 +940,6 @@ fun SettingsScreen(
 
     if (showLanguageDialog) {
         LanguagePickerDialog(onDismiss = { showLanguageDialog = false })
-    }
-
-    if (showAddNodeDialog) {
-        AddNodeDialog(
-            onDismiss = { showAddNodeDialog = false },
-            onConfirm = { name ->
-                viewModel.addIvrNode(name)
-                showAddNodeDialog = false
-            }
-        )
-    }
-
-    val mappingNode = ivrNodes.firstOrNull { it.id == mappingNodeId }
-    if (mappingNode != null) {
-        MappingDialog(
-            node = mappingNode,
-            nodes = ivrNodes,
-            onDismiss = { mappingNodeId = null },
-            onConfirm = { digit, targetId ->
-                viewModel.addIvrRoute(mappingNode.id, digit, targetId)
-                mappingNodeId = null
-            }
-        )
     }
 
     // 弹窗逻辑已抽到 ui/components/UpdateDialog.kt：应用内下载 + 官网备用入口，
@@ -1162,17 +1025,6 @@ fun SettingsScreen(
                             } else {
                                 viewModel.onAnswerAudioModeChange(AnswerAudioMode.AUDIO_FILE)
                             }
-                        }
-                    )
-                    AnswerAudioModeOption(
-                        title = stringResource(R.string.settings_answer_audio_mode_custom_ivr_title),
-                        subtitle = stringResource(R.string.settings_answer_audio_mode_custom_ivr_subtitle),
-                        icon = Icons.Outlined.Settings,
-                        selected = state.answerAudioMode == AnswerAudioMode.CUSTOM_IVR,
-                        onClick = {
-                            viewModel.onAnswerAudioModeChange(AnswerAudioMode.CUSTOM_IVR)
-                            showAnswerAudioDialog = false
-                            activeSubmenu = SettingsSubmenu.MAILBOX
                         }
                     )
                     if (state.answerAudioMode == AnswerAudioMode.AUDIO_FILE) {
@@ -1460,9 +1312,7 @@ private fun openFullScreenIntentSettings(context: android.content.Context) {
 }
 
 private enum class SettingsSubmenu {
-    MAIN,
-    AUTOMATION,
-    MAILBOX
+    MAIN
 }
 
 @Composable
@@ -1672,7 +1522,6 @@ private fun answerAudioModeSummary(state: com.upnp.fakeCall.FakeCallUiState): St
             R.string.settings_answer_audio_summary_file,
             state.selectedAudioName.ifBlank { stringResource(R.string.default_audio_name) }
         )
-        AnswerAudioMode.CUSTOM_IVR -> stringResource(R.string.settings_answer_audio_summary_custom_ivr)
     }
 }
 
@@ -1805,299 +1654,9 @@ private fun PreferenceCard(
     }
 }
 
-@Composable
-private fun MailboxNodeCard(
-    node: IvrNode,
-    nodes: List<IvrNode>,
-    isRoot: Boolean,
-    onSetRoot: () -> Unit,
-    onSelectAudio: () -> Unit,
-    onClearAudio: () -> Unit,
-    onAddMapping: () -> Unit,
-    onRemoveMapping: (Char) -> Unit,
-    onDelete: () -> Unit
-) {
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 8.dp)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column {
-                    Text(
-                        text = node.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    if (isRoot) {
-                        androidx.compose.material3.AssistChip(
-                            onClick = {},
-                            label = { Text(stringResource(R.string.settings_root_menu)) },
-                            leadingIcon = { androidx.compose.material3.Icon(Icons.Outlined.Star, contentDescription = null) }
-                        )
-                    } else {
-                        TextButton(onClick = onSetRoot, modifier = Modifier.bounceClick()) {
-                            androidx.compose.material3.Icon(Icons.Outlined.StarBorder, contentDescription = null)
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.settings_set_as_root))
-                        }
-                    }
-                }
-                androidx.compose.material3.IconButton(onClick = onDelete, modifier = Modifier.bounceClick()) {
-                    androidx.compose.material3.Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.cd_delete_node))
-                }
-            }
 
-            PreferenceCard(
-                icon = Icons.Outlined.MusicNote,
-                title = stringResource(R.string.settings_node_audio_title),
-                subtitle = node.audioLabel.ifBlank { stringResource(R.string.settings_no_audio_selected) },
-                onClick = null,
-                trailingContent = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        androidx.compose.material3.IconButton(onClick = onSelectAudio, modifier = Modifier.bounceClick()) {
-                            androidx.compose.material3.Icon(Icons.Outlined.Folder, contentDescription = stringResource(R.string.cd_select_audio))
-                        }
-                        androidx.compose.material3.IconButton(onClick = onClearAudio, modifier = Modifier.bounceClick()) {
-                            androidx.compose.material3.Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_clear_audio))
-                        }
-                    }
-                }
-            )
 
-            Text(
-                text = stringResource(R.string.settings_digit_mappings),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
 
-            if (node.routes.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.settings_no_mappings),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            } else {
-                Row(
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    val unknownLabel = stringResource(R.string.label_unknown)
-                    node.routes.toSortedMap().forEach { (digit, target) ->
-                        val title = nodes.firstOrNull { it.id == target }?.title ?: unknownLabel
-                        androidx.compose.material3.InputChip(
-                            selected = false,
-                            onClick = {},
-                            label = { Text(stringResource(R.string.settings_mapping_chip_label, digit.toString(), title)) },
-                            trailingIcon = {
-                                androidx.compose.material3.IconButton(
-                                    onClick = { onRemoveMapping(digit) },
-                                    modifier = Modifier.bounceClick()
-                                ) {
-                                    androidx.compose.material3.Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_remove_mapping))
-                                }
-                            },
-                            shape = RoundedCornerShape(999.dp)
-                        )
-                    }
-                }
-            }
-
-            Button(onClick = onAddMapping, modifier = Modifier.bounceClick()) {
-                androidx.compose.material3.Icon(Icons.Outlined.Add, contentDescription = null)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(R.string.action_add_mapping))
-            }
-        }
-    }
-}
-
-@Composable
-private fun IvrKeypressBroadcastCard(
-    enabledKeys: Set<Char>,
-    onKeyEnabledChange: (Char, Boolean) -> Unit
-) {
-    PreferenceCard(
-        icon = Icons.Outlined.Phone,
-        title = stringResource(R.string.settings_ivr_keypress_broadcast_title),
-        subtitle = stringResource(R.string.settings_ivr_keypress_broadcast_subtitle),
-        onClick = null,
-        trailingContent = null
-    ) {
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            IvrKeyPressBroadcastSettings.supportedKeys.forEach { key ->
-                androidx.compose.material3.FilterChip(
-                    selected = key in enabledKeys,
-                    onClick = { onKeyEnabledChange(key, key !in enabledKeys) },
-                    label = { Text(key.toString()) }
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun AddNodeDialog(
-    onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit
-) {
-    var name by rememberSaveable { mutableStateOf("") }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.dialog_new_node_title)) },
-        text = {
-            ExpressiveTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = stringResource(R.string.dialog_node_title_label),
-                modifier = Modifier.fillMaxWidth()
-            )
-        },
-        confirmButton = {
-            Button(onClick = { onConfirm(name) }, modifier = Modifier.bounceClick()) {
-                Text(stringResource(R.string.action_create))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.bounceClick()) {
-                Text(stringResource(R.string.action_cancel))
-            }
-        }
-    )
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun MappingDialog(
-    node: IvrNode,
-    nodes: List<IvrNode>,
-    onDismiss: () -> Unit,
-    onConfirm: (Char, String) -> Unit
-) {
-    val availableTargets = nodes.filter { it.id != node.id }
-    var selectedDigit by rememberSaveable { mutableStateOf('1') }
-    var selectedTargetId by rememberSaveable { mutableStateOf(availableTargets.firstOrNull()?.id.orEmpty()) }
-    var digitExpanded by remember { mutableStateOf(false) }
-    var targetExpanded by remember { mutableStateOf(false) }
-    val digitClickSource = remember { MutableInteractionSource() }
-    val targetClickSource = remember { MutableInteractionSource() }
-    val canConfirm = availableTargets.isNotEmpty() && selectedTargetId.isNotBlank()
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.dialog_add_mapping_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    androidx.compose.material3.OutlinedTextField(
-                        value = selectedDigit.toString(),
-                        onValueChange = {},
-                        readOnly = true,
-                        label = { Text(stringResource(R.string.dialog_digit_label)) },
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = digitExpanded) },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .clickable(
-                                interactionSource = digitClickSource,
-                                indication = null
-                            ) { digitExpanded = !digitExpanded }
-                    )
-                    DropdownMenu(
-                        expanded = digitExpanded,
-                        onDismissRequest = { digitExpanded = false }
-                    ) {
-                        listOf('1','2','3','4','5','6','7','8','9','*','#').forEach { digit ->
-                            DropdownMenuItem(
-                                text = { Text(digit.toString()) },
-                                onClick = {
-                                    selectedDigit = digit
-                                    digitExpanded = false
-                                }
-                            )
-                        }
-                    }
-                }
-
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    androidx.compose.material3.OutlinedTextField(
-                        value = availableTargets.firstOrNull { it.id == selectedTargetId }?.title.orEmpty(),
-                        onValueChange = {},
-                        readOnly = true,
-                        label = { Text(stringResource(R.string.dialog_target_node_label)) },
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = targetExpanded) },
-                        modifier = Modifier.fillMaxWidth(),
-                        enabled = availableTargets.isNotEmpty()
-                    )
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .clickable(
-                                interactionSource = targetClickSource,
-                                indication = null,
-                                enabled = availableTargets.isNotEmpty()
-                            ) { targetExpanded = !targetExpanded }
-                    )
-                    DropdownMenu(
-                        expanded = targetExpanded,
-                        onDismissRequest = { targetExpanded = false }
-                    ) {
-                        availableTargets.forEach { target ->
-                            DropdownMenuItem(
-                                text = { Text(target.title) },
-                                onClick = {
-                                    selectedTargetId = target.id
-                                    targetExpanded = false
-                                }
-                            )
-                        }
-                    }
-                }
-
-                if (availableTargets.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.dialog_add_another_node),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = { onConfirm(selectedDigit, selectedTargetId) },
-                enabled = canConfirm,
-                modifier = Modifier.bounceClick(enabled = canConfirm)
-            ) {
-                Text(stringResource(R.string.action_add))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.bounceClick()) {
-                Text(stringResource(R.string.action_cancel))
-            }
-        }
-    )
-}
 
 private fun openCallingAccounts(context: Context, viewModel: FakeCallViewModel) {
     val intent = viewModel.openCallingAccountsIntent()
@@ -2110,16 +1669,6 @@ private fun openCallingAccounts(context: Context, viewModel: FakeCallViewModel) 
     }
 }
 
-private fun openAccessibilitySettings(context: Context) {
-    val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-    runCatching {
-        context.startActivity(intent)
-    }.onFailure {
-        if (it is ActivityNotFoundException) {
-            // Ignore silently on unsupported devices.
-        }
-    }
-}
 
 private fun openUrl(context: Context, url: String) {
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
