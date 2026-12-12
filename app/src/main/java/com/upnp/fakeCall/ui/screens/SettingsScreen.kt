@@ -648,13 +648,35 @@ fun SettingsScreen(
                                 onClick = null
                             )
                             SettingsRowDivider()
-                            SettingsRow(
-                                icon = Icons.Default.Code,
-                                title = stringResource(R.string.settings_github_repo),
-                                subtitle = stringResource(R.string.settings_github_repo_name),
-                                value = "GitHub / Gitee",
-                                onClick = { openUrl(context, GITHUB_REPO_URL) }
-                            )
+                            // 原来这一整行点下去只跳 GitHub，右边的 "GitHub / Gitee" 只是个摆设。
+                            // 拆成左右两个按钮，点哪个去哪个。
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.settings_github_repo_name),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    RepoButton(
+                                        label = "GitHub",
+                                        url = GITHUB_REPO_URL,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    RepoButton(
+                                        label = "Gitee",
+                                        url = GITEE_REPO_URL,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
                         }
                     }
 
@@ -1543,6 +1565,34 @@ private fun SettingsRow(
     }
 }
 
+/**
+ * 仓库按钮：GitHub / Gitee 是品牌名，不翻译，所以不走词条，
+ * 省掉 36 个语种各加一条的功夫。
+ */
+@Composable
+private fun RepoButton(label: String, url: String, modifier: Modifier = Modifier) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    FilledTonalButton(
+        onClick = { openUrl(context, url) },
+        modifier = modifier.height(44.dp),
+        shape = RoundedCornerShape(14.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp)
+    ) {
+        Icon(
+            imageVector = Icons.Default.Code,
+            contentDescription = null,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(modifier = Modifier.width(6.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+        )
+    }
+}
+
 @Composable
 private fun SettingsRowDivider() {
     HorizontalDivider(
@@ -2059,3 +2109,4 @@ private fun openUrl(context: Context, url: String) {
 }
 
 private const val GITHUB_REPO_URL = "https://github.com/TieProMax/QCall"
+private const val GITEE_REPO_URL = "https://gitee.com/TieProMax/qcall"

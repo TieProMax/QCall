@@ -55,8 +55,8 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.rounded.Phone
@@ -901,7 +901,9 @@ private fun ContactChip(
         },
         tonalElevation = if (isSelected) 2.dp else 1.dp,
         modifier = modifier
-            .height(162.dp)
+            // 原来卡片里有个 58dp 的圆形头像，两列排下来整块 162dp，
+            // 把「什么时候来电话」和主按钮都挤到首屏外面去了；头像去掉后改 76dp 横条。
+            .height(76.dp)
             .clip(RoundedCornerShape(22.dp))
             .graphicsLayer {
                 scaleX = scale
@@ -943,10 +945,12 @@ private fun ContactChip(
                     contentAlignment = Alignment.Center
                 ) {
                     androidx.compose.material3.Icon(
+                        // 原来这里是空心/实心五角星，没人看得懂那是"置顶"，
+                        // 换成图钉：实心=已置顶，空心=点一下钉在首页
                         imageVector = if (isPinned) {
-                            Icons.Outlined.Star
+                            Icons.Filled.PushPin
                         } else {
-                            Icons.Outlined.StarBorder
+                            Icons.Outlined.PushPin
                         },
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
@@ -959,107 +963,32 @@ private fun ContactChip(
                 }
             }
 
-            BoxWithConstraints(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    // 右上角两个 24dp 按钮是常驻的，文字要提前让开，
+                    // 否则名字长一点就钻到图标底下
+                    .padding(end = 52.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+                horizontalAlignment = Alignment.Start
             ) {
-                val avatarSize = when {
-                    maxWidth < 90.dp -> 42.dp
-                    maxWidth < 104.dp -> 48.dp
-                    else -> if (isSelected) 58.dp else 52.dp
-                }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    ContactAvatar(
-                        name = contact.displayName,
-                        photoUri = contact.photoUri,
-                        avatarBase64 = contact.avatarBase64,
-                        size = avatarSize
-                    )
-                    Text(
-                        text = contact.displayName,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    if (isSelected) {
-                        Text(
-                            text = stringResource(R.string.selected_short),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                            maxLines = 1
-                        )
-                    } else {
-                        Spacer(modifier = Modifier.height(18.dp))
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ContactAvatar(
-    name: String,
-    photoUri: String,
-    avatarBase64: String,
-    size: Dp
-) {
-    val context = LocalContext.current
-    val imageBitmap: ImageBitmap? = remember(avatarBase64, photoUri) {
-        val fromBase64 = runCatching {
-            if (avatarBase64.isBlank()) return@runCatching null
-            val bytes = android.util.Base64.decode(avatarBase64, android.util.Base64.DEFAULT)
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
-        }.getOrNull()
-        if (fromBase64 != null) {
-            fromBase64
-        } else if (photoUri.isBlank()) {
-            null
-        } else {
-            runCatching {
-                val uri = Uri.parse(photoUri)
-                context.contentResolver.openInputStream(uri)?.use { stream ->
-                    BitmapFactory.decodeStream(stream)?.asImageBitmap()
-                }
-            }.getOrNull()
-        }
-    }
-
-    Surface(
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        modifier = Modifier.size(size)
-    ) {
-        if (imageBitmap != null) {
-            Image(
-                bitmap = imageBitmap,
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else {
-            Box(contentAlignment = Alignment.Center) {
                 Text(
-                    text = initialsForName(name),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                    text = contact.displayName,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
+                if (isSelected) {
+                    Text(
+                        text = stringResource(R.string.selected_short),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1
+                    )
+                }
             }
         }
-    }
-}
-
-private fun initialsForName(name: String): String {
-    val parts = name.trim().split(" ").filter { it.isNotBlank() }
-    return when {
-        parts.isEmpty() -> "?"
-        parts.size == 1 -> parts.first().take(1).uppercase()
-        else -> (parts[0].take(1) + parts[1].take(1)).uppercase()
     }
 }
 
