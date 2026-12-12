@@ -2,7 +2,7 @@
 <resources>
 
     <style name="Theme.Phony" parent="android:Theme.Material.Light.NoActionBar" />
-    <style name="Theme.Phony.ShortcutTrigger" parent="android:Theme.Translucent.NoTitleBar">
+    <style name="Theme.Phony.Transparent" parent="android:Theme.Translucent.NoTitleBar">
         <item name="android:windowAnimationStyle">@null</item>
     </style>
 

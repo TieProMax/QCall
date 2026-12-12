@@ -621,7 +621,7 @@ fun CallerInputCard(
         callerInputMode == CallerInputMode.CONTACT ->
             selectedContact?.displayName.orEmpty().ifBlank { "\u2014" }
 
-        isPrivateNumber -> stringResource(R.string.settings_preset_unknown_caller)
+        isPrivateNumber -> stringResource(R.string.caller_unknown_label)
         else -> callerName.trim().ifBlank { "\u2014" }
     }
     val heroNumber = when {
@@ -1169,7 +1169,7 @@ fun TimingSelectionCard(
         // 保存过的预设跟「等一会」是同一类东西，只在那一档出现
         if (mode == 1 && customPresets.isNotEmpty()) {
             Text(
-                text = stringResource(R.string.label_saved_presets),
+                text = stringResource(R.string.label_saved_durations),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1194,7 +1194,7 @@ fun TimingSelectionCard(
                             Text(formatPreset(preset), style = MaterialTheme.typography.labelLarge)
                             AnimatedIcon(
                                 imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.cd_remove_preset),
+                                contentDescription = stringResource(R.string.cd_remove_saved_duration),
                                 size = 28.dp,
                                 shape = CircleShape,
                                 backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,

@@ -85,7 +85,7 @@ class FakeCallSchedulerService : Service() {
                         delay(delaySeconds * 1_000L)
                         // 一次性的运行时语音设置必须在触发前写好：应用内模式由服务消费，
                         // 系统模式由连接层消费，两边读的是同一批 key。
-                        QuickTriggerManager.configureRuntimeAudioOverride(
+                        RuntimeAudioOverride.configureRuntimeAudioOverride(
                             applicationContext,
                             runtimeAudioUri.ifBlank { null },
                             runtimeAudioName.takeIf { runtimeAudioUri.isNotBlank() }
@@ -97,7 +97,7 @@ class FakeCallSchedulerService : Service() {
                             providerName = providerName.ifBlank { getString(R.string.default_provider_name) }
                         )
                         if (!triggered) {
-                            QuickTriggerManager.configureRuntimeAudioOverride(
+                            RuntimeAudioOverride.configureRuntimeAudioOverride(
                                 applicationContext,
                                 null,
                                 null
@@ -107,9 +107,7 @@ class FakeCallSchedulerService : Service() {
                         applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                             .edit()
                             .remove(KEY_TIMER_ENDS_AT)
-                            .putInt(KEY_ACTIVE_PRESET_SLOT, -1)
                             .apply()
-                        QuickTriggerManager.refreshQuickSettingsTiles(applicationContext)
                         if (wakeLock.isHeld) {
                             runCatching { wakeLock.release() }
                         }
@@ -187,7 +185,6 @@ class FakeCallSchedulerService : Service() {
         private const val WAKE_LOCK_TAG = "fakecall:scheduler-service"
         private const val PREFS_NAME = "fake_call_prefs"
         private const val KEY_TIMER_ENDS_AT = "timer_ends_at"
-        private const val KEY_ACTIVE_PRESET_SLOT = "quick_trigger_active_preset_slot"
 
         private const val ACTION_SCHEDULE_CALL = "com.upnp.fakeCall.action.SCHEDULE"
         private const val ACTION_CANCEL_CALL = "com.upnp.fakeCall.action.CANCEL"

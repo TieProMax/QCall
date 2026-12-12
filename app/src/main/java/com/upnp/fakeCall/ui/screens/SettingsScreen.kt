@@ -123,7 +123,6 @@ import com.upnp.fakeCall.BuildConfig
 import com.upnp.fakeCall.CallUIMode
 import com.upnp.fakeCall.CallUIModeSettings
 import com.upnp.fakeCall.FakeCallViewModel
-import com.upnp.fakeCall.QuickTriggerManager
 import com.upnp.fakeCall.ReleaseInfo
 import com.upnp.fakeCall.R
 import com.upnp.fakeCall.SimProviderOption
@@ -171,9 +170,7 @@ fun SettingsScreen(
         }
     }
 
-    var pendingQuickPresetAudioSlot by rememberSaveable { mutableStateOf<Int?>(null) }
     var isCheckingUpdates by rememberSaveable { mutableStateOf(false) }
-    var quickTriggerDelayExpanded by rememberSaveable { mutableStateOf(false) }
     var updateDialogRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
     var showSimProviderDialog by remember { mutableStateOf(false) }
     var simProviderOptions by remember { mutableStateOf<List<SimProviderOption>>(emptyList()) }
@@ -205,16 +202,6 @@ fun SettingsScreen(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         viewModel.onAudioFileSelected(uri)
-    }
-
-    val quickPresetAudioPickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        val slot = pendingQuickPresetAudioSlot
-        if (slot != null) {
-            viewModel.onQuickTriggerPresetAudioSelected(slot, uri)
-        }
-        pendingQuickPresetAudioSlot = null
     }
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -666,248 +653,6 @@ fun SettingsScreen(
                                         url = GITEE_REPO_URL,
                                         modifier = Modifier.weight(1f)
                                     )
-                                }
-                            }
-                        }
-                    }
-
-                    // ---------- 快捷触发 ----------
-                    item {
-                        SettingsSectionHeader(title = stringResource(R.string.settings_automation_defaults_title))
-                    }
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.AccessTime,
-                            title = stringResource(R.string.settings_automation_defaults_title),
-                            subtitle = stringResource(R.string.settings_automation_subtitle),
-                            onClick = null,
-                            trailingContent = null
-                        ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                ExpressiveTextField(
-                                    value = state.quickTriggerCallerName,
-                                    onValueChange = viewModel::onQuickTriggerCallerNameChange,
-                                    label = stringResource(R.string.settings_default_caller_name_label),
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                ExpressiveTextField(
-                                    value = state.quickTriggerCallerNumber,
-                                    onValueChange = viewModel::onQuickTriggerCallerNumberChange,
-                                    label = stringResource(R.string.settings_default_caller_number_label),
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                Box(modifier = Modifier.fillMaxWidth()) {
-                                    androidx.compose.material3.OutlinedTextField(
-                                        value = FakeCallViewModel.formatDelay(context, state.quickTriggerDelaySeconds),
-                                        onValueChange = {},
-                                        readOnly = true,
-                                        label = { Text(stringResource(R.string.settings_default_delay_label)) },
-                                        trailingIcon = {
-                                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = quickTriggerDelayExpanded)
-                                        },
-                                        modifier = Modifier.fillMaxWidth(),
-                                        shape = RoundedCornerShape(24.dp)
-                                    )
-                                    Box(
-                                        modifier = Modifier
-                                            .matchParentSize()
-                                            .clickable(
-                                                interactionSource = remember { MutableInteractionSource() },
-                                                indication = null
-                                            ) {
-                                                quickTriggerDelayExpanded = !quickTriggerDelayExpanded
-                                            }
-                                    )
-                                    DropdownMenu(
-                                        expanded = quickTriggerDelayExpanded,
-                                        onDismissRequest = { quickTriggerDelayExpanded = false }
-                                    ) {
-                                        viewModel.delayOptionsSeconds.forEach { delaySeconds ->
-                                            DropdownMenuItem(
-                                                text = { Text(FakeCallViewModel.formatDelay(context, delaySeconds)) },
-                                                onClick = {
-                                                    viewModel.onQuickTriggerDelayChange(delaySeconds)
-                                                    quickTriggerDelayExpanded = false
-                                                }
-                                            )
-                                        }
-                                    }
-                                }
-                                Text(
-                                    text = stringResource(R.string.settings_quick_triggers_audio_note_with_preset),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
-                    item {
-                        PreferenceCard(
-                            icon = Icons.Outlined.Star,
-                            title = stringResource(R.string.label_saved_presets),
-                            subtitle = stringResource(R.string.settings_presets_note),
-                            onClick = null,
-                            trailingContent = null
-                        ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                ExpressiveTextField(
-                                    value = state.quickTriggerPresetName,
-                                    onValueChange = viewModel::onQuickTriggerPresetNameChange,
-                                    label = stringResource(R.string.settings_preset_name_label),
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                FilledTonalButton(
-                                    onClick = viewModel::saveQuickTriggerPreset,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .bounceClick(enabled = state.quickTriggerPresets.size < QuickTriggerManager.MAX_PRESETS),
-                                    enabled = state.quickTriggerPresets.size < QuickTriggerManager.MAX_PRESETS
-                                ) {
-                                    Text(
-                                        stringResource(
-                                            R.string.settings_save_preset_button,
-                                            state.quickTriggerPresets.size,
-                                            QuickTriggerManager.MAX_PRESETS
-                                        )
-                                    )
-                                }
-                                if (state.quickTriggerPresets.isEmpty()) {
-                                    Text(
-                                        text = stringResource(R.string.settings_no_quick_trigger_presets),
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                } else {
-                                    state.quickTriggerPresets.forEachIndexed { index, preset ->
-                                        Surface(
-                                            color = MaterialTheme.colorScheme.surfaceContainer,
-                                            shape = RoundedCornerShape(22.dp),
-                                            tonalElevation = 1.dp
-                                        ) {
-                                            Column(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .padding(12.dp),
-                                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                                            ) {
-                                                Text(
-                                                    text = stringResource(
-                                                        R.string.settings_preset_entry_title,
-                                                        index + 1,
-                                                        preset.title
-                                                    ),
-                                                    style = MaterialTheme.typography.titleSmall,
-                                                    color = MaterialTheme.colorScheme.onSurface
-                                                )
-                                                if (state.quickTriggerDefaultPresetSlot == index + 1) {
-                                                    Text(
-                                                        text = stringResource(R.string.settings_default_for_accessibility),
-                                                        style = MaterialTheme.typography.labelLarge,
-                                                        color = MaterialTheme.colorScheme.primary
-                                                    )
-                                                }
-                                                Text(
-                                                    text = "${preset.callerName.ifBlank { stringResource(R.string.settings_preset_unknown_caller) }} • ${preset.callerNumber} • ${FakeCallViewModel.formatDelay(context, preset.delaySeconds)}",
-                                                    style = MaterialTheme.typography.labelLarge,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                                )
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically
-                                                ) {
-                                                    Text(
-                                                        text = stringResource(R.string.settings_preset_custom_audio_toggle),
-                                                        style = MaterialTheme.typography.labelLarge,
-                                                        color = MaterialTheme.colorScheme.onSurface
-                                                    )
-                                                    Switch(
-                                                        checked = preset.useCustomAudio,
-                                                        onCheckedChange = { enabled ->
-                                                            viewModel.onQuickTriggerPresetUseCustomAudioChange(
-                                                                index + 1,
-                                                                enabled
-                                                            )
-                                                        }
-                                                    )
-                                                }
-                                                if (preset.useCustomAudio) {
-                                                    Text(
-                                                        text = stringResource(
-                                                            R.string.settings_preset_custom_audio_current,
-                                                            preset.customAudioName.ifBlank { stringResource(R.string.settings_no_audio_selected) }
-                                                        ),
-                                                        style = MaterialTheme.typography.labelLarge,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                                    )
-                                                    Row(
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                                        verticalAlignment = Alignment.CenterVertically
-                                                    ) {
-                                                        TextButton(
-                                                            onClick = {
-                                                                pendingQuickPresetAudioSlot = index + 1
-                                                                quickPresetAudioPickerLauncher.launch(arrayOf("audio/*"))
-                                                            },
-                                                            modifier = Modifier.bounceClick()
-                                                        ) {
-                                                            Text(stringResource(R.string.settings_select_audio_title))
-                                                        }
-                                                        TextButton(
-                                                            onClick = { viewModel.clearQuickTriggerPresetAudio(index + 1) },
-                                                            enabled = preset.customAudioUri.isNotBlank(),
-                                                            modifier = Modifier.bounceClick(enabled = preset.customAudioUri.isNotBlank())
-                                                        ) {
-                                                            Text(stringResource(R.string.action_clear_audio))
-                                                        }
-                                                    }
-                                                }
-                                                Column(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                                                ) {
-                                                    Row(
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                                        verticalAlignment = Alignment.CenterVertically
-                                                    ) {
-                                                        TextButton(
-                                                            onClick = { viewModel.setQuickTriggerDefaultPreset(index + 1) },
-                                                            modifier = Modifier.bounceClick(),
-                                                            enabled = state.quickTriggerDefaultPresetSlot != index + 1
-                                                        ) {
-                                                            Text(
-                                                                if (state.quickTriggerDefaultPresetSlot == index + 1) {
-                                                                    stringResource(R.string.settings_default_preset_selected)
-                                                                } else {
-                                                                    stringResource(R.string.settings_set_as_default_for_accessibility)
-                                                                }
-                                                            )
-                                                        }
-                                                        TextButton(
-                                                            onClick = { viewModel.applyQuickTriggerPreset(index + 1) },
-                                                            modifier = Modifier.bounceClick()
-                                                        ) {
-                                                            Text(stringResource(R.string.settings_apply_to_defaults))
-                                                        }
-                                                    }
-                                                    Row(
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        horizontalArrangement = Arrangement.End,
-                                                        verticalAlignment = Alignment.CenterVertically
-                                                    ) {
-                                                        TextButton(
-                                                            onClick = { viewModel.removeQuickTriggerPreset(index + 1) },
-                                                            modifier = Modifier.bounceClick()
-                                                        ) {
-                                                            Text(stringResource(R.string.action_remove))
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
                                 }
                             }
                         }

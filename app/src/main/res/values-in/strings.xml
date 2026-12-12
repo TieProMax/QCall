@@ -9,8 +9,8 @@
     <string name="feature_realistic_calls_subtitle">Tampilan panggilan yang keren dengan penjadwalan pintar.</string>
     <string name="feature_quick_presets_title">Preset cepat + waktu tepat</string>
     <string name="feature_quick_presets_subtitle">Jadwalkan langsung atau pilih waktu yang pas.</string>
-    <string name="feature_audio_ivr_title">Audio + routing IVR</string>
-    <string name="feature_audio_ivr_subtitle">Putar audio sendiri dan arahkan pakai nada tombol.</string>
+    <string name="feature_audio_clip_title">Custom audio on answer</string>
+    <string name="feature_audio_clip_subtitle">Play your own clip or read the caller out loud once the call connects.</string>
     <string name="permission_phone_title">Melakukan &amp; mengelola panggilan telepon</string>
     <string name="permission_phone_subtitle">Aktifkan QCall di Akun Panggilan sistem.</string>
     <string name="permission_phone_action">Buka akun panggilan</string>
@@ -44,12 +44,9 @@
     <string name="schedule_kind_exact_time">Waktu tepat</string>
     <string name="schedule_kind_countdown_timer">Hitung mundur</string>
     <string name="schedule_kind_manual_override">Manual</string>
-    <string name="schedule_kind_quick_preset">Preset cepat</string>
     <string name="error_exact_alarms_off_title">Alarm presisi mati.</string>
     <string name="error_exact_alarms_off_subtitle">Nyalakan alarm presisi buat jadwalin panggilan waktu-tepat.</string>
     <string name="error_grant_permissions">Beri izin dan aktifkan penyedia di Pengaturan.</string>
-    <string name="schedule_state_running">Panggilan dijadwalkan</string>
-    <string name="schedule_state_ready">Siap dijadwalkan</string>
     <string name="custom_call_sheet_title">Panggilan Kustom</string>
     <string name="filter_countdown">Hitung Mundur</string>
     <string name="filter_exact_time">Waktu Tepat</string>
@@ -63,8 +60,6 @@
     <!-- Settings -->
     <string name="cd_back">Kembali</string>
     <string name="settings_title">Pengaturan</string>
-    <string name="settings_category_provider">Penyedia</string>
-    <string name="settings_category_setup">Pengaturan awal</string>
     <string name="settings_restart_setup_title">Jalankan pengaturan lagi</string>
     <string name="settings_restart_setup_subtitle">Tinjau izin, akun panggilan, nama SIM, dan langkah baterai.</string>
     <string name="settings_phone_permissions_required_title">Izin telepon diperlukan</string>
@@ -72,16 +67,9 @@
     <string name="settings_provider_name_title">Nama penyedia</string>
     <string name="settings_provider_name_subtitle">Ditampilkan di Akun Panggilan</string>
     <string name="settings_provider_name_label">Nama penyedia</string>
-    <string name="settings_save_provider_title">Simpan &amp; daftarkan penyedia</string>
     <string name="settings_save_provider_subtitle">Buat akun ini tersedia untuk panggilan masuk.</string>
     <string name="settings_use_sim_provider_title">Gunakan nama penyedia SIM</string>
-    <string name="settings_use_sim_provider_subtitle">Pilih nama kartu SIM stabil dari SIM nyata di ponsel ini.</string>
     <string name="settings_enable_provider_title">Aktifkan penyedia di sistem</string>
-    <string name="settings_provider_enabled">Penyedia aktif.</string>
-    <string name="settings_provider_disabled">Buka Akun Panggilan untuk mengaktifkannya.</string>
-    <string name="settings_category_audio">Audio</string>
-    <string name="settings_category_call_behavior">Perilaku panggilan</string>
-    <string name="settings_select_audio_title">Pilih file audio</string>
     <string name="settings_answer_audio_title">Audio jawab</string>
     <string name="settings_answer_audio_summary_silent">Diam setelah dijawab</string>
     <string name="settings_answer_audio_summary_file">File audio: %s</string>
@@ -90,31 +78,13 @@
     <string name="settings_answer_audio_mode_file_title">File audio</string>
     <string name="settings_answer_audio_mode_file_subtitle">File saat ini: %s</string>
     <string name="settings_answer_audio_mode_file_missing">Pilih file buat pakai mode ini.</string>
-    <string name="settings_answer_audio_silent_note">Mode ini ngindarin konflik dengan ngabaikan file terpilih dan sumber IVR.</string>
     <string name="settings_answer_audio_choose_file">Pilih file</string>
     <string name="settings_call_ring_timeout_title">Batas waktu dering panggilan</string>
     <string name="settings_call_ring_timeout_subtitle">Berapa lama panggilan palsu biasa berdering sebelum berakhir kalau nggak diangkat.</string>
-    <string name="settings_call_ring_timeout_label">Panggilan palsu biasa</string>
     <string name="settings_alarm_ring_timeout_title">Batas waktu dering alarm</string>
     <string name="settings_alarm_ring_timeout_subtitle">Berapa lama panggilan mode alarm berdering sebelum berakhir kalau nggak diangkat.</string>
-    <string name="settings_alarm_ring_timeout_label">Panggilan mode alarm</string>
     <string name="settings_ring_timeout_unlimited">Nggak ada batas (terus berdering)</string>
-    <string name="settings_automation_defaults_title">Bawaan Pemicu Cepat</string>
-    <string name="settings_default_caller_name_label">Nama penelepon bawaan</string>
-    <string name="settings_default_caller_number_label">Nomor penelepon bawaan</string>
-    <string name="settings_default_delay_label">Tunda bawaan</string>
-    <string name="settings_quick_triggers_audio_note_with_preset">Pemicu cepat pakai bagian Audio secara bawaan. Kamu bisa aktifin file audio sendiri per preset yang disimpan di bawah.</string>
-    <string name="settings_preset_name_label">Nama preset (opsional)</string>
-    <string name="settings_save_preset_button">Simpan Bawaan Saat Ini Sebagai Preset (%1$d/%2$d)</string>
-    <string name="settings_no_quick_trigger_presets">Belum ada preset pemicu cepat. Simpan satu buat munculin sebagai aksi aplikasi peluncur dan tile Quick Settings.</string>
-    <string name="settings_preset_entry_title">Preset %1$d: %2$s</string>
-    <string name="settings_preset_unknown_caller">Penelepon Tidak Dikenal</string>
-    <string name="settings_preset_custom_audio_toggle">Pakai audio sendiri buat preset ini</string>
-    <string name="settings_preset_custom_audio_current">Audio preset: %1$s</string>
-    <string name="settings_apply_to_defaults">Terapkan ke Bawaan</string>
-    <string name="settings_about_title">Tentang &amp; Pembaruan</string>
-    <string name="settings_current_version">Versi Saat Ini: %s</string>
-    <string name="settings_github_repo">Repositori GitHub</string>
+    <string name="caller_unknown_label">Penelepon Tidak Dikenal</string>
     <string name="settings_github_repo_name" translatable="false">TieProMax/QCall</string>
     <string name="settings_checking_updates">Memeriksa\u2026</string>
     <string name="settings_check_for_updates">Periksa Pembaruan</string>
@@ -128,20 +98,17 @@
     <string name="update_download_failed">Unduhan gagal. Periksa koneksi Anda dan coba lagi.</string>
     <string name="update_package_invalid">File ini bukan build QCall resmi, jadi tidak dipasang.</string>
     <string name="action_later">Nanti</string>
-    <string name="settings_no_audio_selected">Tidak ada audio dipilih</string>
 
     <!-- Components -->
-    <string name="caller_details_title">Detail Penelepon</string>
     <string name="caller_mode_manual">Nama + nomor</string>
     <string name="caller_mode_contact">Kontak</string>
     <string name="label_caller_name">Nama penelepon</string>
     <string name="label_caller_number">Nomor penelepon</string>
     <string name="action_select_contact">Pilih kontak</string>
-    <string name="selected_short">Terpilih</string>
     <string name="hint_shown_on_incoming_call">Ditampilkan di layar panggilan masuk.</string>
     <string name="timing_title">Kapan panggilan harus masuk</string>
-    <string name="label_saved_presets">Preset tersimpan</string>
-    <string name="cd_remove_preset">Hapus preset</string>
+    <string name="label_saved_durations">Preset tersimpan</string>
+    <string name="cd_remove_saved_duration">Hapus preset</string>
     <string name="audio_preview_title">Audio jawab</string>
     <string name="audio_preview_mode_selected_audio">Audio terpilih</string>
     <string name="audio_preview_mode_silent">Tidak ada audio jawab</string>
@@ -149,7 +116,7 @@
     <string name="audio_preview_silent_after_answer">Diam setelah dijawab</string>
     <string name="audio_preview_selected_audio_helper">Audio terpilih ini diputar saat panggilan diangkat.</string>
     <string name="audio_preview_selected_audio_missing_helper">Mode file audio aktif, tapi belum ada file dipilih. Pilih file di pengaturan.</string>
-    <string name="audio_preview_silent_helper">Nggak ada audio, TTS, atau menu IVR yang bakal diputar setelah panggilan diangkat.</string>
+    <string name="audio_preview_silent_helper">No audio or voice playback will start after the call is answered.</string>
     <string name="action_stop">Berhenti</string>
     <string name="action_play">Putar</string>
     <string name="action_clear_audio">Hapus audio</string>
@@ -179,19 +146,6 @@
     <string name="notification_scheduled_text">Panggilan masuk dalam %1$d detik dari %2$s</string>
     <string name="notification_unknown_caller">Tidak Dikenal</string>
 
-    <!-- Quick Trigger Tile -->
-    <string name="tile_preset_label">Preset %d</string>
-    <string name="tile_service_preset_1">QCall Preset 1</string>
-    <string name="tile_service_preset_2">QCall Preset 2</string>
-    <string name="tile_service_preset_3">QCall Preset 3</string>
-    <string name="tile_service_preset_4">QCall Preset 4</string>
-    <string name="tile_service_preset_5">QCall Preset 5</string>
-    <string name="tile_not_configured">Belum dikonfigurasi</string>
-    <string name="toast_triggering_now">Memicu QCall sekarang\u2026</string>
-    <string name="toast_scheduled_in">QCall terjadwal dalam %d detik</string>
-    <string name="toast_preset_not_configured">Preset %d belum dikonfigurasi</string>
-    <string name="toast_preset_run_failed">Tidak dapat menjalankan preset %d</string>
-    <string name="toast_call_scheduling_failed">QCall tidak dapat dijadwalkan</string>
 
     <!-- Update banner -->
     <string name="update_available_banner">Pembaruan %s tersedia!</string>
@@ -199,22 +153,11 @@
     <string name="cd_dismiss_update">Abaikan pemberitahuan pembaruan</string>
 
     <!-- Misc labels -->
-    <string name="label_unknown">Tidak Diketahui</string>
     <string name="delay_now">Sekarang</string>
 
     <!-- Status messages -->
     <string name="status_grant_permissions">Beri izin telepon untuk melanjutkan.</string>
     <string name="status_grant_permissions_first">Beri izin telepon terlebih dahulu.</string>
-    <string name="status_quick_trigger_preset_saved">Preset pemicu cepat tersimpan.</string>
-    <string name="status_quick_trigger_preset_limit">Kamu cuma bisa simpan maksimal 5 preset pemicu cepat.</string>
-    <string name="status_enter_caller_number_preset">Isi nomor penelepon dulu sebelum simpan preset.</string>
-    <string name="status_preset_not_found">Preset nggak ketemu.</string>
-    <string name="status_preset_applied">Preset diterapkan ke bawaan pemicu cepat.</string>
-    <string name="status_quick_trigger_preset_removed">Preset pemicu cepat dihapus.</string>
-    <string name="status_quick_trigger_preset_audio_enabled">Preset sekarang pakai file audio sendiri.</string>
-    <string name="status_quick_trigger_preset_audio_disabled">Preset sekarang pakai pengaturan audio bawaan.</string>
-    <string name="status_quick_trigger_preset_audio_selected">Audio preset dipilih: %1$s</string>
-    <string name="status_quick_trigger_preset_audio_cleared">Audio preset dihapus.</string>
     <string name="status_preset_already_saved">Preset udah tersimpan.</string>
     <string name="status_custom_preset_saved">Preset sendiri tersimpan.</string>
     <string name="status_preset_removed">Preset dihapus.</string>
@@ -301,8 +244,6 @@
     <string name="settings_language_subtitle">Change the display language of the app.</string>
     <string name="language_follow_system">Follow system</string>
     <string name="onboarding_language_title">Choose your language</string>
-    <string name="onboarding_language_subtitle">You can change this later in Settings.</string>
-    <string name="settings_category_app">App</string>
     <string name="onboarding_adb_command_telecomui">adb shell am start -a android.intent.action.MAIN -n com.google.android.telecomui/com.android.server.telecomui.settings.EnableAccountPreferenceActivity</string>
     <string name="onboarding_adb_enable_command">adb shell telecom set-phone-account-enabled com.upnp.fakeCall/com.upnp.fakeCall.FakeCallConnectionService fake_call_provider_account 0</string>
     <string name="sms_title">Pesan simulasi</string>
@@ -340,7 +281,6 @@
     <string name="sms_write_failed">Tidak dapat menulis ke Pesan sistem</string>
     <string name="sms_written_count">%1$d pesan telah ditulis</string>
     <string name="sms_role_request_hint">Izinkan QCall sebagai aplikasi SMS default, lalu kembali lagi.</string>
-    <string name="sms_role_unsupported">Perangkat ini tidak mengizinkan perubahan aplikasi SMS default dari dalam aplikasi.</string>
     <string name="sms_detail_subtitle">Percakapan simulasi</string>
     <string name="sms_relay_channel_name">Pesan nyata saat QCall adalah default</string>
     <string name="sms_relay_channel_desc">Meneruskan teks nyata yang masuk sehingga tidak ada yang hilang.</string>
@@ -414,18 +354,6 @@
     <string name="timing_now_title">Langsung</string>
     <string name="timing_now_hint">Ketuk tombol di bawah, langsung berdering</string>
     <string name="timing_swipe_hint">Geser ke samping untuk waktu lebih lama</string>
-    <string name="quick_card_title">Picu tanpa membuka aplikasi</string>
-    <string name="quick_card_hint">Keduanya bisa</string>
-    <string name="quick_tile_title">Ubin notifikasi</string>
-    <string name="quick_tile_subtitle">Satu ketuk memanggil, tanpa buka kunci</string>
-    <string name="quick_shortcut_title">Pintasan layar utama</string>
-    <string name="quick_shortcut_subtitle">Tekan lama ikon untuk memilih preset</string>
-    <string name="quick_action_add">Tambahkan</string>
-    <string name="quick_state_added">Ditambahkan</string>
-    <string name="quick_state_ready">Siap</string>
-    <string name="quick_state_need_preset">Atur preset dulu</string>
-    <string name="quick_tile_toast_manual">Tarik panel notifikasi, ketuk edit, lalu tarik ubin QCall masuk</string>
-    <string name="quick_shortcut_toast">Tekan lama ikon QCall di layar utama untuk memilih preset</string>
     <string name="settings_column_subtitle">Perubahan langsung berlaku - tanpa mulai ulang</string>
     <string name="settings_section_comm">Panggilan</string>
     <string name="settings_section_after_call">Setelah dijawab</string>

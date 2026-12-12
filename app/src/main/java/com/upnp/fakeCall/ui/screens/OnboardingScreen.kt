@@ -36,6 +36,7 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material.icons.rounded.RadioButtonChecked
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
@@ -693,9 +694,9 @@ private fun FeatureCard() {
                 subtitle = stringResource(R.string.feature_quick_presets_subtitle)
             )
             FeatureRow(
-                icon = Icons.Outlined.Settings,
-                title = stringResource(R.string.feature_audio_ivr_title),
-                subtitle = stringResource(R.string.feature_audio_ivr_subtitle)
+                icon = Icons.Outlined.VolumeUp,
+                title = stringResource(R.string.feature_audio_clip_title),
+                subtitle = stringResource(R.string.feature_audio_clip_subtitle)
             )
         }
     }

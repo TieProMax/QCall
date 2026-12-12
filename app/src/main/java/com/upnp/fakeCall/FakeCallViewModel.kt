@@ -104,12 +104,6 @@ data class FakeCallUiState(
     val isTimerRunning: Boolean = false,
     val timerEndsAtMillis: Long = 0L,
     val statusMessage: String = "",
-    val quickTriggerCallerName: String = "",
-    val quickTriggerCallerNumber: String = "",
-    val quickTriggerDelaySeconds: Int = QuickTriggerManager.DEFAULT_DELAY_SECONDS,
-    val quickTriggerPresetName: String = "",
-    val quickTriggerPresets: List<QuickTriggerPreset> = emptyList(),
-    val quickTriggerDefaultPresetSlot: Int? = null,
     val callRingTimeoutSeconds: Int = 45,
     val alarmRingTimeoutSeconds: Int = 0,
     val alarmModeItems: List<AlarmModeItem> = emptyList(),
@@ -124,8 +118,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
     private val telecomHelper = TelecomHelper(application)
     private val prefs = application.getSharedPreferences(PREFS_NAME, 0)
     private val updateChecker = UpdateChecker()
-    private val quickTriggerDefaults = QuickTriggerManager.loadDefaults(application)
-    private val quickTriggerPresets = QuickTriggerManager.loadPresets(application)
     private val initialAlarmModeItems = AlarmModeRepository.load(application)
     private val initialPinnedContacts = parseContactList(prefs.getString(KEY_PINNED_CONTACTS, "").orEmpty())
     private val initialRecentContacts = pruneRecentContacts(
@@ -163,12 +155,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             selectedAudioUri = prefs.getString(KEY_AUDIO_URI, "").orEmpty(),
             selectedAudioName = prefs.getString(KEY_AUDIO_NAME, application.getString(R.string.default_audio_name)).orEmpty(),
             timerEndsAtMillis = prefs.getLong(KEY_TIMER_ENDS_AT, 0L),
-            quickTriggerCallerName = quickTriggerDefaults.callerName,
-            quickTriggerCallerNumber = quickTriggerDefaults.callerNumber,
-            quickTriggerDelaySeconds = quickTriggerDefaults.delaySeconds,
-            quickTriggerPresetName = prefs.getString(KEY_QUICK_TRIGGER_PRESET_NAME, "").orEmpty(),
-            quickTriggerPresets = quickTriggerPresets,
-            quickTriggerDefaultPresetSlot = QuickTriggerManager.loadDefaultPresetSlot(application),
             callRingTimeoutSeconds = prefs.getInt(KEY_CALL_RING_TIMEOUT_SECONDS, DEFAULT_CALL_RING_TIMEOUT_SECONDS)
                 .coerceAtLeast(0),
             alarmRingTimeoutSeconds = prefs.getInt(KEY_ALARM_RING_TIMEOUT_SECONDS, DEFAULT_ALARM_RING_TIMEOUT_SECONDS)
@@ -200,7 +186,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             }
         }
         ensurePhoneAccountRegistered()
-        QuickTriggerManager.updateLauncherShortcuts(application)
     }
 
     suspend fun checkForUpdatesManual(): UpdateCheckResult {
@@ -231,18 +216,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         _uiState.update { it.copy(providerName = value) }
     }
 
-    fun onQuickTriggerCallerNameChange(value: String) {
-        saveQuickTriggerDefaults(uiState.value.copy(quickTriggerCallerName = value))
-    }
-
-    fun onQuickTriggerCallerNumberChange(value: String) {
-        saveQuickTriggerDefaults(uiState.value.copy(quickTriggerCallerNumber = value))
-    }
-
-    fun onQuickTriggerDelayChange(delaySeconds: Int) {
-        saveQuickTriggerDefaults(uiState.value.copy(quickTriggerDelaySeconds = delaySeconds))
-    }
-
     fun onCallRingTimeoutChange(timeoutSeconds: Int) {
         val normalized = timeoutSeconds.coerceAtLeast(0)
         prefs.edit().putInt(KEY_CALL_RING_TIMEOUT_SECONDS, normalized).apply()
@@ -253,11 +226,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         val normalized = timeoutSeconds.coerceAtLeast(0)
         prefs.edit().putInt(KEY_ALARM_RING_TIMEOUT_SECONDS, normalized).apply()
         _uiState.update { it.copy(alarmRingTimeoutSeconds = normalized) }
-    }
-
-    fun onQuickTriggerPresetNameChange(value: String) {
-        prefs.edit().putString(KEY_QUICK_TRIGGER_PRESET_NAME, value).apply()
-        _uiState.update { it.copy(quickTriggerPresetName = value) }
     }
 
     fun newAlarmModeDraft(): AlarmModeDraft {
@@ -433,107 +401,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             enabledItem.copy(nextTriggerAtMillis = triggerAtMillis)
         )
         _uiState.update { it.copy(alarmModeItems = updated) }
-    }
-
-    fun saveQuickTriggerPreset() {
-        val customName = uiState.value.quickTriggerPresetName.trim()
-        val result = QuickTriggerManager.saveCurrentDefaultsAsPreset(
-            context = getApplication(),
-            customTitle = customName
-        )
-        val status = when (result) {
-            QuickTriggerPresetSaveResult.SAVED -> str(R.string.status_quick_trigger_preset_saved)
-            QuickTriggerPresetSaveResult.LIMIT_REACHED -> str(R.string.status_quick_trigger_preset_limit)
-            QuickTriggerPresetSaveResult.INVALID_DATA -> str(R.string.status_enter_caller_number_preset)
-        }
-        refreshQuickTriggerPresets(status)
-        if (result == QuickTriggerPresetSaveResult.SAVED) {
-            prefs.edit().putString(KEY_QUICK_TRIGGER_PRESET_NAME, "").apply()
-            _uiState.update { it.copy(quickTriggerPresetName = "") }
-        }
-    }
-
-    fun applyQuickTriggerPreset(slot: Int) {
-        val applied = QuickTriggerManager.applyPresetToDefaults(getApplication(), slot)
-        if (!applied) {
-            _uiState.update { it.copy(statusMessage = str(R.string.status_preset_not_found)) }
-            return
-        }
-        val defaults = QuickTriggerManager.loadDefaults(getApplication())
-        _uiState.update {
-            it.copy(
-                quickTriggerCallerName = defaults.callerName,
-                quickTriggerCallerNumber = defaults.callerNumber,
-                quickTriggerDelaySeconds = defaults.delaySeconds,
-                statusMessage = str(R.string.status_preset_applied)
-            )
-        }
-    }
-
-    fun removeQuickTriggerPreset(slot: Int) {
-        val removed = QuickTriggerManager.removePreset(getApplication(), slot)
-        val status = if (removed) {
-            str(R.string.status_quick_trigger_preset_removed)
-        } else {
-            str(R.string.status_preset_not_found)
-        }
-        refreshQuickTriggerPresets(status)
-    }
-
-    fun setQuickTriggerDefaultPreset(slot: Int) {
-        val updated = QuickTriggerManager.setDefaultPresetSlot(getApplication(), slot)
-        val status = if (updated) {
-            str(R.string.status_quick_trigger_default_preset_set, slot)
-        } else {
-            str(R.string.status_preset_not_found)
-        }
-        refreshQuickTriggerPresets(status)
-    }
-
-    fun onQuickTriggerPresetUseCustomAudioChange(slot: Int, enabled: Boolean) {
-        val updated = QuickTriggerManager.updatePresetAudioMode(getApplication(), slot, enabled)
-        val status = if (updated) {
-            if (enabled) {
-                str(R.string.status_quick_trigger_preset_audio_enabled)
-            } else {
-                str(R.string.status_quick_trigger_preset_audio_disabled)
-            }
-        } else {
-            str(R.string.status_preset_not_found)
-        }
-        refreshQuickTriggerPresets(status)
-    }
-
-    fun onQuickTriggerPresetAudioSelected(slot: Int, uri: Uri?) {
-        if (uri == null) return
-        val app = getApplication<Application>()
-        val resolver = app.contentResolver
-        runCatching {
-            resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        val label = resolveDisplayName(uri)
-        val updated = QuickTriggerManager.updatePresetAudio(
-            context = app,
-            slot = slot,
-            audioUri = uri.toString(),
-            audioName = label
-        )
-        val status = if (updated) {
-            str(R.string.status_quick_trigger_preset_audio_selected, label)
-        } else {
-            str(R.string.status_preset_not_found)
-        }
-        refreshQuickTriggerPresets(status)
-    }
-
-    fun clearQuickTriggerPresetAudio(slot: Int) {
-        val cleared = QuickTriggerManager.clearPresetAudio(getApplication(), slot)
-        val status = if (cleared) {
-            str(R.string.status_quick_trigger_preset_audio_cleared)
-        } else {
-            str(R.string.status_preset_not_found)
-        }
-        refreshQuickTriggerPresets(status)
     }
 
     fun onCallerNameChange(value: String) {
@@ -1051,7 +918,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             )
 
             prefs.edit().remove(KEY_TIMER_ENDS_AT).apply()
-            prefs.edit().putInt(KEY_ACTIVE_PRESET_SLOT, -1).apply()
             _uiState.update {
                 it.copy(
                     isTimerRunning = false,
@@ -1063,7 +929,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                     }
                 )
             }
-            QuickTriggerManager.refreshQuickSettingsTiles(getApplication())
             return
         }
 
@@ -1085,7 +950,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
             }
             prefs.edit()
                 .putLong(KEY_TIMER_ENDS_AT, triggerAtMillis)
-                .putInt(KEY_ACTIVE_PRESET_SLOT, -1)
                 .apply()
             _uiState.update {
                 it.copy(
@@ -1094,7 +958,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                     statusMessage = buildScheduleStatus(state.scheduleKind, selectedDelaySeconds, triggerAtMillis)
                 )
             }
-            QuickTriggerManager.refreshQuickSettingsTiles(getApplication())
             return
         }
 
@@ -1116,7 +979,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
 
         prefs.edit()
             .putLong(KEY_TIMER_ENDS_AT, triggerAtMillis)
-            .putInt(KEY_ACTIVE_PRESET_SLOT, -1)
             .apply()
         _uiState.update {
             it.copy(
@@ -1125,7 +987,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                 statusMessage = buildScheduleStatus(state.scheduleKind, selectedDelaySeconds, triggerAtMillis)
             )
         }
-        QuickTriggerManager.refreshQuickSettingsTiles(getApplication())
     }
 
     private fun cancelTimer() {
@@ -1133,7 +994,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         FakeCallSchedulerService.cancel(getApplication())
         prefs.edit()
             .remove(KEY_TIMER_ENDS_AT)
-            .putInt(KEY_ACTIVE_PRESET_SLOT, -1)
             .apply()
         _uiState.update {
             it.copy(
@@ -1142,7 +1002,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
                 statusMessage = str(R.string.status_timer_cancelled)
             )
         }
-        QuickTriggerManager.refreshQuickSettingsTiles(getApplication())
     }
 
     private fun syncRunningTimerState() {
@@ -1286,39 +1145,6 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    private fun saveQuickTriggerDefaults(state: FakeCallUiState) {
-        val existingDefaults = QuickTriggerManager.loadDefaults(getApplication())
-        QuickTriggerManager.saveDefaults(
-            context = getApplication(),
-            defaults = QuickTriggerDefaults(
-                callerName = state.quickTriggerCallerName,
-                callerNumber = state.quickTriggerCallerNumber,
-                delaySeconds = state.quickTriggerDelaySeconds,
-                useCustomAudioOverride = existingDefaults.useCustomAudioOverride,
-                customAudioUri = existingDefaults.customAudioUri,
-                customAudioName = existingDefaults.customAudioName
-            )
-        )
-        _uiState.update {
-            it.copy(
-                quickTriggerCallerName = state.quickTriggerCallerName,
-                quickTriggerCallerNumber = state.quickTriggerCallerNumber,
-                quickTriggerDelaySeconds = state.quickTriggerDelaySeconds
-            )
-        }
-    }
-
-    private fun refreshQuickTriggerPresets(statusMessage: String) {
-        val application = getApplication<Application>()
-        _uiState.update {
-            it.copy(
-                quickTriggerPresets = QuickTriggerManager.loadPresets(application),
-                quickTriggerDefaultPresetSlot = QuickTriggerManager.loadDefaultPresetSlot(application),
-                statusMessage = statusMessage
-            )
-        }
-    }
-
     private fun customCountdownSeconds(state: FakeCallUiState): Int {
         val minutes = state.customCountdownMinutes.coerceAtLeast(0)
         val seconds = state.customCountdownSeconds.coerceAtLeast(0)
@@ -1328,7 +1154,7 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
     private fun loadAnswerAudioMode(context: Context): AnswerAudioMode {
         val selectedAudioUri = prefs.getString(KEY_AUDIO_URI, "").orEmpty()
         val storedMode = prefs.getString(KEY_ANSWER_AUDIO_MODE, "").orEmpty()
-        // 旧版本可能存过 CUSTOM_IVR（该模式已移除）：valueOf 失败就按"有没有选过音频"回退
+        // 旧版本可能存过已移除的模式名：valueOf 失败就按"有没有选过音频"回退
         val parsedMode = runCatching { AnswerAudioMode.valueOf(storedMode) }.getOrNull()
         val legacyMode = parsedMode ?: when {
             selectedAudioUri.isNotBlank() -> AnswerAudioMode.AUDIO_FILE
@@ -1757,12 +1583,10 @@ class FakeCallViewModel(application: Application) : AndroidViewModel(application
         private const val KEY_CUSTOM_EXACT_MINUTE = "custom_exact_minute"
         private const val KEY_CUSTOM_PRESETS = "custom_presets"
         private const val KEY_TIMER_ENDS_AT = "timer_ends_at"
-        private const val KEY_ACTIVE_PRESET_SLOT = "quick_trigger_active_preset_slot"
         private const val KEY_ANSWER_AUDIO_MODE = "answer_audio_mode"
         private const val KEY_AUDIO_URI = "audio_uri"
         private const val KEY_AUDIO_NAME = "audio_name"
         private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
-        private const val KEY_QUICK_TRIGGER_PRESET_NAME = "quick_trigger_preset_name"
         private const val KEY_CALL_RING_TIMEOUT_SECONDS = "call_ring_timeout_seconds"
         private const val KEY_ALARM_RING_TIMEOUT_SECONDS = "alarm_ring_timeout_seconds"
         private const val DEFAULT_CALL_RING_TIMEOUT_SECONDS = 45

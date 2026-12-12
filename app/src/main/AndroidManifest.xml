@@ -92,65 +92,10 @@
             android:exported="false"
             android:foregroundServiceType="shortService" />
 
-        <service
-            android:name=".QuickTriggerTile1Service"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@drawable/ic_quick_trigger_phone"
-            android:label="@string/tile_service_preset_1"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
 
-        <service
-            android:name=".QuickTriggerTile2Service"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@drawable/ic_quick_trigger_phone"
-            android:label="@string/tile_service_preset_2"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
 
-        <service
-            android:name=".QuickTriggerTile3Service"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@drawable/ic_quick_trigger_phone"
-            android:label="@string/tile_service_preset_3"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
 
-        <service
-            android:name=".QuickTriggerTile4Service"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@drawable/ic_quick_trigger_phone"
-            android:label="@string/tile_service_preset_4"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
 
-        <service
-            android:name=".QuickTriggerTile5Service"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@drawable/ic_quick_trigger_phone"
-            android:label="@string/tile_service_preset_5"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
 
         <receiver
             android:name=".FakeCallAlarmReceiver"
@@ -212,7 +157,7 @@
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"
-            android:theme="@style/Theme.Phony.ShortcutTrigger">
+            android:theme="@style/Theme.Phony.Transparent">
             <intent-filter>
                 <action android:name="android.provider.Telephony.ACTION_CHANGE_DEFAULT" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -237,14 +182,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ShortcutTriggerActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:noHistory="true"
-            android:taskAffinity=""
-            android:theme="@style/Theme.Phony.ShortcutTrigger" />
 
         <!-- 应用内来电：不注册通话账户，自己弹全屏界面。铃声、震动、超时都归这个服务管。 -->
         <service
