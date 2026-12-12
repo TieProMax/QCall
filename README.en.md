@@ -21,7 +21,7 @@ Since v2.20 there are **two ways to present a call**. Pick one in the first-run 
 
 Since v3.0.1 there are **two builds**: the direct build (from GitHub / Gitee, with in-app updates) and the store build (for app marketplaces, with no network calls, declared as an offline app). Calls and SMS work identically in both; only the upgrade path differs — in-app for the direct build, through the store for the other.
 
-v3.1.0 aligns the interface with the design source: the bottom navigation is now four labelled items (Calls / Alarms / SMS / Settings), the top-right gear on the dashboard is gone, the contact card is rearranged so long names show in full, and tapping the audio card opens the "audio after answer" picker directly.
+v3.1.0 aligns the interface with the design source: the bottom navigation is now four labelled items (Calls / Alarms / SMS / Settings), the top-right gear on the dashboard is gone, the contact card is rearranged so long names show in full, and tapping the audio card opens the "audio after answer" picker directly. Since v3.1.2, a downloaded and signature-verified update opens the system installer automatically — no need to tap "install" in the app (the final confirmation in the system dialog is still required by Android security).
 
 Since v2.11 it also includes a **virtual SMS** module: compose simulated messages with a chosen direction and timestamp, and write them into the system Messages database. Once QCall is set as the default SMS app, it also relays real incoming texts (notification plus normal delivery to the inbox).
 
@@ -51,6 +51,7 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 - **Two repository buttons** (v3.0.1): the repository row under Settings → About is now two equal-width buttons, GitHub and Gitee, instead of a row that only opened GitHub.
 - **Two build flavours** (v3.0.1): the same source produces a `direct` build (in-app updates) and a `store` build (no networking), both signed with the same key.
 - **Four-item navigation + direct audio entry** (v3.1.0, corrected in v3.1.1): the bottom navigation is now Calls / Alarms / SMS / Settings with the icon above the label; the top-right gear is removed so Settings has a single entry point. Tapping the audio card opens the "audio after answer" picker (silent / audio file / custom IVR keys) directly, without digging through Settings. v3.1.1 makes this a pop-up on the dashboard itself, so Settings is never opened at all.
+- **Automatic install handoff** (v3.1.2): after an in-app update is downloaded and signature-verified, the system installer opens automatically. If "install unknown apps" permission is not yet granted, it first opens the permission page and resumes the install on return. Android's security model still requires you to confirm "Install" in the system dialog — fully silent installs are not possible.
 - **Full contact names** (v3.1.0): the remove and pin buttons moved to their own row at the top of the contact card, leaving the whole width below for the name across up to two lines — long names are no longer cut off with an ellipsis.
 
 ## Screenshots
