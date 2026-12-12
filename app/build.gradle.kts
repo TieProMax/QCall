@@ -13,8 +13,8 @@ android {
         applicationId = "com.upnp.fakeCall"
         minSdk = 23
         targetSdk = 36
-        versionCode = 55
-        versionName = "3.3.0"
+        versionCode = 56
+        versionName = "3.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

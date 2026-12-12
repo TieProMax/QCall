@@ -59,6 +59,8 @@ v3.1.0 把界面统一到设计稿：底部导航改为四项带文字（来电 
 - **更新安装自动接力**（v3.1.2）：应用内更新下载并通过签名校验后，直接弹出系统安装界面；若尚未授权「安装未知应用」，先跳授权页，授权返回后自动接着弹安装器。系统安全边界决定最后一步「安装」仍需你在系统界面点一下，无法完全静默。
 - **移除按键 IVR / 自动化 API / 无障碍服务**（v3.2.0）：接通后音频只保留「静音 / 音频文件」两档；外部广播触发接口与无障碍快捷触发服务移除，界面里不再出现相关字样；设置页原「自动化」子页取消，两张卡并入主列表。旧配置选过按键 IVR 的升级后自动回退。
 - **移除快捷触发整套 + 清理遗留描述**（v3.3.0）：设置页删掉「快捷触发默认值」和「已保存的预设」两张卡；通知栏磁贴（5 个 TileService）、桌面长按快捷方式（`ShortcutTriggerActivity`）、预设数据结构与相关文案一并移除，长按图标不会再出现空壳入口。引导页、静音说明等处的 IVR 字样全部换成「自定义音频」表述，36 种语言同步；同时清掉 77 条失效字符串。
+- **闹钟指定日期**（v3.4.0）：日程卡多一行「指定日期」，点开系统日期选择器，例如 12 月 20 日 08:00 只响这一次；选了日期后星期选择自动收起（两者互斥），列表显示成「仅 2026年12月20日」。保存时若时间已过去会直接拦下提示重选，响过一次自动关闭不重复，关机错过的情况在下次打开时收尾。每周重复与倒计时不变。
+- **触发失败有提示 + 5 处行为缺陷修复**（v3.4.0）：定时来电没能弹出来时会发一条通知，并在下次打开 App 时于主页提示；改闹钟失败不再连带取消旧闹钟；编辑已关闭的闹钟不再偷偷设上调度；两通来电撞车后挂断不再串音；选「接听后静音」不再因残留录音文件播放旧音频；录音文件被移走后降级静音并提示重选；应用内闹钟恢复遵守「闹钟响铃时长」。
 - **联系人名字完整显示**（v3.1.0）：联系人卡的关闭、置顶按钮移到卡片顶部一行，名字独占下面整行、最多两行显示，长名字不再被截成省略号。
 
 ## 界面参考
@@ -147,6 +149,16 @@ v3.1.0 把界面统一到设计稿：底部导航改为四项带文字（来电 
     - `QuickTriggerManager.kt` 精简为只做「运行时音频覆盖」的 `RuntimeAudioOverride`（87 → 38 行），预设解析、磁贴刷新、动态快捷方式全部去掉；
     - 引导页 `feature_audio_ivr_*` 键改名为 `feature_audio_clip_*`，文案从「音频 + IVR 路由」改为「接通后播放自定义音频」；`audio_preview_silent_helper` 去掉 IVR 字样，含译文语种（zh / de / es / el / id / kk / ru / tr / uk）同步改写；
     - 36 语种各删 77 条失效字符串（快捷触发、磁贴、旧自动化分组、废弃设置项），默认包 440 → 363 条。
+
+23. **闹钟指定日期 + 触发与音频链路修复**（v3.4.0）：
+    - `AlarmModeItem` / `AlarmModeDraft` 新增 `oneShotDate`（ISO 字符串，空表示不指定），`AlarmModeRepository` 同步序列化；`AlarmModeScheduler.computeNextTriggerAtMillis` 当 `oneShotDate` 非空时按 `ZonedDateTime.of(LocalDate, LocalTime)` 算一次，已过期返回 0；
+    - `AlarmModeScreen` 日程卡加 `DatePickerDialog` 一行，选了日期就隐藏星期选择（与 `repeatDays` 互斥），列表摘要用 `alarm_one_shot_on`（仅 %1$s）；过期的闹钟在 `syncAlarmModeState` 里收尾为 `enabled = false`；
+    - `persistAlarmModeItem` 改为先 `computeNextTriggerAtMillis` 拦「时间已过去」、再 `cancel` + `schedule`，失败走 `restorePreviousSchedule` 把旧调度装回去；编辑 `enabled = false` 的闹钟只写数据不调度；
+    - 新增 `CallFailureNotifier`（channel `call_failed_v1`，id 8802）：三个后台触发点 `FakeCallAlarmReceiver` / `AlarmModeAlarmReceiver` / `FakeCallSchedulerService` 在 `CallTriggerRouter.trigger` 返回失败时通知，并写 prefs 标记 `call_failure_pending_at`，`FakeCallViewModel` 启动时读出 `status_last_call_failed` 提示（主流程不申请 `POST_NOTIFICATIONS`，只靠通知会漏）；
+    - `InAppCallService` 的 duplicate 分支在 `consume` 之前就 return，导致第二通的一次性语音残留 → 该分支改调 `RuntimeAudioOverride.discardPending()`；
+    - `AnswerPlaybackResolver.resolve` 的 else 分支只看 URI 非空 → 改为明确非 `AUDIO_FILE` 一律 `Silent`，空 mode 才按 URI 推断；录音失效在 init 的 IO 线程与选择时各用 `openAssetFileDescriptor` 校验一次，失效降级 `SILENT` + `status_audio_missing`；
+    - `InAppCallService.start` 对 `IncomingCallSource.ALARM` 固定传 0（不限时）→ 改读 `alarm_ring_timeout_seconds`，默认仍为 0；
+    - 36 语种新增 12 条键；顺带补 34 语种缺的 `contact_tag_pinned/recent` 与 `values-hu-rHU` 缺的 25 条，现全部 375 条一致。注意英文 `Call didn\'t appear` 的单引号必须写成 `\'`，否则 aapt 报 `Can not extract resource`。
 
 **包名保持 `com.upnp.fakeCall` 不变**——通话账户、ADB 命令和快捷方式都绑定在包名上，改动会导致这些功能失效。
 
