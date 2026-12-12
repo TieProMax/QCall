@@ -26,6 +26,8 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -77,6 +79,8 @@ fun UpdateDownloadDialog(
     var failedNetwork by remember(release.tagName) { mutableStateOf(false) }
     var failedIntegrity by remember(release.tagName) { mutableStateOf(false) }
     var downloadJob by remember(release.tagName) { mutableStateOf<Job?>(null) }
+    // 下载完成时还没授予「安装未知应用」权限：先跳授权页，回来后自动接着弹安装器
+    var pendingAutoInstall by remember(release.tagName) { mutableStateOf(false) }
 
     val openSite: () -> Unit = {
         runCatching {
@@ -84,6 +88,24 @@ fun UpdateDownloadDialog(
                 Intent(Intent.ACTION_VIEW, Uri.parse(release.htmlUrl))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
+        }
+    }
+
+    // 拉起安装器。auto=true 表示由下载完成/授权返回自动触发，此时若还缺权限就先去授权页，
+    // 并记下 pendingAutoInstall；用户从授权页返回时由下面的 LifecycleEventEffect 接力。
+    // 手动点击（auto=false）也走同一逻辑，作为兜底。
+    val tryInstall: (File, Boolean) -> Unit = { file, auto ->
+        if (UpdateInstaller.canInstallPackages(context)) {
+            pendingAutoInstall = false
+            runCatching { UpdateInstaller.installApk(context, file) }
+                .onFailure {
+                    // 部分厂商 ROM 会拦安装器，退到授权页让用户先允许
+                    pendingAutoInstall = auto
+                    UpdateInstaller.openInstallPermissionSettings(context)
+                }
+        } else {
+            pendingAutoInstall = auto
+            UpdateInstaller.openInstallPermissionSettings(context)
         }
     }
 
@@ -145,6 +167,8 @@ fun UpdateDownloadDialog(
                         if (UpdateInstaller.isGenuineBuild(context, file)) {
                             UpdateInstaller.cleanOldApks(context, file)
                             readyApk = file
+                            // 下载并校验通过后直接拉起系统安装器，省掉手动点「安装」那一步。
+                            tryInstall(file, true)
                         } else {
                             runCatching { file.delete() }
                             failedIntegrity = true
@@ -158,17 +182,14 @@ fun UpdateDownloadDialog(
     }
 
     val install: () -> Unit = {
-        val file = readyApk
-        if (file != null) {
-            if (UpdateInstaller.canInstallPackages(context)) {
-                runCatching { UpdateInstaller.installApk(context, file) }
-                    .onFailure {
-                        // 部分厂商 ROM 会拦安装器，退到授权页让用户先允许
-                        UpdateInstaller.openInstallPermissionSettings(context)
-                    }
-            } else {
-                UpdateInstaller.openInstallPermissionSettings(context)
-            }
+        readyApk?.let { tryInstall(it, false) }
+    }
+
+    // 用户从「安装未知应用」授权页返回后，若还有待安装任务就自动接着弹安装器。
+    // 系统安装器本身返回（用户取消或装完）不设这个标记，因此不会重复弹。
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (pendingAutoInstall) {
+            readyApk?.let { tryInstall(it, true) }
         }
     }
 
