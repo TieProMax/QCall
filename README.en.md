@@ -27,42 +27,30 @@ Since v2.11 it also includes a **virtual SMS** module: compose simulated message
 
 ## Features
 
-- **Scheduled calls:** trigger immediately or schedule a call for a chosen time.
-- **In-app full-screen call** (v2.20): no calling account needed. Blurred wallpaper background, follows system dark mode, font scale and screen ratio, so no per-brand code is required. Background and lock-screen delivery uses a full-screen notification.
-- **Custom caller details:** choose a display name, number or private-number presentation; saved contacts can be removed from the quick list.
-- **Audio playback:** play a selected audio file after answering.
-- **Alarm mode:** use a simulated call as a reminder, with snooze.
-- **Virtual SMS:** create simulated conversations with a selectable received/sent direction and a custom timestamp (that exact time is written to the system database); written messages stay unread; edit or delete single messages, or delete a whole conversation.
-- **Contact picker:** pick a number from the system contacts; only the name and number are read, nothing is modified.
-- **35 languages:** the interface follows the system language; all strings are translated.
-- **Consistent visual language** (v2.24): the brand colour is fixed to mint and no longer sampled from the wallpaper (Android 12+ used to recolour the whole app per wallpaper, so the same build looked different on every phone). A very light four-corner glow sits behind the content so white cards lift off the surface; corner radii follow one concentric scale of 28 / 22 / 18 / 14; the primary action and the bottom navigation carry a same-colour shadow. Light and dark mode are still followed.
-- **In-app updates** (v2.25): when a newer release is found the dialog downloads the APK itself, verifies package name and signing certificate, then hands it to the system installer. If the network stalls, one tap opens the Releases page instead, so you never have to hunt for the download in a browser.
-- **New icon** (v2.25): a Q ring, tail and handset engraved into a mint glow. All three adaptive layers are present (background, foreground, monochrome), and the Android 13 themed icon falls back to a clean Q silhouette.
-- **Three timing modes** (v2.26): the timing card is split into Now / In a bit / Set time. Now rings immediately with no duration to pick; In a bit is a single row of times from 10 seconds to 30 minutes that you drag sideways; Set time opens the custom panel.
-- **Dual-platform releases with automatic source selection** (v2.27 / v3.0): source and releases are mirrored to [GitHub](https://github.com/TieProMax/QCall) and [Gitee](https://gitee.com/TieProMax/qcall) with identical version numbers and APKs. Update checks query both platforms in parallel and take whichever answers first, so a slow mirror never costs the user a timeout. Before downloading, QCall pulls a short sample (about 384KB) from each route, measures the real throughput and downloads from the faster one, falling back to the other route automatically if it drops mid-transfer. The dialog shows which route is in use.
-- **Settings rebuilt** (v3.0): grouped as Calling / After answering / Messages / Language & appearance / About, one card per group with hairline dividers and the current value on the right (in-app full screen, silent, 45s, on...). One tap per row, no drill-down.
-- **Manual light/dark choice** (v3.0): follow system, day or night, plus a moon button next to the title that flips instantly without a restart.
-- **Centred primary action** (v3.0): the "Schedule call" label and the line under it (ring countdown or the scheduled time) are centred in the button, with the phone icon floating at the left.
-- **Compact contact card + pin icon** (v3.0.1): the dashboard contact card shrank from 162dp to 76dp and the round avatar is gone, so the timing question and the primary button fit on the first screen. The ambiguous star became a pushpin — outline = not pinned, filled = pinned to the dashboard.
-- **Two repository buttons** (v3.0.1): the repository row under Settings → About is now two equal-width buttons, GitHub and Gitee, instead of a row that only opened GitHub.
-- **Two build flavours** (v3.0.1): the same source produces a `direct` build (in-app updates) and a `store` build (no networking), both signed with the same key.
-- **Four-item navigation + direct audio entry** (v3.1.0, corrected in v3.1.1): the bottom navigation is now Calls / Alarms / SMS / Settings with the icon above the label; the top-right gear is removed so Settings has a single entry point. Tapping the audio card opens the "audio after answer" picker directly, without digging through Settings. v3.1.1 makes this a pop-up on the dashboard itself, so Settings is never opened at all.
-- **Automatic install handoff** (v3.1.2): after an in-app update is downloaded and signature-verified, the system installer opens automatically. If "install unknown apps" permission is not yet granted, it first opens the permission page and resumes the install on return. Android's security model still requires you to confirm "Install" in the system dialog — fully silent installs are not possible.
-- **Keypad IVR / automation API / accessibility service removed** (v3.2.0): the answer-audio picker now offers only Silent / Audio file; the external broadcast trigger and the accessibility quick-trigger service are gone, and related wording no longer appears in the UI. The former "Automation" sub-page is gone and its two cards moved into the main settings list. Users who had selected keypad IVR fall back automatically after upgrading.
-- **Quick triggers removed entirely, leftover wording cleaned up** (v3.3.0): the "Quick Trigger Defaults" and "Saved Presets" cards are gone from Settings; the notification tiles (five TileServices), the home-screen shortcut activity, the preset data model and all related strings are removed too, so long-pressing the icon no longer shows empty entries. Remaining IVR wording in onboarding and silent-mode notes now reads "custom audio" across all 36 languages, and 77 dead strings were dropped.
-- **One-off alarm date and trigger/audio fixes** (v3.4.0):
-    - `AlarmModeItem` / `AlarmModeDraft` gain `oneShotDate` (ISO string, empty means unset) with matching serialisation in `AlarmModeRepository`; `AlarmModeScheduler.computeNextTriggerAtMillis` computes a single trigger from `ZonedDateTime.of(LocalDate, LocalTime)` when the field is set and returns 0 once it is past.
-    - `AlarmModeScreen` adds a `DatePickerDialog` row to the schedule card and hides the weekday selector while a date is set; the list summary uses `alarm_one_shot_on`. Expired one-shot alarms are switched off in `syncAlarmModeState` so the list never shows "next ring: yesterday 08:00".
-    - `persistAlarmModeItem` now computes the next trigger first to reject a past time, then cancels and schedules, restoring the previous schedule through `restorePreviousSchedule` if scheduling fails. Editing an alarm with `enabled = false` only writes data and registers nothing.
-    - New `CallFailureNotifier` (channel `call_failed_v1`, id 8802): `FakeCallAlarmReceiver`, `AlarmModeAlarmReceiver` and `FakeCallSchedulerService` now act on the result of `CallTriggerRouter.trigger`, post a notification and record `call_failure_pending_at` in preferences, which `FakeCallViewModel` reads on start and shows as `status_last_call_failed` — the main flow does not request `POST_NOTIFICATIONS`, so a notification alone can silently fail.
-    - The duplicate branch in `InAppCallService` returned before the one-off audio settings were consumed, so a second call's dedicated clip leaked into the next normal call; that branch now calls `RuntimeAudioOverride.discardPending()`.
-    - `AnswerPlaybackResolver.resolve` played any non-empty URI regardless of mode; an explicit non-`AUDIO_FILE` mode now resolves to `Silent`, and only a blank mode infers from the URI. A clip is validated with `openAssetFileDescriptor` both on startup (IO thread) and when picked, falling back to `SILENT` plus `status_audio_missing` when the file is gone.
-    - `InAppCallService.start` passed a fixed 0 (no limit) for `IncomingCallSource.ALARM`; it now reads `alarm_ring_timeout_seconds`, defaulting to 0. The system call-account path was already correct.
-    - 36 language packs gain 12 new keys; the missing `contact_tag_pinned` / `contact_tag_recent` in 34 languages and the 25 keys missing from `values-hu-rHU` were filled in, so all packs now match at 375. Note that the apostrophe in the English `Call didn't appear` must be escaped as `\'`, otherwise aapt fails with `Can not extract resource`.
+- **Two ways to show the call**: in-app full-screen (default, no calling account, works right after install) or the system phone app (registers a Telecom calling account; answer, decline and the call log behave like a real call).
+- **Four timing modes**: ring now, in a bit (10 seconds to 30 minutes), at a chosen time, or repeat on selected weekdays.
+- **Alarm mode**: use a simulated call as an alarm, with snooze, a ring duration and a one-off specific date.
+- **Custom caller**: type a name and number, pick from system contacts, or show a private number.
+- **Audio after answer**: play your own clip once the call connects, or stay silent.
+- **Virtual SMS**: build simulated conversations with a selectable direction and timestamp, written to the system Messages database as unread; can also take over real incoming SMS as the default SMS app.
+- **35 languages** following the system language, with light/dark mode following the system or set manually.
+- **In-app updates** (direct build): downloads, verifies package name and signing certificate, then hands the APK to the system installer; both mirrors are measured in parallel and the faster route is used.
+- **Open source and free**: GPL v3, no ads, no in-app purchases, no account. Source mirrored on GitHub and Gitee.
 
-- **One-off alarm date** (v3.4.0): the schedule card gains a "Specific date" row that opens the system date picker, so an alarm can ring once on, say, 20 December at 08:00. Picking a date hides the weekday selector (the two are mutually exclusive) and the list shows "Only 2026-12-20". A date and time already in the past is rejected on save instead of storing an alarm that never rings; the alarm disables itself after firing, and a missed one (phone off) is settled the next time the app opens. Weekly repeat and countdown are unchanged.
-- **Trigger failures are reported, five behavioural bugs fixed** (v3.4.0): a scheduled call that never appeared now posts a notification and is also surfaced on the dashboard the next time the app opens; a failed alarm edit no longer cancels the previous schedule; editing an alarm that is switched off no longer silently registers a system alarm; a second call blocked by an ongoing one no longer leaves its one-off audio behind to bleed into the next call; selecting "silent after answer" no longer plays a leftover clip; a clip whose file has been deleted now falls back to silent with a prompt to pick again; and in-app alarms honour the "alarm ring duration" setting again.
-- **Full contact names** (v3.1.0): the remove and pin buttons moved to their own row at the top of the contact card, leaving the whole width below for the name across up to two lines — long names are no longer cut off with an ellipsis.
+## What's new
+
+Newest first.
+
+- **v3.4.0**: alarms can ring once on a specific date; a scheduled call that never appeared now posts a notification and a dashboard prompt; five behavioural bugs fixed (a failed alarm edit cancelling the previous schedule, audio bleeding between back-to-back calls, a silent setting still playing an old clip, and more).
+- **v3.3.0**: the quick-trigger cards, notification tiles and launcher shortcuts are removed; all IVR wording is cleaned up.
+- **v3.2.0**: keypad IVR, the automation API and the accessibility service are removed; answer audio is Silent / Audio file only.
+- **v3.1.2**: a verified update opens the system installer automatically.
+- **v3.1.1**: the dashboard audio entry opens a pop-up in place instead of jumping to Settings.
+- **v3.1.0**: four-item bottom navigation (Calls / Alarms / SMS / Settings); contact names show in full.
+- **v3.0.1**: compact contact card with a pushpin; GitHub / Gitee buttons in About; separate direct and store builds.
+- **v3.0**: Settings regrouped into five sections, manual light/dark choice, centred primary action.
+
+Earlier v2.x changes (visual rework, in-app full-screen call, virtual SMS, dual-platform releases) are listed under "QCall changes" below.
 
 ## Screenshots
 
@@ -87,6 +75,15 @@ Compatibility varies by device and Android version. Some devices may require add
 
 ## QCall changes
 
+- **One-off alarm date and trigger/audio fixes** (v3.4.0):
+    - `AlarmModeItem` / `AlarmModeDraft` gain `oneShotDate` (ISO string, empty means unset) with matching serialisation in `AlarmModeRepository`; `AlarmModeScheduler.computeNextTriggerAtMillis` computes a single trigger from `ZonedDateTime.of(LocalDate, LocalTime)` when the field is set and returns 0 once it is past.
+    - `AlarmModeScreen` adds a `DatePickerDialog` row to the schedule card and hides the weekday selector while a date is set; the list summary uses `alarm_one_shot_on`. Expired one-shot alarms are switched off in `syncAlarmModeState` so the list never shows "next ring: yesterday 08:00".
+    - `persistAlarmModeItem` now computes the next trigger first to reject a past time, then cancels and schedules, restoring the previous schedule through `restorePreviousSchedule` if scheduling fails. Editing an alarm with `enabled = false` only writes data and registers nothing.
+    - New `CallFailureNotifier` (channel `call_failed_v1`, id 8802): `FakeCallAlarmReceiver`, `AlarmModeAlarmReceiver` and `FakeCallSchedulerService` now act on the result of `CallTriggerRouter.trigger`, post a notification and record `call_failure_pending_at` in preferences, which `FakeCallViewModel` reads on start and shows as `status_last_call_failed` — the main flow does not request `POST_NOTIFICATIONS`, so a notification alone can silently fail.
+    - The duplicate branch in `InAppCallService` returned before the one-off audio settings were consumed, so a second call's dedicated clip leaked into the next normal call; that branch now calls `RuntimeAudioOverride.discardPending()`.
+    - `AnswerPlaybackResolver.resolve` played any non-empty URI regardless of mode; an explicit non-`AUDIO_FILE` mode now resolves to `Silent`, and only a blank mode infers from the URI. A clip is validated with `openAssetFileDescriptor` both on startup (IO thread) and when picked, falling back to `SILENT` plus `status_audio_missing` when the file is gone.
+    - `InAppCallService.start` passed a fixed 0 (no limit) for `IncomingCallSource.ALARM`; it now reads `alarm_ring_timeout_seconds`, defaulting to 0. The system call-account path was already correct.
+    - 36 language packs gain 12 new keys; the missing `contact_tag_pinned` / `contact_tag_recent` in 34 languages and the 25 keys missing from `values-hu-rHU` were filled in, so all packs now match at 375. Note that the apostrophe in the English `Call didn't appear` must be escaped as `\'`, otherwise aapt fails with `Can not extract resource`.
 - Full localization of all 434 strings, expanded to 35 interface languages.
 - Fixes for short-delay calls (2–50 seconds) not ringing, using an in-app timer.
 - Recovery of missed scheduled calls within five minutes when reopening the app, with a notification.
