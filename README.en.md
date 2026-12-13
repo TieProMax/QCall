@@ -12,18 +12,18 @@
 
 </div>
 
-QCall lets you schedule simulated incoming calls, customize caller details and play prerecorded audio when you answer. It uses Android's Telecom Framework to display calls through the system Phone app rather than drawing a mock call screen. No real telephone call is placed.
+QCall is an open-source Android app that simulates incoming calls through Android's Telecom Framework, showing them in the system call UI. No real call is placed and no charges apply. It supports scheduled calls, an alarm mode, custom caller details, audio playback after answering and virtual SMS.
 
-Since v2.20 there are **two ways to present a call**. Pick one in the first-run guide, and change it later under Settings → Provider → Call screen:
+There are **two ways to present a call**. Pick one in the first-run guide, and change it later under Settings → Provider → Call screen:
 
-- **In-app full screen** (default): QCall draws its own full-screen call screen (blurred wallpaper, dimmed, large white text) without registering a calling account, so it also works on devices that refuse to enable one. Sizes, font scale and dark mode adapt to the current phone. It works right after install; no calling account required.
-- **System phone app**: registers a Telecom calling account, so answering, declining and the call log behave exactly like a real call. Switching to it registers the account and opens the system calling-accounts page, where QCall just needs to be enabled.
+- **In-app full screen** (default): QCall draws its own full-screen call screen (blurred wallpaper, dimmed, large white text) without registering a calling account, so it also works on devices that refuse to enable one. Sizes, font scale and dark mode adapt to the current phone. It works right after install.
+- **System phone app**: registers a Telecom calling account, so answering, declining and the call log behave exactly like a real call.
 
-Since v3.0.1 there are **two builds**: the direct build (from GitHub / Gitee, with in-app updates) and the store build (for app marketplaces, with no network calls, declared as an offline app). Calls and SMS work identically in both; only the upgrade path differs — in-app for the direct build, through the store for the other.
+The **virtual SMS** module composes simulated messages with a chosen direction and timestamp and writes them into the system Messages database. Once set as the default SMS app, QCall also relays real incoming texts.
 
-v3.1.0 aligns the interface with the design source: the bottom navigation is now four labelled items (Calls / Alarms / SMS / Settings), the top-right gear on the dashboard is gone, the contact card is rearranged so long names show in full, and tapping the audio card opens the "audio after answer" picker directly. Since v3.1.2, a downloaded and signature-verified update opens the system installer automatically — no need to tap "install" in the app (the final confirmation in the system dialog is still required by Android security).
+QCall is a fork of [DDOneApps/Phony](https://github.com/DDOneApps/Phony). Changes made here: full Chinese localisation, a fix for short-delay calls not ringing, several stability fixes, the virtual SMS module, 35 interface languages and the QCall name.
 
-Since v2.11 it also includes a **virtual SMS** module: compose simulated messages with a chosen direction and timestamp, and write them into the system Messages database. Once QCall is set as the default SMS app, it also relays real incoming texts (notification plus normal delivery to the inbox).
+Two builds are published: the **direct build** (from GitHub / Gitee, with in-app updates) and the **store build** (for app marketplaces, with no network calls). Features are identical; only the upgrade path differs.
 
 ## Features
 
