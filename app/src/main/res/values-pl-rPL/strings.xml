@@ -386,4 +386,6 @@
     <string name="contact_tag_pinned">Pinned</string>
     <string name="contact_tag_recent">Recent</string>
     <string name="status_last_call_failed">Last scheduled call (%1$s) did not appear. Check the calling account and notification permission.</string>
+    <string name="sms_time_pick">Pick time</string>
+    <string name="sms_draft_time_hint">Show as %1$s</string>
 </resources>

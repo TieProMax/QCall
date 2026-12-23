@@ -42,6 +42,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Contacts
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Sms
@@ -56,6 +57,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -402,13 +404,14 @@ fun VirtualSmsScreen(
             displayName = selectedThread?.displayName.orEmpty(),
             bottomBarInset = bottomBarInset,
             onBack = { openAddress = null },
-            onSend = { body, incoming, writeSystem ->
+            onSend = { body, incoming, writeSystem, timestamp ->
                 commit(
                     address = selected,
                     body = body,
                     incoming = incoming,
                     writeSystem = writeSystem,
-                    contactName = selectedThread?.displayName.orEmpty()
+                    contactName = selectedThread?.displayName.orEmpty(),
+                    timestamp = timestamp
                 )
             },
             onEdit = { message, body, incoming, timestamp ->
@@ -918,7 +921,7 @@ private fun ThreadDetailScreen(
     displayName: String,
     bottomBarInset: Dp,
     onBack: () -> Unit,
-    onSend: (String, Boolean, Boolean) -> Unit,
+    onSend: (String, Boolean, Boolean, Long) -> Unit,
     onEdit: (VirtualSms, String, Boolean, Long) -> Unit,
     onDelete: (VirtualSms) -> Unit
 ) {
@@ -928,6 +931,8 @@ private fun ThreadDetailScreen(
         threads.firstOrNull { it.address == address }?.messages.orEmpty()
     }
     var input by remember { mutableStateOf("") }
+    /** 0 表示用当前时间；大于 0 表示本次发送要用用户选的自定义时间。 */
+    var draftTime by remember { mutableStateOf(0L) }
     var editing by remember { mutableStateOf<VirtualSms?>(null) }
     var deleting by remember { mutableStateOf<VirtualSms?>(null) }
     val listState = rememberLazyListState()
@@ -1006,6 +1011,31 @@ private fun ThreadDetailScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    if (draftTime > 0L) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Event,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = stringResource(R.string.sms_draft_time_hint, formatDateTime(draftTime)),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(start = 6.dp)
+                            )
+                            Spacer(modifier = Modifier.weight(1f))
+                            TextButton(onClick = { draftTime = 0L }) {
+                                Text(stringResource(R.string.sms_time_now))
+                            }
+                        }
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         OutlinedTextField(
                             value = input,
@@ -1016,11 +1046,35 @@ private fun ThreadDetailScreen(
                         )
                         IconButton(
                             onClick = {
+                                pickDateTime(
+                                    context,
+                                    if (draftTime > 0L) draftTime else System.currentTimeMillis()
+                                ) { picked -> draftTime = picked }
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Event,
+                                contentDescription = stringResource(R.string.sms_time_pick),
+                                tint = if (draftTime > 0L) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                            )
+                        }
+                        IconButton(
+                            onClick = {
                                 if (input.isNotBlank()) {
                                     // 是否写进系统「信息」只看设置里的默认开关（在写短信对话框里改），
                                     // 这里不再额外摆一个重复的开关。
-                                    onSend(input, false, SmsSettings.writeToSystemDefault(context))
+                                    onSend(
+                                        input,
+                                        false,
+                                        SmsSettings.writeToSystemDefault(context),
+                                        if (draftTime > 0L) draftTime else System.currentTimeMillis()
+                                    )
                                     input = ""
+                                    draftTime = 0L
                                 }
                             },
                             enabled = input.isNotBlank()
@@ -1382,21 +1436,45 @@ private fun TimeRow(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    Row(
+    Column(
         modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Text(
-            text = stringResource(R.string.sms_field_time),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.weight(1f)
-        )
-        TextButton(onClick = { pickDateTime(context, time, onChange) }) {
-            Text(formatDateTime(time))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.sms_field_time),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f)
+            )
+            TextButton(onClick = { onChange(System.currentTimeMillis()) }) {
+                Text(stringResource(R.string.sms_time_now))
+            }
         }
-        TextButton(onClick = { onChange(System.currentTimeMillis()) }) {
-            Text(stringResource(R.string.sms_time_now))
+        OutlinedButton(
+            onClick = { pickDateTime(context, time, onChange) },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Event,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp)
+            )
+            Text(
+                text = stringResource(R.string.sms_time_pick),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(start = 8.dp)
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            Text(
+                text = formatDateTime(time),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
         }
     }
 }
@@ -1405,7 +1483,8 @@ private fun TimeRow(
  * 选时间：先日期再时刻，两级系统对话框。
  *
  * 用系统自带的 DatePickerDialog / TimePickerDialog 而不是 Compose 的实验组件，
- * 一是这些对话框自带 34 种语言的本地化，二是低版本 ROM 上更稳。
+ * 一是这些对话框自带 35 种语言的本地化，二是低版本 ROM 上更稳。
+ * 日期必须先 clear() 再设年月日，否则当前是 31 号而选了 2 月会溢出到 3 月。
  */
 private fun pickDateTime(context: Context, current: Long, onPicked: (Long) -> Unit) {
     val base = Calendar.getInstance().apply { timeInMillis = current }
@@ -1413,22 +1492,18 @@ private fun pickDateTime(context: Context, current: Long, onPicked: (Long) -> Un
         context,
         { _, year, month, day ->
             val picked = Calendar.getInstance().apply {
-                timeInMillis = current
-                set(Calendar.YEAR, year)
-                set(Calendar.MONTH, month)
-                set(Calendar.DAY_OF_MONTH, day)
+                clear()
+                set(year, month, day, 0, 0, 0)
             }
             TimePickerDialog(
                 context,
                 { _, hour, minute ->
                     picked.set(Calendar.HOUR_OF_DAY, hour)
                     picked.set(Calendar.MINUTE, minute)
-                    picked.set(Calendar.SECOND, 0)
-                    picked.set(Calendar.MILLISECOND, 0)
                     onPicked(picked.timeInMillis)
                 },
-                picked.get(Calendar.HOUR_OF_DAY),
-                picked.get(Calendar.MINUTE),
+                base.get(Calendar.HOUR_OF_DAY),
+                base.get(Calendar.MINUTE),
                 true
             ).show()
         },

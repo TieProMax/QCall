@@ -41,6 +41,7 @@ Two builds are published: the **direct build** (from GitHub / Gitee, with in-app
 
 Newest first.
 
+- **v3.4.1**: the fake-message composer now has a clear "Pick time" button with a calendar icon, and messages sent from inside a conversation can also carry a custom date and time; fixed a date-picker overflow when choosing February on the 31st.
 - **v3.4.0**: alarms can ring once on a specific date; a scheduled call that never appeared now posts a notification and a dashboard prompt; five behavioural bugs fixed (a failed alarm edit cancelling the previous schedule, audio bleeding between back-to-back calls, a silent setting still playing an old clip, and more).
 - **v3.3.0**: the quick-trigger cards, notification tiles and launcher shortcuts are removed; all IVR wording is cleaned up.
 - **v3.2.0**: keypad IVR, the automation API and the accessibility service are removed; answer audio is Silent / Audio file only.

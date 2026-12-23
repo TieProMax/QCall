@@ -400,4 +400,6 @@
     <string name="status_audio_missing">The selected clip can no longer be found. Pick it again.</string>
     <string name="cd_clear_date">Clear date</string>
     <string name="status_last_call_failed">Last scheduled call (%1$s) did not appear. Check the calling account and notification permission.</string>
+    <string name="sms_time_pick">Pick time</string>
+    <string name="sms_draft_time_hint">Show as %1$s</string>
 </resources>
