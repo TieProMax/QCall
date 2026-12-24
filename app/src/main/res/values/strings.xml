@@ -402,4 +402,8 @@
     <string name="status_last_call_failed">Last scheduled call (%1$s) did not appear. Check the calling account and notification permission.</string>
     <string name="sms_time_pick">Pick time</string>
     <string name="sms_draft_time_hint">Show as %1$s</string>
+    <string name="phone_permission_rationale_title">About phone permissions</string>
+    <string name="phone_permission_rationale_body">To identify your SIM carrier name and check whether a real call is in progress (so simulated calls do not conflict with real calls), QCall requests the &quot;Phone / Phone information&quot; permissions (READ_PHONE_STATE and READ_PHONE_NUMBERS). This may read SIM-related information, including number-related fields, and device call state on this device only. The information is used only in memory on your phone and is never stored, uploaded, or shared with third parties. Tap &quot;Continue&quot; to open the system permission prompt.</string>
+    <string name="phone_permission_rationale_continue">Continue to authorize</string>
+    <string name="phone_permission_rationale_cancel">Not now</string>
 </resources>

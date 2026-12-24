@@ -400,4 +400,8 @@
     <string name="status_last_call_failed">上次定时来电（%1$s）没能弹出来，请检查通话账户与通知权限。</string>
     <string name="sms_time_pick">选择时间</string>
     <string name="sms_draft_time_hint">按 %1$s 显示</string>
+    <string name="phone_permission_rationale_title">关于电话权限的说明</string>
+    <string name="phone_permission_rationale_body">为识别本机 SIM 卡运营商名称、检测手机是否正处于真实通话中（避免模拟来电与真实通话冲突），QCall 需要申请「电话 / 电话信息」权限（READ_PHONE_STATE、READ_PHONE_NUMBERS）。应用可能读取 SIM 卡相关信息（含号码相关字段）与设备通话状态，这些信息仅在本机内存中使用，不存储、不上传、不共享给任何第三方。点击「继续授权」后，系统将向您弹出权限请求。</string>
+    <string name="phone_permission_rationale_continue">继续授权</string>
+    <string name="phone_permission_rationale_cancel">暂不授权</string>
 </resources>

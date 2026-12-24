@@ -50,6 +50,7 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Sms
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.FilledTonalButton
@@ -57,6 +58,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -165,6 +167,13 @@ fun FakeCallApp(
         easing = FastOutSlowInEasing
     )
 
+    // 应用市场合规：不得在启动时主动弹权限，必须由用户主动点击对应入口；
+    // 且系统权限弹窗前先展示用途说明（常驻，不自动消失）。
+    var showPhonePermissionRationale by remember { mutableStateOf(false) }
+    val requestPhonePermissionsWithRationale = {
+        showPhonePermissionRationale = true
+    }
+
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) {
@@ -172,11 +181,7 @@ fun FakeCallApp(
     }
 
     LaunchedEffect(Unit) {
-        val granted = hasAllPermissions(navController.context)
-        viewModel.onPermissionStateChanged(granted)
-        if (!granted) {
-            permissionLauncher.launch(RequiredPermissions)
-        }
+        viewModel.onPermissionStateChanged(hasAllPermissions(navController.context))
     }
 
     // 每次回到前台（含从系统设置、权限页返回）都重新读一遍系统侧状态。
@@ -284,7 +289,7 @@ fun FakeCallApp(
                 composable(route = ROUTE_ONBOARDING) {
                     OnboardingScreen(
                         viewModel = viewModel,
-                        onRequestPermissions = { permissionLauncher.launch(RequiredPermissions) },
+                        onRequestPermissions = requestPhonePermissionsWithRationale,
                         onFinish = {
                             navController.navigate(ROUTE_DASHBOARD) {
                                 popUpTo(ROUTE_ONBOARDING) { inclusive = true }
@@ -374,7 +379,7 @@ fun FakeCallApp(
                                 }
                             }
                         },
-                        onRequestPermissions = { permissionLauncher.launch(RequiredPermissions) },
+                        onRequestPermissions = requestPhonePermissionsWithRationale,
                         onOpenSetup = {
                             navController.navigate(ROUTE_ONBOARDING) {
                                 popUpTo(ROUTE_SETTINGS) { inclusive = true }
@@ -468,8 +473,42 @@ fun FakeCallApp(
                     onDismiss = { bannerUpdate = null }
                 )
             }
+
+            // 系统权限弹窗前必须先展示用途说明，常驻直到用户明确选择
+            if (showPhonePermissionRationale) {
+                PhonePermissionRationaleDialog(
+                    onDismiss = { showPhonePermissionRationale = false },
+                    onContinue = {
+                        showPhonePermissionRationale = false
+                        permissionLauncher.launch(RequiredPermissions)
+                    }
+                )
+            }
         }
     }
+}
+
+/** 申请「电话 / 电话信息」权限前的用途说明，常驻显示，不自动消失。 */
+@Composable
+private fun PhonePermissionRationaleDialog(
+    onDismiss: () -> Unit,
+    onContinue: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.phone_permission_rationale_title)) },
+        text = { Text(stringResource(R.string.phone_permission_rationale_body)) },
+        confirmButton = {
+            TextButton(onClick = onContinue) {
+                Text(stringResource(R.string.phone_permission_rationale_continue))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.phone_permission_rationale_cancel))
+            }
+        }
+    )
 }
 
 @Composable
